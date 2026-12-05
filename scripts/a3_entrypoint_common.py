@@ -138,13 +138,17 @@ def deployed_model_path(ctx: A3Context, deployment: dict[str, Any]) -> Path:
         path = Path(str(explicit))
         if not path.is_absolute():
             path = (ctx.config_path.parent / path).resolve()
-        return path
-    configured = ctx.inputs.get("deployed_model_output_root")
-    if configured:
-        root = pipeline.resolve_path(configured, base=ctx.config_path.parent, repo_root=ctx.repo_root)
     else:
-        root = Path(str(ctx.config.get("production_model_output_root", ctx.config.get("output_root", ""))))
-    return root / "model" / "fullfit_a3_model.json"
+        configured = ctx.inputs.get("deployed_model_output_root")
+        if configured:
+            root = pipeline.resolve_path(configured, base=ctx.config_path.parent, repo_root=ctx.repo_root)
+        else:
+            root = Path(str(ctx.config.get("production_model_output_root", ctx.config.get("output_root", ""))))
+        path = root / "model" / "fullfit_a3_model.json"
+    expected = pipeline.lookup(deployment, ("model_sha256",))
+    if expected is not None and (not path.is_file() or pipeline.sha256_file(path) != str(expected).lower()):
+        raise pipeline.PipelineError("STOP: deployed fitted model checksum differs")
+    return path
 
 
 def week_tuple(value: str) -> tuple[int, int]:
