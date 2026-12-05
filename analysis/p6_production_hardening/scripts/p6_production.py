@@ -589,7 +589,7 @@ def validate_fitted_output(predictions, issue_week, run_id, instance_id, model_s
     ) or not np.allclose(expected, p * conditional, rtol=1e-12, atol=1e-12)):
         raise P6Error("OUTPUT_NUMERIC_CONTRACT_INVALID", "probability, interval or expected-count identity failed")
     if (keys["model_uncertainty_status"].ne("NOT_COMPUTED_OPERATIONALLY").any()
-            or keys[["p_boot_sd", "expected_boot_sd"]].notna().any()
+            or keys[["p_boot_sd", "expected_boot_sd"]].notna().to_numpy().any()
             or not keys["warning_flags"].str.contains("PARTIAL_UNCERTAINTY", regex=False).all()):
         raise P6Error("OUTPUT_UNCERTAINTY_INVALID", "parameter uncertainty status is inconsistent")
 
