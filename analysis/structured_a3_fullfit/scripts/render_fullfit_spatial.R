@@ -21,7 +21,7 @@ arg <- function(name, default = NULL, required = FALSE) {
   args[[i + 1L]]
 }
 out_value <- arg("--output-root", required = TRUE)
-if (nzchar(Sys.readlink(out_value))) stop("full-fit output root must not be a symbolic link")
+if (isTRUE(nzchar(Sys.readlink(out_value), keepNA = TRUE))) stop("full-fit output root must not be a symbolic link")
 out <- normalizePath(out_value, winslash = "/", mustWork = TRUE)
 mask_path <- arg("--mask", required = TRUE)
 boundary_root <- arg("--boundary-root", "/project/disease_ecology/NWS/Chad/NWS_ABM/data/ancillary/border_shapefiles")

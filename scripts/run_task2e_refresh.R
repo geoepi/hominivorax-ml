@@ -48,7 +48,7 @@ if (!is.null(analysis_end) && is.na(analysis_end)) stop("analysis end is invalid
 if (!is.null(analysis_end) && analysis_end < analysis_start) stop("analysis end precedes analysis start")
 if (!nzchar(source_root) || !nzchar(previous_root) || !nzchar(model_output) || !nzchar(observation_path) || !nzchar(boundary_path)) stop("Task 2E paths must not be empty")
 if (!grepl("^[0-9a-fA-F]{64}$", expected_observation_sha256) || !grepl("^[0-9a-fA-F]{64}$", expected_feature_manifest_sha256)) stop("expected source checksums must be 64-character SHA-256 values")
-if (nzchar(Sys.readlink(model_output))) stop("Task 2E output must not be a symbolic link")
+if (isTRUE(nzchar(Sys.readlink(model_output), keepNA = TRUE))) stop("Task 2E output must not be a symbolic link")
 if (!dir.exists(dirname(model_output))) stop("Task 2E output parent must already exist: ", dirname(model_output))
 if (file.exists(model_output) && (!dir.exists(model_output) || length(list.files(model_output, all.files = TRUE, no.. = TRUE)) > 0L)) stop("refusing to overwrite existing Task 2E output: ", model_output)
 

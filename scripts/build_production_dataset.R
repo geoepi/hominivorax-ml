@@ -22,7 +22,7 @@ if (is.null(template_path) || !nzchar(template_path) || !file.exists(template_pa
 model_root <- file.path(output_root, "model_data")
 raw_root <- file.path(model_root, "raw")
 if (!dir.exists(output_root)) stop("--output-root must already exist: ", output_root)
-if (nzchar(Sys.readlink(model_root))) stop("Task 2A model_data destination must not be a symbolic link")
+if (isTRUE(nzchar(Sys.readlink(model_root), keepNA = TRUE))) stop("Task 2A model_data destination must not be a symbolic link")
 if (file.exists(model_root) && (!dir.exists(model_root) || length(list.files(model_root, all.files = TRUE, no.. = TRUE)) > 0L)) stop("refusing to overwrite existing Task 2A model_data output")
 for (package in c("arrow", "data.table", "digest", "jsonlite", "terra")) {
   if (!requireNamespace(package, quietly = TRUE)) stop(package, " is required")
