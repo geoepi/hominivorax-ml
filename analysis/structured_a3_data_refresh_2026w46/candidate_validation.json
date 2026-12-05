@@ -1,0 +1,66 @@
+{
+  "candidate_id": "STRUCTURED_A3_2026W46",
+  "disposition": "CANDIDATE_READY_FOR_REVIEW_NOT_PRODUCTION_QUALIFIED",
+  "fit_window": [
+    "2025-W01",
+    "2026-W46"
+  ],
+  "reporting_completeness": "PROVISIONAL_OWNER_ACCEPTED_UNCERTIFIED",
+  "nodes": 10037,
+  "weeks": 98,
+  "fitted_rows": 983626,
+  "positive_responses": 22526,
+  "model_hash": "6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8",
+  "w44_model_hash": "b1a66a65efbb9a65f6a4c966044d2f87576ee7e6a1d1a294c0fb1855f684f53b",
+  "input_snapshot_hash": "53fbb89aa842068a6ac373f9c7f5aa9a703eb024372a7d35408224df6afe85e4",
+  "task2e_manifest_hash": "c717b23468af6e0c46be813372b9a1848264ddfd93043c2f4ee3a1a3b82049fe",
+  "front_manifest_hash": "757693b70cbb2c455a77087b52fdf5d144024cfc01e35d6b98a7c64cc231753e",
+  "fit_manifest_hash": "05254642384288bdf56da9e631cb57937e0d970e0de1f5bd02de108f51159652",
+  "output_manifest_json_hash": "4cb1dae072bd4103be2d3380666fbb3e25972bd9239eb932bf4c3a4491c77daf",
+  "output_manifest_csv_hash": "6e833953b60f6aa512a0c1b24cfce8fc6608384dc21c3384db5b88dfeb74f9f4",
+  "fullfit_artifact_count": 349,
+  "artifact_counts_by_type": {
+    "geotiff": 300,
+    "table": 21,
+    "pdf": 14,
+    "figure": 7,
+    "manifest": 4,
+    "model_artifact": 2,
+    "report": 1
+  },
+  "raster_count": 294,
+  "all_primary_raster_values_and_geometry_verified": true,
+  "maximum_archive_to_primary_raster_absolute_error": {
+    "p_occurrence": 2.976884849736905e-8,
+    "conditional_count_mean": 2.382205890327782e-7,
+    "expected_count": 1.1918761400053768e-7
+  },
+  "optimizer": {
+    "count_iterations": 112,
+    "count_success": true,
+    "occurrence_iterations": 26,
+    "occurrence_nll_training": 0.05219129548524182,
+    "occurrence_success": true
+  },
+  "history_leakage": {
+    "distance_placeholder_km": 5529.798445504082,
+    "duplicate_node_week_rows": 0,
+    "history_cutoff_rule": "history_cutoff_week < week for every response node/week",
+    "missing_history_cutoff_rows": 0,
+    "nodes": 10037,
+    "nonfinite_predictor_values": 0,
+    "recency_placeholder_weeks": 203,
+    "response_end": "2026-W46",
+    "response_start": "2025-W01",
+    "rows": 983626,
+    "same_week_or_future_history_uses": 0,
+    "source_observation_path": "/project/disease_ecology/STGNN-output/refresh_inputs/structured_a3_refresh_2026w46_20261203/combined_clean_obs_2026-12-03_exact_deduplicated.csv",
+    "source_observation_row_count": 167239,
+    "source_observation_sha256": "53fbb89aa842068a6ac373f9c7f5aa9a703eb024372a7d35408224df6afe85e4",
+    "status": "PASS",
+    "weeks": 98
+  },
+  "repository_sha": "f30b9add47a661b0f19c7808f4bece83b54e98e3",
+  "production_and_shared_input_hashes_unchanged": true,
+  "apparent_fit_comparison_file": "w44_comparison.json"
+}
