@@ -1,0 +1,290 @@
+{
+  "atlas_host": "atlas-login-2.hpc.msstate.edu",
+  "scope_bounds": {
+    "frozen_w16": [
+      "2024-12-30",
+      "2026-04-19"
+    ],
+    "candidate_w46": [
+      "2024-12-30",
+      "2026-11-15"
+    ]
+  },
+  "methods": "Strict named CSV fields; exact text rows; decimal-coordinate and float64 key multiplicities; comparisons use exact Decimal values and preserve multiplicity.",
+  "sources": {
+    "december": {
+      "path": "/project/disease_ecology/NWScrewworm/data/processed_data/case_detections/combined_clean_obs_2026-12-03.csv",
+      "sha256": "a29932fefdf7d6ed0ac12fc1a7401a91ee29c480bb78e846addde14c31740327",
+      "expected_sha256": null,
+      "sha256_after": "a29932fefdf7d6ed0ac12fc1a7401a91ee29c480bb78e846addde14c31740327",
+      "bytes": 6356584,
+      "mtime_utc": "2026-12-05T20:30:42.648441+00:00",
+      "ctime_utc": "2026-12-05T20:30:42.717736+00:00",
+      "columns": [
+        "date",
+        "lon",
+        "lat",
+        "host"
+      ],
+      "rows": 167325,
+      "first_date": "2022-02-10",
+      "last_date": "2026-12-03",
+      "integrity_issues": {},
+      "distinct_nonblank_host_values": 23,
+      "exact_row_duplicates": {
+        "groups": 83,
+        "rows": 169,
+        "redundant": 86
+      },
+      "decimal_key_duplicates": {
+        "groups": 83,
+        "rows": 169,
+        "redundant": 86
+      },
+      "float64_key_duplicates": {
+        "groups": 83,
+        "rows": 169,
+        "redundant": 86
+      },
+      "decimal_key_duplicates_by_scope": {
+        "all": {
+          "groups": 83,
+          "rows": 169,
+          "redundant": 86
+        },
+        "frozen_w16": {
+          "groups": 24,
+          "rows": 48,
+          "redundant": 24
+        },
+        "candidate_w46": {
+          "groups": 83,
+          "rows": 169,
+          "redundant": 86
+        },
+        "after_w46": {
+          "groups": 0,
+          "rows": 0,
+          "redundant": 0
+        }
+      }
+    },
+    "november": {
+      "path": "/project/disease_ecology/NWScrewworm/data/processed_data/case_detections/combined_clean_obs_2026-11-13.csv",
+      "sha256": "784168081cc1d3206f3537b8731994cbfc34be15be7c515fe06710d4ea9bdaac",
+      "expected_sha256": "784168081cc1d3206f3537b8731994cbfc34be15be7c515fe06710d4ea9bdaac",
+      "sha256_after": "784168081cc1d3206f3537b8731994cbfc34be15be7c515fe06710d4ea9bdaac",
+      "bytes": 7191829,
+      "mtime_utc": "2026-11-19T16:06:23.592700+00:00",
+      "ctime_utc": "2026-11-19T16:06:23.592700+00:00",
+      "columns": [
+        "date",
+        "lon",
+        "lat",
+        "host"
+      ],
+      "rows": 164767,
+      "first_date": "2022-02-10",
+      "last_date": "2026-11-13",
+      "integrity_issues": {},
+      "distinct_nonblank_host_values": 22,
+      "exact_row_duplicates": {
+        "groups": 0,
+        "rows": 0,
+        "redundant": 0
+      },
+      "decimal_key_duplicates": {
+        "groups": 0,
+        "rows": 0,
+        "redundant": 0
+      },
+      "float64_key_duplicates": {
+        "groups": 0,
+        "rows": 0,
+        "redundant": 0
+      },
+      "decimal_key_duplicates_by_scope": {
+        "all": {
+          "groups": 0,
+          "rows": 0,
+          "redundant": 0
+        },
+        "frozen_w16": {
+          "groups": 0,
+          "rows": 0,
+          "redundant": 0
+        },
+        "candidate_w46": {
+          "groups": 0,
+          "rows": 0,
+          "redundant": 0
+        },
+        "after_w46": {
+          "groups": 0,
+          "rows": 0,
+          "redundant": 0
+        }
+      }
+    },
+    "frozen": {
+      "path": "/project/disease_ecology/NWScrewworm/data/processed_data/case_detections/combined_clean_obs_2027-07-31.csv",
+      "sha256": "a3d55f3ddf867087b578df803920bf59c6c303fa695e3218a5f3463e596d497e",
+      "expected_sha256": "a3d55f3ddf867087b578df803920bf59c6c303fa695e3218a5f3463e596d497e",
+      "sha256_after": "a3d55f3ddf867087b578df803920bf59c6c303fa695e3218a5f3463e596d497e",
+      "bytes": 5193033,
+      "mtime_utc": "2026-10-03T20:24:17.197046+00:00",
+      "ctime_utc": "2026-10-03T20:24:17.251645+00:00",
+      "columns": [
+        "date",
+        "host",
+        "lon",
+        "lat"
+      ],
+      "rows": 136714,
+      "first_date": "2022-02-10",
+      "last_date": "2026-07-31",
+      "integrity_issues": {},
+      "distinct_nonblank_host_values": 99,
+      "exact_row_duplicates": {
+        "groups": 3,
+        "rows": 9,
+        "redundant": 6
+      },
+      "decimal_key_duplicates": {
+        "groups": 4,
+        "rows": 11,
+        "redundant": 7
+      },
+      "float64_key_duplicates": {
+        "groups": 4,
+        "rows": 11,
+        "redundant": 7
+      },
+      "decimal_key_duplicates_by_scope": {
+        "all": {
+          "groups": 4,
+          "rows": 11,
+          "redundant": 7
+        },
+        "frozen_w16": {
+          "groups": 0,
+          "rows": 0,
+          "redundant": 0
+        },
+        "candidate_w46": {
+          "groups": 3,
+          "rows": 9,
+          "redundant": 6
+        },
+        "after_w46": {
+          "groups": 0,
+          "rows": 0,
+          "redundant": 0
+        }
+      }
+    }
+  },
+  "december_comparisons": {
+    "november": {
+      "date_lon_lat_host": {
+        "all": {
+          "retained": 100425,
+          "added_or_changed": 66900,
+          "removed_or_changed": 64342
+        },
+        "frozen_w16": {
+          "retained": 56540,
+          "added_or_changed": 34465,
+          "removed_or_changed": 34465
+        },
+        "candidate_w46": {
+          "retained": 83716,
+          "added_or_changed": 36889,
+          "removed_or_changed": 36144
+        },
+        "after_w46": {
+          "retained": 0,
+          "added_or_changed": 1813,
+          "removed_or_changed": 0
+        }
+      },
+      "date_lon_lat": {
+        "all": {
+          "retained": 100425,
+          "added_or_changed": 66900,
+          "removed_or_changed": 64342
+        },
+        "frozen_w16": {
+          "retained": 56540,
+          "added_or_changed": 34465,
+          "removed_or_changed": 34465
+        },
+        "candidate_w46": {
+          "retained": 83716,
+          "added_or_changed": 36889,
+          "removed_or_changed": 36144
+        },
+        "after_w46": {
+          "retained": 0,
+          "added_or_changed": 1813,
+          "removed_or_changed": 0
+        }
+      },
+      "new_host_value_count": 1
+    },
+    "frozen": {
+      "date_lon_lat_host": {
+        "all": {
+          "retained": 63240,
+          "added_or_changed": 104085,
+          "removed_or_changed": 73474
+        },
+        "frozen_w16": {
+          "retained": 27169,
+          "added_or_changed": 63836,
+          "removed_or_changed": 52088
+        },
+        "candidate_w46": {
+          "retained": 27169,
+          "added_or_changed": 93436,
+          "removed_or_changed": 64637
+        },
+        "after_w46": {
+          "retained": 0,
+          "added_or_changed": 1813,
+          "removed_or_changed": 0
+        }
+      },
+      "date_lon_lat": {
+        "all": {
+          "retained": 136707,
+          "added_or_changed": 30618,
+          "removed_or_changed": 7
+        },
+        "frozen_w16": {
+          "retained": 79257,
+          "added_or_changed": 11748,
+          "removed_or_changed": 0
+        },
+        "candidate_w46": {
+          "retained": 91800,
+          "added_or_changed": 28805,
+          "removed_or_changed": 6
+        },
+        "after_w46": {
+          "retained": 0,
+          "added_or_changed": 1813,
+          "removed_or_changed": 0
+        }
+      },
+      "new_host_value_count": 13
+    }
+  },
+  "directory_readme_term_counts": {
+    "2026-12-03": 0,
+    "W46": 0,
+    "completeness": 0,
+    "revision": 0
+  },
+  "weekly_counts_file": "observation_weekly_counts.csv"
+}

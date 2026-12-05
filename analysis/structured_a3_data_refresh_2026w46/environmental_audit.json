@@ -1,0 +1,946 @@
+{
+  "environmental_root": "/project/disease_ecology/cds-datagrab-output/data/production",
+  "node_count": 10037,
+  "grid": [
+    [
+      202,
+      293
+    ],
+    [
+      24.995018926377615,
+      0,
+      -4361.4108817755305,
+      0,
+      -24.943655963566872,
+      2835.6187890836272,
+      0,
+      0,
+      1
+    ]
+  ],
+  "crs_parameters": {
+    "proj": "aea",
+    "lat_0": 20,
+    "lon_0": -75,
+    "lat_1": 10,
+    "lat_2": 30,
+    "x_0": 0,
+    "y_0": 0,
+    "datum": "WGS84",
+    "units": "km"
+  },
+  "canonical_mask": "/project/disease_ecology/STGNN-output/preflight/canonical_environment_mask.tif",
+  "canonical_mask_sha256": "6b56895dd7fa32e75870831800110a0d014d8d845c4279eb82b89cb5fd693e2e",
+  "required_weekly_range": [
+    "2022-W01",
+    "2026-W46"
+  ],
+  "required_weekly_count": 254,
+  "frozen_fit_weeks": [
+    "2025-W01",
+    "2026-W16"
+  ],
+  "frozen_tolerance": 0.000001,
+  "frozen_bundle": {
+    "/project/disease_ecology/STGNN-output/revised_model_data/raw/feature_manifest.json": "50a2ad88337c219050f921ab53b461da7fe3f293f1a6ac1336cff053a1a727a3",
+    "/project/disease_ecology/STGNN-output/revised_model_data/raw/nodes.parquet": "942215b94236e7b01596c6681aaed4d9c54e07f9e7fcbd68313d6b7998d4050a",
+    "/project/disease_ecology/STGNN-output/revised_model_data/raw/weeks.parquet": "0442ffb577797e82c4fa8c650e0b09c65c487fb774ff9d2f2662885accc42d34",
+    "/project/disease_ecology/STGNN-output/revised_model_data/raw/dynamic_features.npy": "91e353804469e59851e8eaef7c7fc21b7b26614eaccd1299a9f7666b578705df"
+  },
+  "dynamic_predictor_order": [
+    "era5_mintemp",
+    "era5_soilmoist",
+    "era5_lai_low",
+    "agera5_relhum_min",
+    "era5land_tmean",
+    "era5land_soiltemp_l1_mean",
+    "era5land_soiltemp_l2_mean",
+    "era5land_soilwater_l1_mean",
+    "era5land_soilwater_l2_mean",
+    "era5land_surface_pressure_mean",
+    "era5land_lai_high_mean",
+    "era5land_lai_low_mean"
+  ],
+  "artifact_hashes": {
+    "w16_model": {
+      "path": "/project/disease_ecology/STGNN/analysis/structured_a3_evaluation/results/final_a3_model.json",
+      "sha256": "8a6a0a32a1a1e56f810b6aa1eafec5207dc3ac8d45cdf2270999f9721f080d1e"
+    },
+    "w16_manifest": {
+      "path": "/project/disease_ecology/STGNN/analysis/structured_a3_evaluation/results/frozen_a3_evaluation_manifest.json",
+      "sha256": "9d7bc7b9ce41263064104aa933e75771b2b918ed853e4e34145db83c3a2c8f61"
+    },
+    "w29_model": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_fullfit/model/fullfit_a3_model.json",
+      "sha256": "1cb694f4323ac2d05d973b5631539bd4e3a95ed3ffe3a7405a9e35c6b377092e"
+    },
+    "w44_model": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_refresh_2026w44/fullfit_products/model/fullfit_a3_model.json",
+      "sha256": "b1a66a65efbb9a65f6a4c966044d2f87576ee7e6a1d1a294c0fb1855f684f53b"
+    },
+    "w44_csv_manifest": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_refresh_2026w44/fullfit_products/structured_a3_fullfit_output_manifest.csv",
+      "sha256": "52205515e55e42de2ede04259913aac5bb2093fe8b7a5ff98fd41fc4824e73d7"
+    },
+    "production_config": {
+      "path": "/project/disease_ecology/STGNN-production-config/atlas-production.yaml",
+      "sha256": "f51038b5fe553f1281418d7ed2c9f1060ca8fe32957708c80bbc7332b89b1e3d"
+    },
+    "deployment_manifest": {
+      "path": "/project/disease_ecology/STGNN-production-config/deployment_manifest.yaml",
+      "sha256": "0eb09ffe304a929edb0f4d0018b8a0a9eac661fe1b93f95f54be12af10f8a46d",
+      "mtime": "2026-10-07T14:19:54.951856817-05:00"
+    }
+  },
+  "candidate_output_exists": false,
+  "production_checkout_commit": "b1095e7fc8ef94ce4613aa7adcdc643e76a2e927",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "pyarrow": "25.0.1",
+    "rasterio": "1.5.2"
+  },
+  "crs_verification": "Matching Albers projection parameters, WGS84 datum, kilometre units, transform and grid dimensions. PROJ authority-code normalization was unavailable because the Atlas runtime could not find proj.db.",
+  "predictors": {
+    "era5_mintemp": {
+      "weekly_rasters_through_w46": 254,
+      "weekly_inventory_sha256": "2a20a263cab2a6b20a18d5924ffbda5820128956971455b016d101247fd46d2f",
+      "w44_processing_spec": {
+        "variable_spec_hash": "bcc482ea",
+        "weekly_statistic": "minimum",
+        "template_sha256": "4be01f0ecaff35216a72eb8f27e791311af90d35b5a4fff1e46a74edb6dc633b",
+        "support_mask_sha256": null,
+        "aggregation_algorithm_version": "weekly-v3-support-mask"
+      },
+      "frozen_comparison": {
+        "values_compared": 682516,
+        "nonfinite_values": 0,
+        "outside_tolerance": 0,
+        "max_abs_difference": 0
+      },
+      "w47_daily_raster_dates": [
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "recent": {
+        "2026-W45": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5_mintemp/weekly/mintemp_2026-W45.tif",
+          "raster_sha256": "55d9fa060709544624a72101a87ac0d1ff01592bbe4a185130eb78e5a2c77508",
+          "sidecar_sha256": "a8ee782eecdad5c956225a7a9c95b6bca5ec870700130fc8da18b981ea7e0c47",
+          "input_fingerprint": "85d1a5f8",
+          "selected_daily_dates": [
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        },
+        "2026-W46": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5_mintemp/weekly/mintemp_2026-W46.tif",
+          "raster_sha256": "3b0c65655aac4d1a8a406468694d991abdc249cd9e1435b5ecf0433b47e28621",
+          "sidecar_sha256": "d2e70ef0334fb0712805833878d3d13f14f812d1af8287c321a6c8375c273a36",
+          "input_fingerprint": "8d8ef9aa",
+          "selected_daily_dates": [
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        }
+      },
+      "issues": {
+        "2026-W47": [
+          "weekly_raster_missing"
+        ]
+      }
+    },
+    "era5_soilmoist": {
+      "weekly_rasters_through_w46": 254,
+      "weekly_inventory_sha256": "465928ea90a1cf14a6b731378f6a0699ecdcd1b0a9bbdc0d947e84d09f34a118",
+      "w44_processing_spec": {
+        "variable_spec_hash": "774a2e5c",
+        "weekly_statistic": "mean",
+        "template_sha256": "4be01f0ecaff35216a72eb8f27e791311af90d35b5a4fff1e46a74edb6dc633b",
+        "support_mask_sha256": null,
+        "aggregation_algorithm_version": "weekly-v3-support-mask"
+      },
+      "frozen_comparison": {
+        "values_compared": 682516,
+        "nonfinite_values": 0,
+        "outside_tolerance": 0,
+        "max_abs_difference": 0
+      },
+      "w47_daily_raster_dates": [
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "recent": {
+        "2026-W45": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5_soilmoist/weekly/soilmoist_2026-W45.tif",
+          "raster_sha256": "3c45e16a867f1ad17b853d8d51f74368d53105ab52d0688bc1dd49a419268b24",
+          "sidecar_sha256": "9eece43c9e7ec3efebc6f636d403ca7b44ed0e4538d7317e0bcb7830e57fb51a",
+          "input_fingerprint": "ab58a6f2",
+          "selected_daily_dates": [
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        },
+        "2026-W46": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5_soilmoist/weekly/soilmoist_2026-W46.tif",
+          "raster_sha256": "dbda6de84111b7ddbdebbefdb5489d4b1be440ed7f3eab63b6299eda33358bed",
+          "sidecar_sha256": "42f21f640aae61349349c2597f6e46697259144c7a55f4f2ed1e11feaeed915e",
+          "input_fingerprint": "894c192e",
+          "selected_daily_dates": [
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        }
+      },
+      "issues": {
+        "2026-W47": [
+          "weekly_raster_missing"
+        ]
+      }
+    },
+    "era5_lai_low": {
+      "weekly_rasters_through_w46": 254,
+      "weekly_inventory_sha256": "71b472108ee47e920f2cd49bcd840f99689061c0a391c4b1b2f799135c57338b",
+      "w44_processing_spec": {
+        "variable_spec_hash": "9b6e59cf",
+        "weekly_statistic": "mean",
+        "template_sha256": "4be01f0ecaff35216a72eb8f27e791311af90d35b5a4fff1e46a74edb6dc633b",
+        "support_mask_sha256": null,
+        "aggregation_algorithm_version": "weekly-v3-support-mask"
+      },
+      "frozen_comparison": {
+        "values_compared": 682516,
+        "nonfinite_values": 0,
+        "outside_tolerance": 0,
+        "max_abs_difference": 0
+      },
+      "w47_daily_raster_dates": [
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "recent": {
+        "2026-W45": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5_lai_low/weekly/lai_low_2026-W45.tif",
+          "raster_sha256": "2cdd5370c1a4a8072fa533d72dd3a964745842a77aa39437da7d5f4dcae277a7",
+          "sidecar_sha256": "0bfc5fb9ff4fa7223453c6575e9aeff0ba808e90feb4f0cfc4ef20bf315d3b5c",
+          "input_fingerprint": "1f5b3999",
+          "selected_daily_dates": [
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        },
+        "2026-W46": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5_lai_low/weekly/lai_low_2026-W46.tif",
+          "raster_sha256": "ddf51ba2905203209529b01b91d727f52843e242ab8a2f06379d5c494962cc3e",
+          "sidecar_sha256": "cfb0edd9a92efef8c6c24f962aee6097b1c6572f04fb123219420592efb18576",
+          "input_fingerprint": "e5928a55",
+          "selected_daily_dates": [
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        }
+      },
+      "issues": {
+        "2026-W47": [
+          "weekly_raster_missing"
+        ]
+      }
+    },
+    "agera5_relhum_min": {
+      "weekly_rasters_through_w46": 254,
+      "weekly_inventory_sha256": "dec8225bc8c5725ac56eb05d79d91b4dea168ef7262fd3e7ebd340d69678bfa2",
+      "w44_processing_spec": {
+        "variable_spec_hash": "3bdd3e9b",
+        "weekly_statistic": "mean",
+        "template_sha256": "4be01f0ecaff35216a72eb8f27e791311af90d35b5a4fff1e46a74edb6dc633b",
+        "support_mask_sha256": null,
+        "aggregation_algorithm_version": "weekly-v3-support-mask"
+      },
+      "frozen_comparison": {
+        "values_compared": 682516,
+        "nonfinite_values": 0,
+        "outside_tolerance": 0,
+        "max_abs_difference": 0
+      },
+      "w47_daily_raster_dates": [
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "recent": {
+        "2026-W45": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/agera5_relhum_min/weekly/relhum_min_2026-W45.tif",
+          "raster_sha256": "ec7bc6cf8aabbd06327e6ffd4c998b3656c2a744a61d7a141b32b5e066fff5ea",
+          "sidecar_sha256": "01b6e15176b388364ddf6ebbace6fa4ac850c1885279e5d373595b91aa939525",
+          "input_fingerprint": "cb99660d",
+          "selected_daily_dates": [
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        },
+        "2026-W46": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/agera5_relhum_min/weekly/relhum_min_2026-W46.tif",
+          "raster_sha256": "31e028a02589d40c317abafa4d9cc235c62efedd38cdd91cb2b5ad5986c03b7e",
+          "sidecar_sha256": "c97119ff0d74779ca447a1de6baa120605cbbe4d7498aa72bc24806ee1085a1b",
+          "input_fingerprint": "b4c97150",
+          "selected_daily_dates": [
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        }
+      },
+      "issues": {
+        "2026-W47": [
+          "weekly_raster_missing"
+        ]
+      }
+    },
+    "era5land_tmean": {
+      "weekly_rasters_through_w46": 254,
+      "weekly_inventory_sha256": "14c632781e2f83ec313ef595959e97df211afb0a15e4d8b1df65e68281b291b6",
+      "w44_processing_spec": {
+        "variable_spec_hash": "82d8b59f",
+        "weekly_statistic": "mean",
+        "template_sha256": "4be01f0ecaff35216a72eb8f27e791311af90d35b5a4fff1e46a74edb6dc633b",
+        "support_mask_sha256": "24aaaad893d36e8de7975af528d1cdaf8d89b9e15da2969320fd541de39665d5",
+        "aggregation_algorithm_version": "weekly-v3-support-mask"
+      },
+      "frozen_comparison": {
+        "values_compared": 682516,
+        "nonfinite_values": 0,
+        "outside_tolerance": 0,
+        "max_abs_difference": 0
+      },
+      "w47_daily_raster_dates": [
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "recent": {
+        "2026-W45": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_tmean/weekly/era5land_tmean_2026-W45.tif",
+          "raster_sha256": "2327a49e0d9950810ed182fa59ee2fec844cf0c6e1da1568309814e8e0cac03a",
+          "sidecar_sha256": "9607547be5f46e630841c85a44af088741d04f3781ce8b98b2feb51bf5294b72",
+          "input_fingerprint": "6992155a",
+          "selected_daily_dates": [
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        },
+        "2026-W46": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_tmean/weekly/era5land_tmean_2026-W46.tif",
+          "raster_sha256": "0ff50a114aaf2a46ccc64348c216ec90297e45fd804fc4cf29c13acd6e518f2b",
+          "sidecar_sha256": "3cb0c281df331bc0d1fd793169d937ef7306f75b52bc729d4535aeff87d4aa03",
+          "input_fingerprint": "9c0c78ab",
+          "selected_daily_dates": [
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        }
+      },
+      "issues": {
+        "2026-W47": [
+          "weekly_raster_missing"
+        ]
+      }
+    },
+    "era5land_soiltemp_l1_mean": {
+      "weekly_rasters_through_w46": 254,
+      "weekly_inventory_sha256": "4c4d572872dbf809574a0e077d1a1881fa0d7d2ce522c1151337de559a066898",
+      "w44_processing_spec": {
+        "variable_spec_hash": "a8d6f9b4",
+        "weekly_statistic": "mean",
+        "template_sha256": "4be01f0ecaff35216a72eb8f27e791311af90d35b5a4fff1e46a74edb6dc633b",
+        "support_mask_sha256": "24aaaad893d36e8de7975af528d1cdaf8d89b9e15da2969320fd541de39665d5",
+        "aggregation_algorithm_version": "weekly-v3-support-mask"
+      },
+      "frozen_comparison": {
+        "values_compared": 682516,
+        "nonfinite_values": 0,
+        "outside_tolerance": 0,
+        "max_abs_difference": 0
+      },
+      "w47_daily_raster_dates": [
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "recent": {
+        "2026-W45": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_soiltemp_l1_mean/weekly/era5land_soiltemp_l1_mean_2026-W45.tif",
+          "raster_sha256": "a4e65b9f940c2c5a1b9da4036038117ac511eae6d2a46c4988686f9cd94c6e34",
+          "sidecar_sha256": "91aa7afe65a64cb79c67b21a1db8de9bcfbd0f1d027cb42a5487b5099f9bcb7c",
+          "input_fingerprint": "3a32bde7",
+          "selected_daily_dates": [
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        },
+        "2026-W46": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_soiltemp_l1_mean/weekly/era5land_soiltemp_l1_mean_2026-W46.tif",
+          "raster_sha256": "ac57e7182b5a90ad07dd1e7ee12de9852675dbd153f8eff2d066827ad2f1ccba",
+          "sidecar_sha256": "c88ea08f7486fb05c7eb460d4147b20c46e3f48d208d9148ab23915f8cd9a0ee",
+          "input_fingerprint": "be569fe9",
+          "selected_daily_dates": [
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        }
+      },
+      "issues": {
+        "2026-W47": [
+          "weekly_raster_missing"
+        ]
+      }
+    },
+    "era5land_soiltemp_l2_mean": {
+      "weekly_rasters_through_w46": 254,
+      "weekly_inventory_sha256": "a028d49e76c53cc76068047bbed554d8d2e16012aaadc1e45ad05b9080041c15",
+      "w44_processing_spec": {
+        "variable_spec_hash": "c929f2c1",
+        "weekly_statistic": "mean",
+        "template_sha256": "4be01f0ecaff35216a72eb8f27e791311af90d35b5a4fff1e46a74edb6dc633b",
+        "support_mask_sha256": "24aaaad893d36e8de7975af528d1cdaf8d89b9e15da2969320fd541de39665d5",
+        "aggregation_algorithm_version": "weekly-v3-support-mask"
+      },
+      "frozen_comparison": {
+        "values_compared": 682516,
+        "nonfinite_values": 0,
+        "outside_tolerance": 0,
+        "max_abs_difference": 0
+      },
+      "w47_daily_raster_dates": [
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "recent": {
+        "2026-W45": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_soiltemp_l2_mean/weekly/era5land_soiltemp_l2_mean_2026-W45.tif",
+          "raster_sha256": "c621b3c34d26769202b98f723bc8dbb80dfbb3182c495b1d451c1878664e3d28",
+          "sidecar_sha256": "60cac7223cd436284c94db57bd8f6413dafdb077471ecd78994b47bbc8db5b7e",
+          "input_fingerprint": "cabdddf9",
+          "selected_daily_dates": [
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        },
+        "2026-W46": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_soiltemp_l2_mean/weekly/era5land_soiltemp_l2_mean_2026-W46.tif",
+          "raster_sha256": "0116fa550c9c19f6ce072714c8392c08c8ea6e08be50414804e06ee8f3f5878b",
+          "sidecar_sha256": "827426ca580f5feaa967443f2f6a4f1955720f2762bc44772853ed05a93fbd58",
+          "input_fingerprint": "cda22f0f",
+          "selected_daily_dates": [
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        }
+      },
+      "issues": {
+        "2026-W47": [
+          "weekly_raster_missing"
+        ]
+      }
+    },
+    "era5land_soilwater_l1_mean": {
+      "weekly_rasters_through_w46": 254,
+      "weekly_inventory_sha256": "21b6d1d78e4e4075dd77919e677a8fa7abc9b521907aaeefa0021002a6490cfe",
+      "w44_processing_spec": {
+        "variable_spec_hash": "6f54759b",
+        "weekly_statistic": "mean",
+        "template_sha256": "4be01f0ecaff35216a72eb8f27e791311af90d35b5a4fff1e46a74edb6dc633b",
+        "support_mask_sha256": "24aaaad893d36e8de7975af528d1cdaf8d89b9e15da2969320fd541de39665d5",
+        "aggregation_algorithm_version": "weekly-v3-support-mask"
+      },
+      "frozen_comparison": {
+        "values_compared": 682516,
+        "nonfinite_values": 0,
+        "outside_tolerance": 0,
+        "max_abs_difference": 0
+      },
+      "w47_daily_raster_dates": [
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "recent": {
+        "2026-W45": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_soilwater_l1_mean/weekly/era5land_soilwater_l1_mean_2026-W45.tif",
+          "raster_sha256": "8beda240568476ff3c36754585dbd2e8707d027e524c42c1d34929f71d0efb2d",
+          "sidecar_sha256": "434cdca8a4f88e7e6a17b24f4d4c0a5db1524b366d9ddb147fdd0b286bcbea1e",
+          "input_fingerprint": "2d5913b6",
+          "selected_daily_dates": [
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        },
+        "2026-W46": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_soilwater_l1_mean/weekly/era5land_soilwater_l1_mean_2026-W46.tif",
+          "raster_sha256": "2bfc6e55bd0acb923f5177b5e2eceaa920ec4c747d3dafca9cba8396f0ec27f2",
+          "sidecar_sha256": "37a62c5d0836093ee4bca30bcc39d69ae780621d05c91348918be8b30e24b29b",
+          "input_fingerprint": "5b9be242",
+          "selected_daily_dates": [
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        }
+      },
+      "issues": {
+        "2026-W47": [
+          "weekly_raster_missing"
+        ]
+      }
+    },
+    "era5land_soilwater_l2_mean": {
+      "weekly_rasters_through_w46": 254,
+      "weekly_inventory_sha256": "3a8595798b086642f8cb8351f74a4e846c7fabd1c268253ef63de75a06eadcae",
+      "w44_processing_spec": {
+        "variable_spec_hash": "10f02acb",
+        "weekly_statistic": "mean",
+        "template_sha256": "4be01f0ecaff35216a72eb8f27e791311af90d35b5a4fff1e46a74edb6dc633b",
+        "support_mask_sha256": "24aaaad893d36e8de7975af528d1cdaf8d89b9e15da2969320fd541de39665d5",
+        "aggregation_algorithm_version": "weekly-v3-support-mask"
+      },
+      "frozen_comparison": {
+        "values_compared": 682516,
+        "nonfinite_values": 0,
+        "outside_tolerance": 0,
+        "max_abs_difference": 0
+      },
+      "w47_daily_raster_dates": [
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "recent": {
+        "2026-W45": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_soilwater_l2_mean/weekly/era5land_soilwater_l2_mean_2026-W45.tif",
+          "raster_sha256": "6ae6adb4303efb7bc8a660024183620400644672e2644aaf3daf025dcf26eba7",
+          "sidecar_sha256": "008e65d125f34e9c63976eeced7e46371a507adc7d79e1f4ddb8f03952504825",
+          "input_fingerprint": "8652301d",
+          "selected_daily_dates": [
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        },
+        "2026-W46": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_soilwater_l2_mean/weekly/era5land_soilwater_l2_mean_2026-W46.tif",
+          "raster_sha256": "12cf8be2ad4d9a273a86a45157b1974252cb7e912ee8899c0df11702ae382e2e",
+          "sidecar_sha256": "38eeccd4005011fab2b72e39203dc736b6f296d2fe5d9fd61e062ebf298cab95",
+          "input_fingerprint": "cca40158",
+          "selected_daily_dates": [
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        }
+      },
+      "issues": {
+        "2026-W47": [
+          "weekly_raster_missing"
+        ]
+      }
+    },
+    "era5land_surface_pressure_mean": {
+      "weekly_rasters_through_w46": 254,
+      "weekly_inventory_sha256": "5e70a6766dfc099c229fc47b82010d7f0c0b15e4a6faa272e322d12833c5c5f6",
+      "w44_processing_spec": {
+        "variable_spec_hash": "dabc05e0",
+        "weekly_statistic": "mean",
+        "template_sha256": "4be01f0ecaff35216a72eb8f27e791311af90d35b5a4fff1e46a74edb6dc633b",
+        "support_mask_sha256": "24aaaad893d36e8de7975af528d1cdaf8d89b9e15da2969320fd541de39665d5",
+        "aggregation_algorithm_version": "weekly-v3-support-mask"
+      },
+      "frozen_comparison": {
+        "values_compared": 682516,
+        "nonfinite_values": 0,
+        "outside_tolerance": 0,
+        "max_abs_difference": 0
+      },
+      "w47_daily_raster_dates": [
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "recent": {
+        "2026-W45": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_surface_pressure_mean/weekly/era5land_surface_pressure_mean_2026-W45.tif",
+          "raster_sha256": "90d677796fe3eab7aef483ce08e89bac69e0cd9d7c270b00108810b51b463344",
+          "sidecar_sha256": "bf643aff7e4bec0e2da1e7a7a8bb9be895a167ef3fe9cfc1b9bbbba8c42c1763",
+          "input_fingerprint": "a97a484b",
+          "selected_daily_dates": [
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        },
+        "2026-W46": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_surface_pressure_mean/weekly/era5land_surface_pressure_mean_2026-W46.tif",
+          "raster_sha256": "86c04022d21ef2c07876a9f6786c65ed7a9d25c436184a8eaa66ae6e6680fd48",
+          "sidecar_sha256": "3fa7a8d8bf9a3179a25270a9cce80f12f91cb4e335ec66cdaff4e68d06534f08",
+          "input_fingerprint": "e69b40ad",
+          "selected_daily_dates": [
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        }
+      },
+      "issues": {
+        "2026-W47": [
+          "weekly_raster_missing"
+        ]
+      }
+    },
+    "era5land_lai_high_mean": {
+      "weekly_rasters_through_w46": 254,
+      "weekly_inventory_sha256": "ea08c90b8250793608b69408975836b1bcf547656ec4f841a17eba7e19055ec4",
+      "w44_processing_spec": {
+        "variable_spec_hash": "09f19a3d",
+        "weekly_statistic": "mean",
+        "template_sha256": "4be01f0ecaff35216a72eb8f27e791311af90d35b5a4fff1e46a74edb6dc633b",
+        "support_mask_sha256": "24aaaad893d36e8de7975af528d1cdaf8d89b9e15da2969320fd541de39665d5",
+        "aggregation_algorithm_version": "weekly-v3-support-mask"
+      },
+      "frozen_comparison": {
+        "values_compared": 682516,
+        "nonfinite_values": 0,
+        "outside_tolerance": 0,
+        "max_abs_difference": 0
+      },
+      "w47_daily_raster_dates": [
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "recent": {
+        "2026-W45": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_lai_high_mean/weekly/era5land_lai_high_mean_2026-W45.tif",
+          "raster_sha256": "5fca7817c79f64b2411d24f8fd53ab26ec6e11cb2a3848ff6c713acaa3e74daa",
+          "sidecar_sha256": "edeb595ae8f56f4f84447ee1684f8db25fc3b59f952071da4aee49ec1a1ff7e6",
+          "input_fingerprint": "8ed82df3",
+          "selected_daily_dates": [
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        },
+        "2026-W46": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_lai_high_mean/weekly/era5land_lai_high_mean_2026-W46.tif",
+          "raster_sha256": "74b8e5b5e34fd0dcf52e3172f1cda7d8a4def408d6e539ff76e3e1efdd00b9ee",
+          "sidecar_sha256": "81a65152deebbf3b9777785ac59e8fe0c5cbf278b6e9e73df798bbfb4a1ecc87",
+          "input_fingerprint": "a3763853",
+          "selected_daily_dates": [
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        }
+      },
+      "issues": {
+        "2026-W47": [
+          "weekly_raster_missing"
+        ]
+      }
+    },
+    "era5land_lai_low_mean": {
+      "weekly_rasters_through_w46": 254,
+      "weekly_inventory_sha256": "a28c7a60605f018d8b71033b2205f0d67eb889f98e45bdba03b83e12401d0f48",
+      "w44_processing_spec": {
+        "variable_spec_hash": "41a2b585",
+        "weekly_statistic": "mean",
+        "template_sha256": "4be01f0ecaff35216a72eb8f27e791311af90d35b5a4fff1e46a74edb6dc633b",
+        "support_mask_sha256": "24aaaad893d36e8de7975af528d1cdaf8d89b9e15da2969320fd541de39665d5",
+        "aggregation_algorithm_version": "weekly-v3-support-mask"
+      },
+      "frozen_comparison": {
+        "values_compared": 682516,
+        "nonfinite_values": 0,
+        "outside_tolerance": 0,
+        "max_abs_difference": 0
+      },
+      "w47_daily_raster_dates": [
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "recent": {
+        "2026-W45": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_lai_low_mean/weekly/era5land_lai_low_mean_2026-W45.tif",
+          "raster_sha256": "01bdc033b85793cf4c9aa83e1fde063c59d87a38cd74d38f29ca041cc329f2d5",
+          "sidecar_sha256": "315f4d35033107450c3b7bfc1fc1b5e16f8418e009f86193e88f0e48f789adae",
+          "input_fingerprint": "a55c246f",
+          "selected_daily_dates": [
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        },
+        "2026-W46": {
+          "raster": "/project/disease_ecology/cds-datagrab-output/data/production/era5land_lai_low_mean/weekly/era5land_lai_low_mean_2026-W46.tif",
+          "raster_sha256": "0449d13792bc375ad0ae44402a2a5b1de7358c4d4301dc859be4e963caa15a48",
+          "sidecar_sha256": "341498991d0b33a18dadcbf15960fa40902edcf41fc63d17a0aebda734e1151f",
+          "input_fingerprint": "69f755d1",
+          "selected_daily_dates": [
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15"
+          ],
+          "missing_node_values": 0,
+          "grid_matches": true,
+          "crs_matches": true,
+          "issues": []
+        }
+      },
+      "issues": {
+        "2026-W47": [
+          "weekly_raster_missing"
+        ]
+      }
+    }
+  }
+}

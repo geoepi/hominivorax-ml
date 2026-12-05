@@ -158,6 +158,10 @@ def load_config(path: Path) -> tuple[dict[str, Any], str]:
         raise P6Error("PRODUCTION_CONFIG_MODEL_MISMATCH", "production config does not identify the frozen model", "BLOCKED_MODEL_INTEGRITY")
     if config["operational_contract"].get("proxy_id") != "E0_LAST_AVAILABLE":
         raise P6Error("PRODUCTION_CONFIG_PROXY_MISMATCH", "P6 requires the frozen E0_LAST_AVAILABLE proxy", "BLOCKED_PROVENANCE")
+    if "fitted_instance" in config:
+        operation = config["operational_contract"]
+        if operation.get("horizons") != [1, 2, 3] or operation.get("feature_count") != 34 or operation.get("environmental_predictor_count") != 12:
+            raise P6Error("PRODUCTION_CONFIG_INVALID", "fitted-instance P6 dimensions differ", "BLOCKED_PROVENANCE")
     return config, sha256_file(path)
 
 
@@ -236,7 +240,7 @@ def prepare_root(args: argparse.Namespace, mode: str, config_hash: str) -> dict[
         manifest_path = root / "run_manifest.json"
         if manifest_path.exists():
             manifest = load_json(manifest_path)
-            if manifest.get("config_sha256") not in (None, config_hash):
+            if manifest.get("production_config_sha256", manifest.get("config_sha256")) not in (None, config_hash):
                 raise P6Error("RESTART_MANIFEST_MISMATCH", "incomplete run has a different production configuration")
             if args.run_id and manifest.get("run_id") not in (None, args.run_id):
                 raise P6Error("RESTART_MANIFEST_MISMATCH", "incomplete run has a different run ID")
@@ -553,14 +557,153 @@ def write_status(root: Path, run_id: str, terminal_status: str, **extra: Any) ->
     write_json(root / "status.json", {"run_id": run_id, "terminal_status": terminal_status, "updated_at": utc_now(), **extra})
 
 
+def resolve_fitted(args, config):
+    import p6_instances as instances
+
+    try:
+        path = instances.verified(config["fitted_instance"], args.config.parent, "fitted instance manifest")
+        return instances.load_instance(path)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise P6Error("FITTED_INSTANCE_INVALID", str(exc), "BLOCKED_MODEL_INTEGRITY") from exc
+
+
+def validate_fitted_output(predictions, issue_week, run_id, instance_id, model_sha, replay):
+    validate_output(predictions, issue_week, run_id)
+    keys = predictions.sort_values(["horizon", "model_node_id"])
+    if not np.array_equal(keys["model_node_id"], np.tile(np.arange(10037), 3)):
+        raise P6Error("OUTPUT_COVERAGE_INVALID", "missing canonical node keys")
+    if not np.array_equal(keys["horizon"], np.repeat([1, 2, 3], 10037)) or not np.array_equal(
+        keys["target_week"], np.repeat([target_week(issue_week, h) for h in (1, 2, 3)], 10037)
+    ):
+        raise P6Error("OUTPUT_COVERAGE_INVALID", "target weeks or horizons differ")
+    if (keys["model_id"].ne(instance_id).any() or keys["model_sha256"].ne(model_sha).any()
+            or keys["proxy_id"].ne("E0_LAST_AVAILABLE").any()):
+        raise P6Error("OUTPUT_PROVENANCE_INVALID", "output fitted-instance or proxy identity differs")
+    if not keys["warning_flags"].str.split(";").map(lambda flags: ("HISTORICAL_REPLAY" in flags) == replay).all():
+        raise P6Error("OUTPUT_PROVENANCE_INVALID", "output replay label differs")
+    p, conditional, expected, lower, upper = keys[[
+        "p_occurrence", "conditional_count_mean", "expected_count", "full_q025", "full_q975"
+    ]].to_numpy(float).T
+    if (not np.isfinite([p, conditional, expected, lower, upper]).all() or np.any(
+        (p < 0) | (p > 1) | (conditional < 1 - 1e-8) | (expected < 0) | (lower < 0) | (lower > upper)
+    ) or not np.allclose(expected, p * conditional, rtol=1e-12, atol=1e-12)):
+        raise P6Error("OUTPUT_NUMERIC_CONTRACT_INVALID", "probability, interval or expected-count identity failed")
+    if (keys["model_uncertainty_status"].ne("NOT_COMPUTED_OPERATIONALLY").any()
+            or keys[["p_boot_sd", "expected_boot_sd"]].notna().to_numpy().any()
+            or not keys["warning_flags"].str.contains("PARTIAL_UNCERTAINTY", regex=False).all()):
+        raise P6Error("OUTPUT_UNCERTAINTY_INVALID", "parameter uncertainty status is inconsistent")
+
+
+def execute_fitted(args, config, config_hash):
+    import p6_issue
+    import p6_instances as instances
+
+    fit = resolve_fitted(args, config)
+    model_id, model_sha = fit.data["instance_id"], fit.data["model"]["sha256"]
+    if not args.run_id or not args.issue_week:
+        raise P6Error("MISSING_RUN_ARGUMENT", "run/replay/preflight require --run-id and --issue-week")
+    try:
+        issue = instances.monday(args.issue_week)
+        input_contract = config["issue_inputs"]
+        report, bundle = p6_issue.prepare(fit, args.issue_week, input_contract["receipts_root"],
+                                          input_contract["environmental_root"], args.mode == "replay")
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        raise P6Error("ISSUE_INPUT_INVALID", str(exc), "BLOCKED_INPUT_INVALID") from exc
+    blocked = bool(report["blockers"])
+    missing_codes = {"MISSING_E0_PRODUCTS", "MISSING_ISSUE_RECEIPT"}
+    codes = [item["code"] for item in report["blockers"]]
+    if blocked:
+        readiness_state = ("BLOCKED_PROVENANCE" if "SUPPORT_REFERENCE_INVALID" in codes else
+                           "BLOCKED_INPUT_MISSING" if missing_codes.intersection(codes) else "BLOCKED_INPUT_INVALID")
+    else:
+        readiness_state = "READY_WITH_WARNINGS"
+    warnings = ["PARTIAL_UNCERTAINTY"]
+    if args.mode == "replay":
+        warnings.append("HISTORICAL_REPLAY")
+    report.update({"readiness_state": readiness_state, "run_id": args.run_id, "mode": args.mode,
+                   "issue_timestamp": issue.isoformat() + "T00:00:00Z", "warning_codes": warnings,
+                   "blocking_codes": codes})
+    signature = sha256_payload({"input_report": report, "config": config_hash, "instance": instances.sha(fit.manifest_path)})
+    prior = args.output_root / "run_manifest.json"
+    if prior.is_file():
+        previous = load_json(prior)
+        if previous.get("issue_week") != args.issue_week or previous.get("mode") != args.mode:
+            raise P6Error("RESTART_MANIFEST_MISMATCH", "incomplete run has a different issue week or mode")
+        if previous.get("input_signature") != signature:
+            raise P6Error("RESTART_MANIFEST_MISMATCH", "incomplete run has a different input identity")
+    manifest_path = args.output_root / "run_manifest.json"
+    output = {
+        "run_id": args.run_id, "mode": args.mode, "issue_week": args.issue_week,
+        "target_weeks": report["target_weeks"], "horizons": list(p6_issue.HORIZONS),
+        "architecture": instances.ARCHITECTURE, "model_id": model_id, "model_sha256": model_sha,
+        "fitted_instance_manifest_sha256": instances.sha(fit.manifest_path),
+        "input_signature": signature, "production_config_sha256": config_hash,
+        "code_git_sha": git_sha(), "proxy_id": "E0_LAST_AVAILABLE", "readiness_state": readiness_state,
+        "terminal_status": "PRODUCTION_RUN_BLOCKED" if blocked else "PREFLIGHT_COMPLETE",
+        "warning_codes": warnings, "blocking_codes": codes, "validation_status": "BLOCKED" if blocked else "PASS",
+    }
+    write_json(args.output_root / "input_readiness.json", report)
+    write_json(manifest_path, output)
+    write_stage(args.output_root, "PREFLIGHT_COMPLETE", args.run_id, signature, readiness_state=readiness_state)
+    write_status(args.output_root, args.run_id, output["terminal_status"], readiness_state=readiness_state)
+    maybe_interrupt(args, "PREFLIGHT_COMPLETE")
+    if blocked or args.mode == "preflight":
+        return output
+    for stage in ("INPUTS_VALIDATED", "PREDICTOR_MATRIX_COMPLETE"):
+        write_stage(args.output_root, stage, args.run_id, signature)
+        maybe_interrupt(args, stage)
+    try:
+        predictions, thresholds = p6_issue.predict(fit, report, bundle)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise P6Error("FITTED_INFERENCE_FAILED", str(exc)) from exc
+    predictions = add_metadata(predictions, args.run_id, warnings, args.mode)
+    for stage in ("INFERENCE_COMPLETE", "SUPPORT_COMPLETE"):
+        write_stage(args.output_root, stage, args.run_id, signature)
+        maybe_interrupt(args, stage)
+    validate_fitted_output(predictions, args.issue_week, args.run_id, model_id, model_sha, args.mode == "replay")
+    path = args.output_root / "predictions.parquet"
+    write_parquet(path, predictions)
+    output_hash = sha256_file(path)
+    monitor = support_monitoring(predictions)
+    monitoring_reference = load_json(args.reference_monitoring) if args.reference_monitoring else None
+    monitor["drift"] = drift_state(monitor, monitoring_reference, config)
+    monitor["model_id"], monitor["model_sha256"] = model_id, model_sha
+    write_json(args.output_root / "monitoring_record.json", monitor)
+    write_json(args.output_root / "support_summary.json", {
+        "reference_sha256": fit.data["support_reference"]["sha256"],
+        "method": fit.support["method"], "thresholds": thresholds,
+        "support_class_counts": monitor["support_class_counts"], "uncertainty": fit.data["uncertainty"],
+    })
+    write_csv(args.output_root / "output_schema.csv", pd.DataFrame({"field": OUTPUT_COLUMNS}))
+    write_stage(args.output_root, "OUTPUT_VALIDATED", args.run_id, signature, output_sha256=output_hash)
+    maybe_interrupt(args, "OUTPUT_VALIDATED")
+    output.update({"output_sha256": output_hash, "output_row_count": len(predictions),
+                   "terminal_status": "HISTORICAL_REPLAY_COMPLETE" if args.mode == "replay" else "PRODUCTION_RUN_COMPLETE_WITH_WARNINGS"})
+    write_json(manifest_path, output)
+    for stage in ("MANIFEST_COMPLETE", "RUN_COMPLETE"):
+        write_stage(args.output_root, stage, args.run_id, signature, output_sha256=output_hash)
+        maybe_interrupt(args, stage)
+    write_status(args.output_root, args.run_id, "RUN_COMPLETE", output_sha256=output_hash)
+    return output
+
+
 def execute(args: argparse.Namespace) -> dict[str, Any]:
     started = time.time()
     config, config_hash = load_config(args.config)
     args.config_data = config
     verify_referenced_hashes(config)
-    existing = prepare_root(args, args.mode, config_hash)
+    if args.mode == "resolve":
+        if "fitted_instance" in config:
+            fit = resolve_fitted(args, config)
+            return {"architecture": MODEL_ID, "selected_instance": fit.data["instance_id"],
+                    "model_sha256": fit.data["model"]["sha256"], "production_config_sha256": config_hash}
+        _, path, _ = verify_frozen_model()
+        return {"architecture": MODEL_ID, "selected_instance": MODEL_ID, "model_sha256": sha256_file(path)}
+    prepare_root(args, args.mode, config_hash)
     if args.mode == "verify":
-        return verify_run(args.output_root, config, config_hash)
+        return verify_run(args.output_root, config, config_hash, args.config)
+    if "fitted_instance" in config:
+        return execute_fitted(args, config, config_hash)
     if not args.run_id or not args.issue_week:
         raise P6Error("MISSING_RUN_ARGUMENT", "run/replay/preflight require --run-id and --issue-week")
     parse_iso_week(args.issue_week)
@@ -628,7 +771,7 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
     return run_manifest
 
 
-def verify_run(root: Path, config: dict[str, Any], config_hash: str) -> dict[str, Any]:
+def verify_run(root: Path, config: dict[str, Any], config_hash: str, config_path: Path | None = None) -> dict[str, Any]:
     status = load_json(root / "status.json")
     manifest = load_json(root / "run_manifest.json")
     if status.get("terminal_status") != "RUN_COMPLETE":
@@ -642,7 +785,15 @@ def verify_run(root: Path, config: dict[str, Any], config_hash: str) -> dict[str
     if observed_hash != manifest.get("output_sha256") or observed_hash != status.get("output_sha256"):
         raise P6Error("OUTPUT_HASH_MISMATCH", "completed output checksum does not match manifest/status")
     frame = pd.read_parquet(output)
-    validate_output(frame, str(manifest["issue_week"]), str(manifest["run_id"]))
+    if "fitted_instance" in config:
+        fit = resolve_fitted(argparse.Namespace(config=config_path), config)
+        identity = (fit.data["instance_id"], fit.data["model"]["sha256"])
+        if (manifest.get("model_id"), manifest.get("model_sha256")) != identity:
+            raise P6Error("PROVENANCE_HASH_MISMATCH", "run fitted instance differs from verified selector")
+        validate_fitted_output(frame, str(manifest["issue_week"]), str(manifest["run_id"]),
+                               *identity, manifest["mode"] == "replay")
+    else:
+        validate_output(frame, str(manifest["issue_week"]), str(manifest["run_id"]))
     for stage in P6_STAGES:
         if not stage_path(root, stage).exists():
             raise P6Error("MISSING_STAGE_MARKER", f"completed run lacks stage marker {stage}")
@@ -658,11 +809,13 @@ def write_delayed_evaluation_template(root: Path, run_id: str) -> Path:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("preflight", "production", "verify", "replay"), required=True)
+    parser.add_argument("--mode", choices=("preflight", "production", "verify", "replay", "resolve"), required=True)
     parser.add_argument("--issue-week")
     parser.add_argument("--run-id")
-    parser.add_argument("--output-root", type=Path, required=True)
-    parser.add_argument("--config", type=Path, default=REPOSITORY_ROOT / "config" / "p6_production_config.json")
+    parser.add_argument("--output-root", type=Path)
+    config_source = parser.add_mutually_exclusive_group()
+    config_source.add_argument("--config", type=Path)
+    config_source.add_argument("--atlas-config", type=Path, help="production selector YAML with a pinned P6 configuration")
     parser.add_argument("--model-output", type=Path)
     parser.add_argument("--front-features", type=Path)
     parser.add_argument("--road-night", type=Path)
@@ -673,10 +826,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--stop-after-stage", choices=P6_STAGES)
     parser.add_argument("--write-delayed-template", action="store_true")
     args = parser.parse_args()
-    if args.mode != "verify":
+    if args.output_root is None and args.mode != "resolve":
+        parser.error("--output-root is required for this mode")
+    if args.atlas_config:
+        sys.path.insert(0, str(REPOSITORY_ROOT / "scripts"))
+        from a3_pipeline import load_yaml
+        import p6_instances as instances
+
+        try:
+            selected = load_yaml(args.atlas_config)["p6_inference_config"]
+            args.config = instances.verified(selected, args.atlas_config.parent, "active P6 configuration")
+        except (ValueError, RuntimeError, OSError, KeyError, TypeError) as exc:
+            parser.error(f"active selector invalid: {exc}")
+    if args.config is None:
+        args.config = REPOSITORY_ROOT / "config" / "p6_production_config.json"
+    if args.mode not in {"verify", "resolve"} and "fitted_instance" not in load_json(args.config):
         missing = [name for name in ("model_output", "front_features", "road_night", "soil", "p4_root") if getattr(args, name) is None]
         if missing:
-            parser.error("missing required input arguments: " + ", ".join(missing))
+            parser.error("missing required W16 input arguments: " + ", ".join(missing))
     return args
 
 
@@ -687,13 +854,16 @@ def main() -> int:
         if args.write_delayed_template and args.run_id:
             result["delayed_outcome_template"] = str(write_delayed_evaluation_template(args.output_root, args.run_id))
         print(json.dumps(jsonable(result), indent=2, sort_keys=True))
-        return 0
+        return 2 if args.mode == "production" and result.get("terminal_status") == "PRODUCTION_RUN_BLOCKED" else 0
     except P6Interrupted as exc:
         args.output_root.mkdir(parents=True, exist_ok=True)
         write_status(args.output_root, args.run_id or "unknown", exc.state, error_code=exc.code, message=exc.message)
         print(json.dumps({"terminal_status": exc.state, "error_code": exc.code, "message": exc.message}, indent=2), file=sys.stderr)
         return 75
     except P6Error as exc:
+        if args.output_root is None or args.mode == "verify":
+            print(json.dumps({"error_code": exc.code, "readiness_state": exc.state, "message": exc.message}), file=sys.stderr)
+            return 2
         args.output_root.mkdir(parents=True, exist_ok=True)
         payload = {"run_id": args.run_id, "mode": args.mode, "issue_week": args.issue_week, "terminal_status": "PRODUCTION_RUN_FAILED" if exc.state != "PRODUCTION_RUN_BLOCKED" else "PRODUCTION_RUN_BLOCKED", "error_code": exc.code, "message": exc.message, "readiness_state": exc.state, "updated_at": utc_now()}
         completed = False

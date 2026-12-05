@@ -1,28 +1,28 @@
 # Current model and repository status
 
-**Status date:** 2026-11-22. This is the canonical current-status record; the
-README and `MODEL_STATUS.md` link here for detail.
+**Status date** 2026-12-05.
 
-**Supported architecture:** `STRUCTURED_A3`, the frozen 34-predictor
-spatiotemporal hurdle specification. **Original scientific training cutoff:**
-2026-W16. The W16 freeze and its development history remain unchanged.
+The supported architecture is the frozen 34-predictor `STRUCTURED_A3`
+spatiotemporal hurdle specification. W16 remains the immutable original
+scientific qualification reference. The project owner adopted the
+[routine refresh policy](routine_model_refresh.md) and accepted W46 as the
+latest validated refit under the unchanged specification.
 
-**Candidate status:** `CANDIDATE_READY_FOR_REVIEW_NOT_PRODUCTION_QUALIFIED`.
+**Candidate status:** W46 routine fit accepted and operationally active. Forecast readiness is tracked independently.
 
-| Record | Date and horizon | Model identity | Artifact root | Qualification / operational state |
-|---|---|---|---|---|
-| Original frozen scientific specification | Frozen 2026-10-06; fit 2025-W01–2026-W16 | `STRUCTURED_A3`; frozen metadata/coefficients SHA-256 `8a6a0a32a1a1e56f810b6aa1eafec5207dc3ac8d45cdf2270999f9721f080d1e` | `config/production_model_freeze.json`; `analysis/structured_a3_evaluation/results/final_a3_model.json` | Specification frozen; original P0 identity retained |
-| Previously active production artifact | W29 full fit; isolation last documented 2026-11-19 | `STRUCTURED_A3` W29 full fit; model SHA-256 begins `1cb694f`; active configuration SHA-256 begins `f51038` | Atlas `/project/disease_ecology/STGNN-output/structured_a3_fullfit`; deployed manifest under `/project/disease_ecology/STGNN-production/deployment_manifest.yaml` | Remains the active production artifact according to the 2026-11-19 isolation record; this repository does not establish the deployed release tag |
-| Latest completed candidate full fit | Fit completed 2026-11-19; training 2025-W01–2026-W44 | `STRUCTURED_A3_2026W44`; model SHA-256 `b1a66a65efbb9a65f6a4c966044d2f87576ee7e6a1d1a294c0fb1855f684f53b` | Atlas `/project/disease_ecology/STGNN-output/structured_a3_refresh_2026w44`; aggregate identity and provenance in `analysis/structured_a3_data_refresh_2026w44/` | `CANDIDATE_READY_FOR_REVIEW_NOT_PRODUCTION_QUALIFIED`; not promoted |
-| W44 Q1 retrospective evaluation | Completed 2026-11-21; 26 origin fits and 78 horizon blocks | W44 candidate; E0 primary and E1 sensitivity; 2,348,658 row predictions | Repository aggregates in `analysis/structured_a3_data_refresh_2026w44/qualification_execution/results/2026w44_q1_retrospective/`; row-level archive remains on Atlas at `/project/disease_ecology/STGNN-output/structured_a3_2026w44_q1_retrospective_attempt02/` | `COMPLETED`; target maturity is uncertified, scoring eligibility is limited, and scientific qualification decision is `NOT_ASSIGNED` |
-| Independent prospective qualification of the fixed W44 candidate | Not yet executed; requires eligible post-issue origins and mature outcomes | `STRUCTURED_A3_2026W44` fixed candidate | No prospective result root exists | Pending; no prospective qualification or production decision is claimed |
+| Fitted instance | Fit horizon | Model SHA-256 | Scientific and operational disposition |
+| --- | --- | --- | --- |
+| Original W16 | 2025-W01–2026-W16 | `8a6a0a32a1a1e56f810b6aa1eafec5207dc3ac8d45cdf2270999f9721f080d1e` | Immutable original qualification reference and the identity pinned by the repository P6 contract. |
+| W29 | 2025-W01–2026-W29 | `1cb694f4323ac2d05d973b5631539bd4e3a95ed3ffe3a7405a9e35c6b377092e` | Historical full fit and rollback baseline. Preserved under the preceding Atlas release. |
+| W44 | 2025-W01–2026-W44 | `b1a66a65efbb9a65f6a4c966044d2f87576ee7e6a1d1a294c0fb1855f684f53b` | Historical candidate full fit with recorded disposition `CANDIDATE_READY_FOR_REVIEW_NOT_PRODUCTION_QUALIFIED`. Its Q1 retrospective scientific qualification decision remains `NOT_ASSIGNED` because target maturity was uncertified. |
+| `STRUCTURED_A3_2026W46` | 2025-W01–2026-W46 | `6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8` | Routine fit accepted and operationally active. No independent prospective improvement has been demonstrated. |
 
-The W44 observation source contains 164,767 records through W46. The W44
-candidate used the accepted source checksum shown above and excluded W45–W46
-from its training horizon. The missing reporting-completeness certificate and
-unexplained historical revisions remain limitations. The historical Q1
-replay uses revised-vintage outcomes and cannot establish prospective
-qualification.
+W46 reporting completeness is provisional and CRS authority normalization
+remains unresolved. The [W46 activation record](../../analysis/structured_a3_data_refresh_2026w46/p6_activation.md)
+records the verified `v1.0.3-research` release, the active selector, and the
+W29 rollback archive. Issue weeks W49 and W50 remain `BLOCKED_INPUT_MISSING`
+for E0 and issue-receipt availability. They retain the W46 model selection
+and produced no forecasts. See the [data and artifact map](data_artifact_map.md).
 
 ## Scientific findings and limitations
 
@@ -44,10 +44,8 @@ qualification.
 
 ## Execution pathways
 
-The P6 operational inference command, P0–P5 descriptive full-fit pipeline,
-and W44 development candidate-refresh workflow have different purposes and
-output roots. Their contracts are documented in the
-[production entrypoint inventory](../release/production_entrypoint_inventory.md).
-The proposed separation of routine data refresh and performance monitoring
-is recorded in [routine model refresh](routine_model_refresh.md); it is not
-approved policy and does not change existing qualification requirements.
+The P6 operational inference command, P0–P5 descriptive full-fit and
+evaluation pipeline, and routine refresh workflow have distinct contracts.
+See the [production entrypoint inventory](../release/production_entrypoint_inventory.md)
+and [production runbook](../production_runbook.md). Independent monitoring
+uses registered issue-time predictions and mature outcomes.

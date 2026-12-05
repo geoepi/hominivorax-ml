@@ -1,0 +1,120 @@
+{
+  "environment": {
+    "era5_mintemp": {
+      "weekly_count": 254,
+      "weekly_inventory_sha256": "2a20a263cab2a6b20a18d5924ffbda5820128956971455b016d101247fd46d2f",
+      "w45_w46_daily_checksums_match": true
+    },
+    "era5_soilmoist": {
+      "weekly_count": 254,
+      "weekly_inventory_sha256": "465928ea90a1cf14a6b731378f6a0699ecdcd1b0a9bbdc0d947e84d09f34a118",
+      "w45_w46_daily_checksums_match": true
+    },
+    "era5_lai_low": {
+      "weekly_count": 254,
+      "weekly_inventory_sha256": "71b472108ee47e920f2cd49bcd840f99689061c0a391c4b1b2f799135c57338b",
+      "w45_w46_daily_checksums_match": true
+    },
+    "agera5_relhum_min": {
+      "weekly_count": 254,
+      "weekly_inventory_sha256": "dec8225bc8c5725ac56eb05d79d91b4dea168ef7262fd3e7ebd340d69678bfa2",
+      "w45_w46_daily_checksums_match": true
+    },
+    "era5land_tmean": {
+      "weekly_count": 254,
+      "weekly_inventory_sha256": "14c632781e2f83ec313ef595959e97df211afb0a15e4d8b1df65e68281b291b6",
+      "w45_w46_daily_checksums_match": true
+    },
+    "era5land_soiltemp_l1_mean": {
+      "weekly_count": 254,
+      "weekly_inventory_sha256": "4c4d572872dbf809574a0e077d1a1881fa0d7d2ce522c1151337de559a066898",
+      "w45_w46_daily_checksums_match": true
+    },
+    "era5land_soiltemp_l2_mean": {
+      "weekly_count": 254,
+      "weekly_inventory_sha256": "a028d49e76c53cc76068047bbed554d8d2e16012aaadc1e45ad05b9080041c15",
+      "w45_w46_daily_checksums_match": true
+    },
+    "era5land_soilwater_l1_mean": {
+      "weekly_count": 254,
+      "weekly_inventory_sha256": "21b6d1d78e4e4075dd77919e677a8fa7abc9b521907aaeefa0021002a6490cfe",
+      "w45_w46_daily_checksums_match": true
+    },
+    "era5land_soilwater_l2_mean": {
+      "weekly_count": 254,
+      "weekly_inventory_sha256": "3a8595798b086642f8cb8351f74a4e846c7fabd1c268253ef63de75a06eadcae",
+      "w45_w46_daily_checksums_match": true
+    },
+    "era5land_surface_pressure_mean": {
+      "weekly_count": 254,
+      "weekly_inventory_sha256": "5e70a6766dfc099c229fc47b82010d7f0c0b15e4a6faa272e322d12833c5c5f6",
+      "w45_w46_daily_checksums_match": true
+    },
+    "era5land_lai_high_mean": {
+      "weekly_count": 254,
+      "weekly_inventory_sha256": "ea08c90b8250793608b69408975836b1bcf547656ec4f841a17eba7e19055ec4",
+      "w45_w46_daily_checksums_match": true
+    },
+    "era5land_lai_low_mean": {
+      "weekly_count": 254,
+      "weekly_inventory_sha256": "a28c7a60605f018d8b71033b2205f0d67eb889f98e45bdba03b83e12401d0f48",
+      "w45_w46_daily_checksums_match": true
+    }
+  },
+  "protected_inputs": {
+    "w16_model": {
+      "path": "/project/disease_ecology/STGNN/analysis/structured_a3_evaluation/results/final_a3_model.json",
+      "sha256": "8a6a0a32a1a1e56f810b6aa1eafec5207dc3ac8d45cdf2270999f9721f080d1e"
+    },
+    "w16_manifest": {
+      "path": "/project/disease_ecology/STGNN/analysis/structured_a3_evaluation/results/frozen_a3_evaluation_manifest.json",
+      "sha256": "9d7bc7b9ce41263064104aa933e75771b2b918ed853e4e34145db83c3a2c8f61"
+    },
+    "w29_model": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_fullfit/model/fullfit_a3_model.json",
+      "sha256": "1cb694f4323ac2d05d973b5631539bd4e3a95ed3ffe3a7405a9e35c6b377092e"
+    },
+    "w44_model": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_refresh_2026w44/fullfit_products/model/fullfit_a3_model.json",
+      "sha256": "b1a66a65efbb9a65f6a4c966044d2f87576ee7e6a1d1a294c0fb1855f684f53b"
+    },
+    "w44_csv_manifest": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_refresh_2026w44/fullfit_products/structured_a3_fullfit_output_manifest.csv",
+      "sha256": "52205515e55e42de2ede04259913aac5bb2093fe8b7a5ff98fd41fc4824e73d7"
+    },
+    "production_config": {
+      "path": "/project/disease_ecology/STGNN-production-config/atlas-production.yaml",
+      "sha256": "f51038b5fe553f1281418d7ed2c9f1060ca8fe32957708c80bbc7332b89b1e3d"
+    },
+    "deployment_manifest": {
+      "path": "/project/disease_ecology/STGNN-production-config/deployment_manifest.yaml",
+      "sha256": "0eb09ffe304a929edb0f4d0018b8a0a9eac661fe1b93f95f54be12af10f8a46d",
+      "mtime": "2026-10-07T14:19:54.951856817-05:00"
+    },
+    "anthropogenic": {
+      "path": "/project/disease_ecology/STGNN-output/predictor_augmentation/static/road_night_node_features.parquet",
+      "sha256": "cb9c6275141cdad33f3563b1c4125d6f97afd7381325a71dcf20d5e1e76e26c6"
+    },
+    "soil": {
+      "path": "/project/disease_ecology/STGNN-output/soil_feature_screening_resumed_s1/soil_node_features.parquet",
+      "sha256": "58fcd1314c91f4d792ee221e9d9b7d9d01676087ea953b81a602dc2345bfd4b9"
+    },
+    "boundary": {
+      "path": "/project/disease_ecology/NWScrewworm/data/processed_data/spatial_domain/study_states.gpkg",
+      "sha256": "b2176d82a2d0b4ec44d1c23c5bac5ba43fbe5a53eeede593c4ea0f5cf8924f58"
+    },
+    "canonical_mask": {
+      "path": "/project/disease_ecology/STGNN-output/preflight/canonical_environment_mask.tif",
+      "sha256": "6b56895dd7fa32e75870831800110a0d014d8d845c4279eb82b89cb5fd693e2e"
+    }
+  },
+  "corrected_sha256": "53fbb89aa842068a6ac373f9c7f5aa9a703eb024372a7d35408224df6afe85e4",
+  "original_sha256": "a29932fefdf7d6ed0ac12fc1a7401a91ee29c480bb78e846addde14c31740327",
+  "accepted_november_sha256": "784168081cc1d3206f3537b8731994cbfc34be15be7c515fe06710d4ea9bdaac",
+  "frozen_bundle": {
+    "/project/disease_ecology/STGNN-output/revised_model_data/raw/feature_manifest.json": "50a2ad88337c219050f921ab53b461da7fe3f293f1a6ac1336cff053a1a727a3",
+    "/project/disease_ecology/STGNN-output/revised_model_data/raw/nodes.parquet": "942215b94236e7b01596c6681aaed4d9c54e07f9e7fcbd68313d6b7998d4050a",
+    "/project/disease_ecology/STGNN-output/revised_model_data/raw/weeks.parquet": "0442ffb577797e82c4fa8c650e0b09c65c487fb774ff9d2f2662885accc42d34",
+    "/project/disease_ecology/STGNN-output/revised_model_data/raw/dynamic_features.npy": "91e353804469e59851e8eaef7c7fc21b7b26614eaccd1299a9f7666b578705df"
+  }
+}

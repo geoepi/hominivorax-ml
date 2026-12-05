@@ -1,16 +1,18 @@
 # Production qualification plan
 
-This plan records the order, scope, and decision boundaries for qualifying the
-frozen `STRUCTURED_A3` primary production candidate. The exact P0 object is
-defined by [`config/production_model_freeze.json`](../config/production_model_freeze.json)
-and summarized in [`production_model_freeze.md`](production_model_freeze.md).
+This plan records the order, scope, and decision boundaries for initial
+scientific qualification of the `STRUCTURED_A3` specification and for
+substantive scientific changes. The immutable W16 P0 object is defined by
+[`config/production_model_freeze.json`](../config/production_model_freeze.json)
+and summarized in [the freeze record](production_model_freeze.md).
 
-The later `STRUCTURED_A3_2026W44` full fit is a separate candidate and is not
-qualified by the W16 P1–P7 outcomes. Its W44 qualification design is planning
-material; its Q1 retrospective result is descriptive with decision
-`NOT_ASSIGNED` because target maturity is uncertified. No automatic or routine
-refresh exception to the acceptance requirements below is in force. See the
-[current status](current/status.md) and [decision register](current/model_development_decisions.md).
+On 2026-12-05 the project owner adopted the
+[routine refresh policy](current/routine_model_refresh.md). Routine refits
+that preserve the specification follow its fit-acceptance and operational
+activation checks. Scientific evidence for the W16 reference remains tied to
+that fit and its evaluation. W44 Q1 retrospective results remain descriptive
+with scientific decision `NOT_ASSIGNED` because target maturity was uncertified.
+Periodic prospective monitoring has its own evidence and decision record.
 
 ## Qualification sequence
 
@@ -77,5 +79,5 @@ qualification result cannot be used to rewrite the P0 record retroactively.
 
 This plan does not authorize P1–P7 analyses, release tagging, or manuscript
 claims by itself. Each phase requires its own scoped decision record and
-validation evidence. The frozen candidate remains a production candidate under
-qualification until the complete decision process is finished.
+validation evidence. A new or materially revised specification remains a
+candidate until its qualification decision process is complete.

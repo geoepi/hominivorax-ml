@@ -1,0 +1,466 @@
+{
+  "common_node_weeks": 963552,
+  "common_weeks": 96,
+  "response_count_changed_rows": 93,
+  "response_occurrence_changed_rows": 14,
+  "response_net_count_change_on_common_support": -41,
+  "response_total_in_added_w45_w46": 1616,
+  "w44_fit_on_w44_response": {
+    "joint_nll": 0.08488487186975027,
+    "brier": 0.014535394893837844,
+    "pr_auc": 0.4645701687647018,
+    "mean_p": 0.022473242909589453,
+    "mean_expected": 0.05742842648948698,
+    "observed_occurrence_prevalence": 0.02247309953173259,
+    "observed_total": 59180,
+    "predicted_total": 55335.27520079816,
+    "observed_to_predicted_count_ratio": 1.0694805399494314,
+    "occurrence_calibration_intercept": 0.35536569960709635,
+    "occurrence_calibration_slope": 1.2788492613235078,
+    "occurrence_calibration_status": "estimable",
+    "conditional_count_nll": 1.698414292058778,
+    "conditional_count_mae": 1.7122182411200955,
+    "conditional_count_rmse": 2.7966000934814494,
+    "conditional_observed_positive_mean": 2.732982358917521,
+    "conditional_predicted_positive_mean": 2.713073942384834,
+    "unconditional_expected_count_mae": 0.07821524931202158
+  },
+  "w44_fit_on_w46_common_response": {
+    "joint_nll": 0.0848999081856993,
+    "brier": 0.014546679539560221,
+    "pr_auc": 0.4644950460564695,
+    "mean_p": 0.022473242909589453,
+    "mean_expected": 0.05742842648948698,
+    "observed_occurrence_prevalence": 0.022487629105642455,
+    "observed_total": 59139,
+    "predicted_total": 55335.27520079816,
+    "observed_to_predicted_count_ratio": 1.0687396020964757,
+    "occurrence_calibration_intercept": 0.3550629016827526,
+    "occurrence_calibration_slope": 1.2775988963529412,
+    "occurrence_calibration_status": "estimable",
+    "conditional_count_nll": 1.6963226639114755,
+    "conditional_count_mae": 1.7107326111333356,
+    "conditional_count_rmse": 2.7935058331268343,
+    "conditional_observed_positive_mean": 2.729324349270814,
+    "conditional_predicted_positive_mean": 2.7124381034348266,
+    "unconditional_expected_count_mae": 0.07816838050069215
+  },
+  "w46_fit_on_w44_common_response": {
+    "joint_nll": 0.08493875960644967,
+    "brier": 0.014544140206888758,
+    "pr_auc": 0.46544402674098617,
+    "mean_p": 0.02236036427283992,
+    "mean_expected": 0.05651004992469439,
+    "observed_occurrence_prevalence": 0.02247309953173259,
+    "observed_total": 59180,
+    "predicted_total": 54450.37162503913,
+    "observed_to_predicted_count_ratio": 1.0868612689648924,
+    "occurrence_calibration_intercept": 0.37980433966417454,
+    "occurrence_calibration_slope": 1.2889113073578453,
+    "occurrence_calibration_status": "estimable",
+    "conditional_count_nll": 1.698620956826345,
+    "conditional_count_mae": 1.7048189221033063,
+    "conditional_count_rmse": 2.798277966397012,
+    "conditional_observed_positive_mean": 2.732982358917521,
+    "conditional_predicted_positive_mean": 2.6889929532579737,
+    "unconditional_expected_count_mae": 0.07785953048092208
+  },
+  "w46_fit_on_w46_common_response": {
+    "joint_nll": 0.0849533909882689,
+    "brier": 0.014555446160475851,
+    "pr_auc": 0.4653681764174037,
+    "mean_p": 0.02236036427283992,
+    "mean_expected": 0.05651004992469439,
+    "observed_occurrence_prevalence": 0.022487629105642455,
+    "observed_total": 59139,
+    "predicted_total": 54450.37162503913,
+    "observed_to_predicted_count_ratio": 1.08610828971468,
+    "occurrence_calibration_intercept": 0.37947589256928155,
+    "occurrence_calibration_slope": 1.2876469323034025,
+    "occurrence_calibration_status": "estimable",
+    "conditional_count_nll": 1.696512500300198,
+    "conditional_count_mae": 1.7033151623932468,
+    "conditional_count_rmse": 2.7951653440919473,
+    "conditional_observed_positive_mean": 2.729324349270814,
+    "conditional_predicted_positive_mean": 2.6883438753278344,
+    "unconditional_expected_count_mae": 0.07781265786913932
+  },
+  "w46_full_window_apparent_fit": {
+    "joint_nll": 0.08655401293772523,
+    "brier": 0.014928024692530444,
+    "pr_auc": 0.46003700610412673,
+    "mean_p": 0.022901362084188505,
+    "mean_expected": 0.05772880541161243,
+    "observed_occurrence_prevalence": 0.02290098065728234,
+    "observed_total": 60755,
+    "predicted_total": 56783.55395180269,
+    "observed_to_predicted_count_ratio": 1.069940075458613,
+    "occurrence_calibration_intercept": 0.3593045984760075,
+    "occurrence_calibration_slope": 1.2772941645873312,
+    "occurrence_calibration_status": "estimable",
+    "conditional_count_nll": 1.6791578700396235,
+    "conditional_count_mae": 1.6883125818553701,
+    "conditional_count_rmse": 2.765096066685148,
+    "conditional_observed_positive_mean": 2.6971055669004707,
+    "conditional_predicted_positive_mean": 2.6775560446628193,
+    "unconditional_expected_count_mae": 0.07903817242395494
+  },
+  "spatial_residual_morans_i": {
+    "w44_common_corrected_response": {
+      "occurrence": {
+        "weekly_mean": 0.12010212278650001,
+        "weekly_median": 0.1202295198395413,
+        "weekly_min": -0.11195828972816953,
+        "weekly_max": 0.24635514349895704
+      },
+      "expected_count": {
+        "weekly_mean": 0.144934139819807,
+        "weekly_median": 0.14188039484889725,
+        "weekly_min": -0.04643297359197302,
+        "weekly_max": 0.3352901753876493
+      }
+    },
+    "w46_common_corrected_response": {
+      "occurrence": {
+        "weekly_mean": 0.1210899786666899,
+        "weekly_median": 0.11935605151575064,
+        "weekly_min": -0.11096559997778825,
+        "weekly_max": 0.24790328286146235
+      },
+      "expected_count": {
+        "weekly_mean": 0.14564419395469813,
+        "weekly_median": 0.14261543549895953,
+        "weekly_min": -0.04525754639115382,
+        "weekly_max": 0.33588089636901275
+      }
+    },
+    "w46_all_fitted_weeks": {
+      "occurrence": {
+        "weekly_mean": 0.12080856082696034,
+        "weekly_median": 0.11900928900679347,
+        "weekly_min": -0.11096559997778825,
+        "weekly_max": 0.24790328286146235
+      },
+      "expected_count": {
+        "weekly_mean": 0.1457731346366576,
+        "weekly_median": 0.14297318416056348,
+        "weekly_min": -0.04525754639115382,
+        "weekly_max": 0.33588089636901275
+      }
+    }
+  },
+  "coefficient_changes": {
+    "occurrence_coefficients": {
+      "reference": "Both slopes and intercept are evaluated under W44 centering and scaling.",
+      "n_parameters": 35,
+      "rms_coefficient_change": 0.005524571714499658,
+      "largest_absolute_changes": [
+        {
+          "predictor": "intercept",
+          "w46_minus_w44_on_w44_scale": 0.029400154859048122,
+          "absolute_difference_in_separately_scaled_coefficients": 0.04771468592974859
+        },
+        {
+          "predictor": "weeks_since_detection_within_50km_log1p",
+          "w46_minus_w44_on_w44_scale": 0.00498578280839207,
+          "absolute_difference_in_separately_scaled_coefficients": 0.00320700982245653
+        },
+        {
+          "predictor": "week_cos",
+          "w46_minus_w44_on_w44_scale": -0.004908342924821077,
+          "absolute_difference_in_separately_scaled_coefficients": 0.004908342924821077
+        },
+        {
+          "predictor": "distance_to_any_prior_positive_log1p",
+          "w46_minus_w44_on_w44_scale": 0.0036364921283038587,
+          "absolute_difference_in_separately_scaled_coefficients": 0.001982013709323882
+        },
+        {
+          "predictor": "week_sin",
+          "w46_minus_w44_on_w44_scale": 0.003603097446494327,
+          "absolute_difference_in_separately_scaled_coefficients": 0.003603097446494327
+        },
+        {
+          "predictor": "distance_to_prev4_positive_log1p",
+          "w46_minus_w44_on_w44_scale": 0.0035789895530866644,
+          "absolute_difference_in_separately_scaled_coefficients": 0.0036600119457049773
+        },
+        {
+          "predictor": "night_illumination",
+          "w46_minus_w44_on_w44_scale": 0.003410866372122047,
+          "absolute_difference_in_separately_scaled_coefficients": 0.0034108663721225327
+        },
+        {
+          "predictor": "era5land_lai_high_mean",
+          "w46_minus_w44_on_w44_scale": -0.003383762581433636,
+          "absolute_difference_in_separately_scaled_coefficients": 0.0034757194753165938
+        }
+      ]
+    },
+    "count_coefficients": {
+      "reference": "Both slopes and intercept are evaluated under W44 centering and scaling.",
+      "n_parameters": 35,
+      "rms_coefficient_change": 0.014639983003629934,
+      "largest_absolute_changes": [
+        {
+          "predictor": "intercept",
+          "w46_minus_w44_on_w44_scale": -0.07025531105195926,
+          "absolute_difference_in_separately_scaled_coefficients": 0.06212552804860083
+        },
+        {
+          "predictor": "week_sin",
+          "w46_minus_w44_on_w44_scale": 0.0223856287766578,
+          "absolute_difference_in_separately_scaled_coefficients": 0.0223856287766578
+        },
+        {
+          "predictor": "era5land_soiltemp_l1_mean",
+          "w46_minus_w44_on_w44_scale": 0.020822158647387318,
+          "absolute_difference_in_separately_scaled_coefficients": 0.020825256451546342
+        },
+        {
+          "predictor": "week_cos",
+          "w46_minus_w44_on_w44_scale": -0.014974799682380788,
+          "absolute_difference_in_separately_scaled_coefficients": 0.014974799682380788
+        },
+        {
+          "predictor": "road_density",
+          "w46_minus_w44_on_w44_scale": 0.014791523579592236,
+          "absolute_difference_in_separately_scaled_coefficients": 0.014791523579593902
+        },
+        {
+          "predictor": "agera5_relhum_min",
+          "w46_minus_w44_on_w44_scale": -0.013437524693133585,
+          "absolute_difference_in_separately_scaled_coefficients": 0.014206001196066659
+        },
+        {
+          "predictor": "era5land_soilwater_l1_mean",
+          "w46_minus_w44_on_w44_scale": 0.0108853658658962,
+          "absolute_difference_in_separately_scaled_coefficients": 0.010965689630515418
+        },
+        {
+          "predictor": "era5_soilmoist",
+          "w46_minus_w44_on_w44_scale": 0.01084175924450187,
+          "absolute_difference_in_separately_scaled_coefficients": 0.010915321157751172
+        }
+      ]
+    }
+  },
+  "prediction_changes_w46_minus_w44": {
+    "all_common_node_weeks": {
+      "node_weeks": 963552,
+      "mean": {
+        "p_occurrence": -0.00011287863674952665,
+        "conditional_count_mean": -0.009809248629301047,
+        "expected_count": -0.0009183765647926055
+      },
+      "mean_absolute": {
+        "p_occurrence": 0.0002420614493485143,
+        "conditional_count_mean": 0.01084178977315513,
+        "expected_count": 0.0012180850481169803
+      },
+      "absolute_q95": {
+        "p_occurrence": 0.0012150708942083627,
+        "conditional_count_mean": 0.030661395840270434,
+        "expected_count": 0.00445582804701497
+      },
+      "max_absolute": {
+        "p_occurrence": 0.37875771504329114,
+        "conditional_count_mean": 2.2644944771455386,
+        "expected_count": 1.8858376026943076
+      }
+    },
+    "by_geographic_domain": {
+      "U.S.-to-40N": {
+        "node_weeks": 663648,
+        "mean": {
+          "p_occurrence": 0.00004576327765122728,
+          "conditional_count_mean": -0.00770544150141453,
+          "expected_count": 0.0000438373686880124
+        },
+        "mean_absolute": {
+          "p_occurrence": 0.000045889488452157635,
+          "conditional_count_mean": 0.007911343266986965,
+          "expected_count": 0.00004629255156322756
+        },
+        "absolute_q95": {
+          "p_occurrence": 0.00010882578114559034,
+          "conditional_count_mean": 0.01873289255579177,
+          "expected_count": 0.00012561014006377727
+        },
+        "max_absolute": {
+          "p_occurrence": 0.2059613164882606,
+          "conditional_count_mean": 0.7060411841630934,
+          "expected_count": 0.48942037278873385
+        }
+      },
+      "Mexico": {
+        "node_weeks": 299904,
+        "mean": {
+          "p_occurrence": -0.00046393227127334864,
+          "conditional_count_mean": -0.014464696348595905,
+          "expected_count": -0.0030476291006924804
+        },
+        "mean_absolute": {
+          "p_occurrence": 0.0006761641272219266,
+          "conditional_count_mean": 0.017326481417564814,
+          "expected_count": 0.0038111073044153616
+        },
+        "absolute_q95": {
+          "p_occurrence": 0.004035330450615491,
+          "conditional_count_mean": 0.056797777986271766,
+          "expected_count": 0.024748810064978324
+        },
+        "max_absolute": {
+          "p_occurrence": 0.37875771504329114,
+          "conditional_count_mean": 2.2644944771455386,
+          "expected_count": 1.8858376026943076
+        }
+      }
+    },
+    "by_w46_strictly_prior_distance_to_any_detection": {
+      "unavailable": {
+        "node_weeks": 0
+      },
+      "0-25 km": {
+        "node_weeks": 89581,
+        "mean": {
+          "p_occurrence": -0.0016651750843491321,
+          "conditional_count_mean": -0.023737978093710137,
+          "expected_count": -0.010178978594461818
+        },
+        "mean_absolute": {
+          "p_occurrence": 0.0020894590740888506,
+          "conditional_count_mean": 0.0329937624800349,
+          "expected_count": 0.012504143744536442
+        },
+        "absolute_q95": {
+          "p_occurrence": 0.006076434058709446,
+          "conditional_count_mean": 0.09333959562179439,
+          "expected_count": 0.050261076391119985
+        },
+        "max_absolute": {
+          "p_occurrence": 0.37875771504329114,
+          "conditional_count_mean": 2.2644944771455386,
+          "expected_count": 1.8858376026943076
+        }
+      },
+      "25-50 km": {
+        "node_weeks": 12195,
+        "mean": {
+          "p_occurrence": 0.00014081044990535348,
+          "conditional_count_mean": -0.014213347161356934,
+          "expected_count": -0.0004126786599587102
+        },
+        "mean_absolute": {
+          "p_occurrence": 0.0005196266584736576,
+          "conditional_count_mean": 0.015906530576378825,
+          "expected_count": 0.0010665066656645994
+        },
+        "absolute_q95": {
+          "p_occurrence": 0.001348215840379363,
+          "conditional_count_mean": 0.03990418363250196,
+          "expected_count": 0.003794444712883789
+        },
+        "max_absolute": {
+          "p_occurrence": 0.017107619594702944,
+          "conditional_count_mean": 0.07736935277298773,
+          "expected_count": 0.019939292554689837
+        }
+      },
+      "50-100 km": {
+        "node_weeks": 19247,
+        "mean": {
+          "p_occurrence": 0.00010343137847500083,
+          "conditional_count_mean": -0.017517981875149278,
+          "expected_count": -0.00001874043963131863
+        },
+        "mean_absolute": {
+          "p_occurrence": 0.00013628332743835481,
+          "conditional_count_mean": 0.017719894074270274,
+          "expected_count": 0.00021055128495483228
+        },
+        "absolute_q95": {
+          "p_occurrence": 0.0003227517625098978,
+          "conditional_count_mean": 0.041043946909229745,
+          "expected_count": 0.0006792661388922607
+        },
+        "max_absolute": {
+          "p_occurrence": 0.0010478380575558999,
+          "conditional_count_mean": 0.07826748894296554,
+          "expected_count": 0.002606130756250734
+        }
+      },
+      "100-250 km": {
+        "node_weeks": 41227,
+        "mean": {
+          "p_occurrence": 0.00008902353884599281,
+          "conditional_count_mean": -0.013682094366938348,
+          "expected_count": 0.000041317509962872147
+        },
+        "mean_absolute": {
+          "p_occurrence": 0.00009617398055548909,
+          "conditional_count_mean": 0.013857465512487111,
+          "expected_count": 0.00010921061046788781
+        },
+        "absolute_q95": {
+          "p_occurrence": 0.0002190571189254251,
+          "conditional_count_mean": 0.0316775098925891,
+          "expected_count": 0.00031776027743112017
+        },
+        "max_absolute": {
+          "p_occurrence": 0.0007253910589487093,
+          "conditional_count_mean": 0.0687637227661071,
+          "expected_count": 0.0014585881717770477
+        }
+      },
+      "250-500 km": {
+        "node_weeks": 58471,
+        "mean": {
+          "p_occurrence": 0.00007223863902498573,
+          "conditional_count_mean": -0.009469338278810663,
+          "expected_count": 0.0000601048356909642
+        },
+        "mean_absolute": {
+          "p_occurrence": 0.00007319391043024481,
+          "conditional_count_mean": 0.009632326050279943,
+          "expected_count": 0.00007036925981564002
+        },
+        "absolute_q95": {
+          "p_occurrence": 0.00017190060253345217,
+          "conditional_count_mean": 0.0221628038566255,
+          "expected_count": 0.0001987381557607454
+        },
+        "max_absolute": {
+          "p_occurrence": 0.0006710411338144411,
+          "conditional_count_mean": 0.058956114885592825,
+          "expected_count": 0.0009247269699205213
+        }
+      },
+      ">500 km": {
+        "node_weeks": 742831,
+        "mean": {
+          "p_occurrence": 0.000038772812331822245,
+          "conditional_count_mean": -0.007669302399735148,
+          "expected_count": 0.00003650228972716495
+        },
+        "mean_absolute": {
+          "p_occurrence": 0.00003884918937185992,
+          "conditional_count_mean": 0.007836864070001193,
+          "expected_count": 0.00003753083447803592
+        },
+        "absolute_q95": {
+          "p_occurrence": 0.00009437594370901952,
+          "conditional_count_mean": 0.018476905128110066,
+          "expected_count": 0.00010752404186982587
+        },
+        "max_absolute": {
+          "p_occurrence": 0.0003690144833741549,
+          "conditional_count_mean": 0.07594276167411596,
+          "expected_count": 0.0006367501593514662
+        }
+      }
+    }
+  },
+  "interpretation": "The common-support cross-score separates changes in scored responses from changes in predictions. The W46 fit combines a longer horizon and a revised vintage; their effects on coefficients cannot be independently attributed without additional fits.",
+  "spatial_residual_morans_i_weekly_file": "weekly_residual_morans_i.csv"
+}

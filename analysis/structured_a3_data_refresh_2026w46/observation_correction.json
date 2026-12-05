@@ -1,0 +1,25 @@
+{
+  "method": "Retain the first occurrence of each exact parsed four-field record. Copy its original CSV record bytes unchanged; stop on malformed or multiline records.",
+  "software": "3.12.14",
+  "original_path": "/project/disease_ecology/NWScrewworm/data/processed_data/case_detections/combined_clean_obs_2026-12-03.csv",
+  "original_sha256": "a29932fefdf7d6ed0ac12fc1a7401a91ee29c480bb78e846addde14c31740327",
+  "original_sha256_after": "a29932fefdf7d6ed0ac12fc1a7401a91ee29c480bb78e846addde14c31740327",
+  "original_rows": 167325,
+  "original_duplicate_groups": 83,
+  "original_rows_in_duplicate_groups": 169,
+  "corrected_path": "/project/disease_ecology/STGNN-output/refresh_inputs/structured_a3_refresh_2026w46_20261203/combined_clean_obs_2026-12-03_exact_deduplicated.csv",
+  "corrected_sha256": "53fbb89aa842068a6ac373f9c7f5aa9a703eb024372a7d35408224df6afe85e4",
+  "corrected_bytes": 6353231,
+  "corrected_rows": 167239,
+  "corrected_creation_utc": "2026-12-05T20:57:51.685609+00:00",
+  "remaining_exact_row_duplicates": 0,
+  "remaining_decimal_date_coordinate_duplicate_groups": 0,
+  "removal_scope": {
+    "total": 86,
+    "w46": 86,
+    "w16": 24,
+    "after_w46": 0
+  },
+  "later_record_bytes_unchanged": true,
+  "weekly_counts_file": "corrected_observation_weekly_counts.csv"
+}

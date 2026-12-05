@@ -1,11 +1,10 @@
 # Atlas execution paths and operations
 
-Atlas deployment is controlled by protected configuration and explicit
-release decisions. Updating the repository or `main` does not change the
-deployed model. The latest documented isolation record identifies the W29
-full-fit as the active production artifact; see the [current status](status.md).
-The Git-tracked Atlas configuration files are examples, not proof of the
-deployed tag or active path.
+Atlas deployment uses protected configuration and versioned activation.
+The Atlas YAML selects the W46 release for P6 and the no-refit scorer. The
+`v1.0.3-research` tag, deployment manifest, and selected checkout identify
+the same commit. The preceding W29 release and rollback archive remain
+available. See [current status](status.md).
 
 ## P6 issue-time operational inference
 
@@ -16,11 +15,10 @@ view, produces h=1–3 inference with P4 support classes, and writes an immutabl
 run-specific output. It does not fit, recalibrate, retune, or promote a model.
 
 Use the [production runbook](../production_runbook.md) and a separately
-validated Atlas configuration for `preflight`, `production`, `verify`, or
-`replay`. The tracked `config/p6_production_config.json` describes the frozen
-W16 model contract; it does not establish that P6 replaced the W29 artifact in
-the active deployment. Reconcile model and configuration identity before any
-operational run.
+validated Atlas selector for `resolve`, `preflight`, `production`, `verify`,
+or `replay`. The tracked `config/p6_production_config.json` preserves legacy
+W16 operation. The live selector pins the versioned W46 P6 configuration.
+See the [fitted-instance and issue contract](p6_fitted_instances.md).
 
 ## P0–P5 full-fit and prospective-evaluation pipeline
 
@@ -42,16 +40,15 @@ artifact, performs no refit, and writes eligible post-horizon scores to its
 separate output root. Use `--dry-run` to inspect the dependency chain before
 submission. This pipeline is distinct from P6 inference.
 
-## W44 candidate-refresh development workflow
+## Routine STRUCTURED_A3 refresh
 
-The W44 candidate refresh is a development workflow represented by
-`scripts/w44_execution_preflight.py`, `scripts/run_task2e_refresh.R`, and
-`hpc/run_task2e_refresh.sbatch` on the consolidated W44 branch. It created
-`STRUCTURED_A3_2026W44` in the separate development root
-`/project/disease_ecology/STGNN-output/structured_a3_refresh_2026w44`.
-That candidate remains `CANDIDATE_READY_FOR_REVIEW_NOT_PRODUCTION_QUALIFIED`.
-Its presence in the W44 branch does not change production configuration or
-authorize another refresh, qualification run, or promotion.
+The [adopted routine refresh policy](routine_model_refresh.md) covers input
+validation, refitting the unchanged specification, descriptive comparison and
+operational activation. The W46 refresh used the hardened Task 2A, Task 2E,
+causal-history and full-fit launchers. W46 met routine fit acceptance and
+passed the operational compatibility replay. Its
+[activation record](../../analysis/structured_a3_data_refresh_2026w46/p6_activation.md) gives the rollback and
+issue-readiness results. W44 remains a historical fitted instance.
 
 The Q1 retrospective workflow is separately recorded under
 `analysis/structured_a3_data_refresh_2026w44/qualification_execution/` on the
