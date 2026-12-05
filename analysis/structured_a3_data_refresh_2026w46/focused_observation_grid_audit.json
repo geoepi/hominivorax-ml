@@ -1,0 +1,280 @@
+{
+  "independent_base_r_corrected_rows": 167239,
+  "independent_base_r_redundant_rows": 86,
+  "independent_base_r_remaining_exact_duplicates": 0,
+  "independent_base_r_remaining_date_coordinate_duplicates": 0,
+  "original_fields_preserved": true,
+  "versions": {
+    "R": "4.4.3",
+    "sf": "1.0.21",
+    "terra": "1.7.78"
+  },
+  "precision_comparison": {
+    "all_matched": {
+      "matched_records": 164765,
+      "grid_comparable_records": 164765,
+      "identical_nonmissing_grid_cell": 164765,
+      "proportion_identical_nonmissing_grid_cell": 1,
+      "both_without_grid_cell": 0,
+      "changed_grid_cell": 0,
+      "changed_domain_membership": 0,
+      "newly_included": 0,
+      "newly_excluded": 0,
+      "modeled_assignment_changes": 0,
+      "modeled_response_difference": {
+        "affected_node_weeks": 0,
+        "total_detection_count_change": 0,
+        "maximum_absolute_node_week_change": 0,
+        "changed_occurrence_node_weeks": 0,
+        "affected_node_weeks_through_w16": 0,
+        "by_week": []
+      }
+    },
+    "fit_window": {
+      "matched_records": 119859,
+      "grid_comparable_records": 119859,
+      "identical_nonmissing_grid_cell": 119859,
+      "proportion_identical_nonmissing_grid_cell": 1,
+      "both_without_grid_cell": 0,
+      "changed_grid_cell": 0,
+      "changed_domain_membership": 0,
+      "newly_included": 0,
+      "newly_excluded": 0,
+      "modeled_assignment_changes": 0,
+      "modeled_response_difference": {
+        "affected_node_weeks": 0,
+        "total_detection_count_change": 0,
+        "maximum_absolute_node_week_change": 0,
+        "changed_occurrence_node_weeks": 0,
+        "affected_node_weeks_through_w16": 0,
+        "by_week": []
+      }
+    }
+  },
+  "duplicate_removal_response_effect": {
+    "affected_node_weeks": 78,
+    "total_detection_count_change": -83,
+    "maximum_absolute_node_week_change": 3,
+    "changed_occurrence_node_weeks": 0,
+    "affected_node_weeks_through_w16": 22,
+    "by_week": [
+      {
+        "iso_week": "2025-W12",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2025-W21",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2025-W24",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2025-W25",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2025-W32",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2025-W33",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2025-W34",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2025-W35",
+        "node_weeks": 2,
+        "count_change": -2
+      },
+      {
+        "iso_week": "2025-W39",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2025-W40",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2025-W41",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2025-W46",
+        "node_weeks": 2,
+        "count_change": -2
+      },
+      {
+        "iso_week": "2025-W47",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2025-W48",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2025-W50",
+        "node_weeks": 2,
+        "count_change": -2
+      },
+      {
+        "iso_week": "2025-W51",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2026-W01",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2026-W06",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2026-W09",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2026-W17",
+        "node_weeks": 3,
+        "count_change": -3
+      },
+      {
+        "iso_week": "2026-W18",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2026-W19",
+        "node_weeks": 2,
+        "count_change": -2
+      },
+      {
+        "iso_week": "2026-W21",
+        "node_weeks": 2,
+        "count_change": -2
+      },
+      {
+        "iso_week": "2026-W23",
+        "node_weeks": 2,
+        "count_change": -3
+      },
+      {
+        "iso_week": "2026-W25",
+        "node_weeks": 2,
+        "count_change": -2
+      },
+      {
+        "iso_week": "2026-W26",
+        "node_weeks": 2,
+        "count_change": -2
+      },
+      {
+        "iso_week": "2026-W27",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2026-W28",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2026-W29",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2026-W30",
+        "node_weeks": 5,
+        "count_change": -5
+      },
+      {
+        "iso_week": "2026-W31",
+        "node_weeks": 2,
+        "count_change": -3
+      },
+      {
+        "iso_week": "2026-W32",
+        "node_weeks": 3,
+        "count_change": -3
+      },
+      {
+        "iso_week": "2026-W33",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2026-W34",
+        "node_weeks": 3,
+        "count_change": -3
+      },
+      {
+        "iso_week": "2026-W35",
+        "node_weeks": 2,
+        "count_change": -2
+      },
+      {
+        "iso_week": "2026-W36",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2026-W37",
+        "node_weeks": 5,
+        "count_change": -6
+      },
+      {
+        "iso_week": "2026-W39",
+        "node_weeks": 2,
+        "count_change": -2
+      },
+      {
+        "iso_week": "2026-W40",
+        "node_weeks": 3,
+        "count_change": -5
+      },
+      {
+        "iso_week": "2026-W42",
+        "node_weeks": 1,
+        "count_change": -1
+      },
+      {
+        "iso_week": "2026-W43",
+        "node_weeks": 4,
+        "count_change": -4
+      },
+      {
+        "iso_week": "2026-W44",
+        "node_weeks": 6,
+        "count_change": -6
+      },
+      {
+        "iso_week": "2026-W45",
+        "node_weeks": 1,
+        "count_change": -1
+      }
+    ],
+    "removed_records_outside_domain": 3,
+    "removed_records_in_model": 83
+  }
+}
