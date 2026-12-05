@@ -4,8 +4,9 @@
 The W16 fit is the immutable scientific qualification reference. The
 project owner accepted `STRUCTURED_A3_2026W46` under the
 [adopted routine refresh policy](docs/current/routine_model_refresh.md).
-Atlas still selects W29 for the released no-refit scorer. W46 activation is
-blocked pending operational model and input compatibility.
+Atlas selects W46 for P6 inference and no-refit scoring. Forecast readiness
+is issue-specific. The checked W49 and W50 issues are blocked by missing E0
+products and issue receipts.
 
 See [current status](docs/current/status.md) for identities, historical fits,
 deployment reconciliation, and scientific evidence. See the

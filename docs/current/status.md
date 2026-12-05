@@ -8,21 +8,21 @@ scientific qualification reference. The project owner adopted the
 [routine refresh policy](routine_model_refresh.md) and accepted W46 as the
 latest validated refit under the unchanged specification.
 
-**Candidate status:** W46 routine fit accepted. Operational activation blocked.
+**Candidate status:** W46 routine fit accepted and operationally active. Forecast readiness is tracked independently.
 
 | Fitted instance | Fit horizon | Model SHA-256 | Scientific and operational disposition |
 | --- | --- | --- | --- |
 | Original W16 | 2025-W01–2026-W16 | `8a6a0a32a1a1e56f810b6aa1eafec5207dc3ac8d45cdf2270999f9721f080d1e` | Immutable original qualification reference and the identity pinned by the repository P6 contract. |
-| W29 | 2025-W01–2026-W29 | `1cb694f4323ac2d05d973b5631539bd4e3a95ed3ffe3a7405a9e35c6b377092e` | Atlas production configuration selects this artifact for the released no-refit scorer. |
+| W29 | 2025-W01–2026-W29 | `1cb694f4323ac2d05d973b5631539bd4e3a95ed3ffe3a7405a9e35c6b377092e` | Historical full fit and rollback baseline. Preserved under the preceding Atlas release. |
 | W44 | 2025-W01–2026-W44 | `b1a66a65efbb9a65f6a4c966044d2f87576ee7e6a1d1a294c0fb1855f684f53b` | Historical candidate full fit with recorded disposition `CANDIDATE_READY_FOR_REVIEW_NOT_PRODUCTION_QUALIFIED`. Its Q1 retrospective scientific qualification decision remains `NOT_ASSIGNED` because target maturity was uncertified. |
-| `STRUCTURED_A3_2026W46` | 2025-W01–2026-W46 | `6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8` | Routine fit accepted. Operational activation is blocked by the P6 model/support binding and missing issue-time inputs. No independent prospective improvement has been demonstrated. |
+| `STRUCTURED_A3_2026W46` | 2025-W01–2026-W46 | `6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8` | Routine fit accepted and operationally active. No independent prospective improvement has been demonstrated. |
 
-The W46 endpoint is provisional. Reporting completeness and CRS authority
-normalization remain unresolved. The [W46 activation record](../../analysis/structured_a3_data_refresh_2026w46/operational_activation.md)
-records the verified model and configuration identities, the
-`v1.0.1-research` manifest declaration versus the `v1.0.2-research` checkout,
-and the readiness gate. The existing Atlas production selection remains in
-place. See the [data and artifact map](data_artifact_map.md) for locations.
+W46 reporting completeness is provisional and CRS authority normalization
+remains unresolved. The [W46 activation record](../../analysis/structured_a3_data_refresh_2026w46/p6_activation.md)
+records the verified `v1.0.3-research` release, the active selector, and the
+W29 rollback archive. Issue weeks W49 and W50 remain `BLOCKED_INPUT_MISSING`
+for E0 and issue-receipt availability. They retain the W46 model selection
+and produced no forecasts. See the [data and artifact map](data_artifact_map.md).
 
 ## Scientific findings and limitations
 

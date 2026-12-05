@@ -1,0 +1,353 @@
+{
+  "activation": {
+    "disposition": "STRUCTURED_A3_2026W46_ACTIVE_PRODUCTION",
+    "active_model": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_refresh_2026w46_20261203/fullfit_products/model/fullfit_a3_model.json",
+      "sha256": "6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8"
+    },
+    "selector_sha256": "bcaa0493d446d73ac774970f3545dd177e351b29619412e597f6c66887f20c4d",
+    "code_commit": "a5f1312b60b3c07347255a84193b504c2c3fa5f1",
+    "release_tag": "v1.0.3-research",
+    "deployment_manifest_sha256": "c6f821cd858ac516c78259209353e6a5f02fa8324e4c526235d50a2d45871343",
+    "p6_configuration_sha256": "5e8928dcd629a31e89285f253313e7d76ae5afd35b54c87fc0cfbb6e1409ca2b",
+    "active_forecast_readiness": {
+      "architecture": "STRUCTURED_A3",
+      "available_products_on_disk": {
+        "2026-W49": []
+      },
+      "blockers": [
+        {
+          "code": "MISSING_E0_PRODUCTS",
+          "message": "Required environmental products for 2026-W49 are absent"
+        },
+        {
+          "code": "MISSING_ISSUE_RECEIPT",
+          "message": "Issue-time environmental and history receipt is missing"
+        }
+      ],
+      "blocking_codes": [
+        "MISSING_E0_PRODUCTS",
+        "MISSING_ISSUE_RECEIPT"
+      ],
+      "forecast_horizons_available": [],
+      "input_receipt_sha256": null,
+      "issue_timestamp": "2026-12-07T00:00:00Z",
+      "issue_week": "2026-W50",
+      "missing_environment_products": [
+        "era5_mintemp",
+        "era5_soilmoist",
+        "era5_lai_low",
+        "agera5_relhum_min",
+        "era5land_tmean",
+        "era5land_soiltemp_l1_mean",
+        "era5land_soiltemp_l2_mean",
+        "era5land_soilwater_l1_mean",
+        "era5land_soilwater_l2_mean",
+        "era5land_surface_pressure_mean",
+        "era5land_lai_high_mean",
+        "era5land_lai_low_mean"
+      ],
+      "mode": "preflight",
+      "model_sha256": "6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8",
+      "observation_history_cutoff": null,
+      "predictor_bundle_ready": false,
+      "readiness_state": "BLOCKED_INPUT_MISSING",
+      "replay": false,
+      "required_environment_weeks": [
+        "2026-W49"
+      ],
+      "required_products": [
+        "era5_mintemp",
+        "era5_soilmoist",
+        "era5_lai_low",
+        "agera5_relhum_min",
+        "era5land_tmean",
+        "era5land_soiltemp_l1_mean",
+        "era5land_soiltemp_l2_mean",
+        "era5land_soilwater_l1_mean",
+        "era5land_soilwater_l2_mean",
+        "era5land_surface_pressure_mean",
+        "era5land_lai_high_mean",
+        "era5land_lai_low_mean"
+      ],
+      "run_id": "w46-active-w50-readiness",
+      "selected_instance": "STRUCTURED_A3_2026W46",
+      "support_compatible": true,
+      "target_weeks": [
+        "2026-W51",
+        "2026-W52",
+        "2026-W53"
+      ],
+      "uncertainty_compatibility": {
+        "parameter": "NOT_COMPUTED_OPERATIONALLY",
+        "predictive": "P4_EXACT_HURDLE"
+      },
+      "warning_codes": [
+        "PARTIAL_UNCERTAINTY"
+      ]
+    },
+    "rollback_dir": "/project/disease_ecology/STGNN-production-config/rollback/structured-a3-before-w46"
+  },
+  "staged_identities": {
+    "selector": {
+      "path": "/project/disease_ecology/STGNN-output/operational/structured-a3-2026w46/atlas-production.yaml",
+      "sha256": "bcaa0493d446d73ac774970f3545dd177e351b29619412e597f6c66887f20c4d"
+    },
+    "deployment_manifest": {
+      "path": "/project/disease_ecology/STGNN-output/operational/structured-a3-2026w46/deployment_manifest.yaml",
+      "sha256": "c6f821cd858ac516c78259209353e6a5f02fa8324e4c526235d50a2d45871343"
+    },
+    "p6_configuration": {
+      "path": "/project/disease_ecology/STGNN-output/operational/structured-a3-2026w46/p6.json",
+      "sha256": "5e8928dcd629a31e89285f253313e7d76ae5afd35b54c87fc0cfbb6e1409ca2b"
+    },
+    "fitted_instance": {
+      "path": "/project/disease_ecology/STGNN-output/operational/structured-a3-2026w46/instance.json",
+      "sha256": "cb47793c154abc20594745f143aa3b5448c40287d6e4d85b2ddb29c22df1917f"
+    },
+    "model": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_refresh_2026w46_20261203/fullfit_products/model/fullfit_a3_model.json",
+      "sha256": "6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8"
+    },
+    "release_tag": "v1.0.3-research",
+    "code_commit": "a5f1312b60b3c07347255a84193b504c2c3fa5f1",
+    "rollback_baseline": {
+      "selector": {
+        "path": "/project/disease_ecology/STGNN-production-config/atlas-production.yaml",
+        "sha256": "f51038b5fe553f1281418d7ed2c9f1060ca8fe32957708c80bbc7332b89b1e3d"
+      },
+      "deployment_manifest": {
+        "path": "/project/disease_ecology/STGNN-production-config/deployment_manifest.yaml",
+        "sha256": "0eb09ffe304a929edb0f4d0018b8a0a9eac661fe1b93f95f54be12af10f8a46d"
+      }
+    }
+  },
+  "replay": {
+    "output_sha256": "7c1ae188ccb3490a1c39d67579d5b7458e3184fa1427a04ad8dc57e405468141",
+    "row_count": 30111,
+    "run_id": "w46-w47-compatibility",
+    "terminal_status": "RUN_COMPLETE",
+    "verification": "PASS"
+  },
+  "legacy_w16_compatibility": {
+    "architecture": "STRUCTURED_A3",
+    "model_sha256": "8a6a0a32a1a1e56f810b6aa1eafec5207dc3ac8d45cdf2270999f9721f080d1e",
+    "selected_instance": "STRUCTURED_A3"
+  },
+  "issue_readiness": {
+    "2026-W49": {
+      "architecture": "STRUCTURED_A3",
+      "available_products_on_disk": {
+        "2026-W48": []
+      },
+      "blockers": [
+        {
+          "code": "MISSING_E0_PRODUCTS",
+          "message": "Required environmental products for 2026-W48 are absent"
+        },
+        {
+          "code": "MISSING_ISSUE_RECEIPT",
+          "message": "Issue-time environmental and history receipt is missing"
+        },
+        {
+          "code": "MODEL_NOT_ACCEPTED_BY_ISSUE",
+          "message": "Fitted instance was accepted after the issue"
+        }
+      ],
+      "blocking_codes": [
+        "MISSING_E0_PRODUCTS",
+        "MISSING_ISSUE_RECEIPT",
+        "MODEL_NOT_ACCEPTED_BY_ISSUE"
+      ],
+      "forecast_horizons_available": [],
+      "input_receipt_sha256": null,
+      "issue_timestamp": "2026-11-30T00:00:00Z",
+      "issue_week": "2026-W49",
+      "missing_environment_products": [
+        "era5_mintemp",
+        "era5_soilmoist",
+        "era5_lai_low",
+        "agera5_relhum_min",
+        "era5land_tmean",
+        "era5land_soiltemp_l1_mean",
+        "era5land_soiltemp_l2_mean",
+        "era5land_soilwater_l1_mean",
+        "era5land_soilwater_l2_mean",
+        "era5land_surface_pressure_mean",
+        "era5land_lai_high_mean",
+        "era5land_lai_low_mean"
+      ],
+      "mode": "production",
+      "model_sha256": "6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8",
+      "observation_history_cutoff": null,
+      "predictor_bundle_ready": false,
+      "readiness_state": "BLOCKED_INPUT_MISSING",
+      "replay": false,
+      "required_environment_weeks": [
+        "2026-W48"
+      ],
+      "required_products": [
+        "era5_mintemp",
+        "era5_soilmoist",
+        "era5_lai_low",
+        "agera5_relhum_min",
+        "era5land_tmean",
+        "era5land_soiltemp_l1_mean",
+        "era5land_soiltemp_l2_mean",
+        "era5land_soilwater_l1_mean",
+        "era5land_soilwater_l2_mean",
+        "era5land_surface_pressure_mean",
+        "era5land_lai_high_mean",
+        "era5land_lai_low_mean"
+      ],
+      "run_id": "w46-2026-W49-readiness",
+      "selected_instance": "STRUCTURED_A3_2026W46",
+      "support_compatible": true,
+      "target_weeks": [
+        "2026-W50",
+        "2026-W51",
+        "2026-W52"
+      ],
+      "uncertainty_compatibility": {
+        "parameter": "NOT_COMPUTED_OPERATIONALLY",
+        "predictive": "P4_EXACT_HURDLE"
+      },
+      "warning_codes": [
+        "PARTIAL_UNCERTAINTY"
+      ]
+    },
+    "2026-W50": {
+      "architecture": "STRUCTURED_A3",
+      "available_products_on_disk": {
+        "2026-W49": []
+      },
+      "blockers": [
+        {
+          "code": "MISSING_E0_PRODUCTS",
+          "message": "Required environmental products for 2026-W49 are absent"
+        },
+        {
+          "code": "MISSING_ISSUE_RECEIPT",
+          "message": "Issue-time environmental and history receipt is missing"
+        }
+      ],
+      "blocking_codes": [
+        "MISSING_E0_PRODUCTS",
+        "MISSING_ISSUE_RECEIPT"
+      ],
+      "forecast_horizons_available": [],
+      "input_receipt_sha256": null,
+      "issue_timestamp": "2026-12-07T00:00:00Z",
+      "issue_week": "2026-W50",
+      "missing_environment_products": [
+        "era5_mintemp",
+        "era5_soilmoist",
+        "era5_lai_low",
+        "agera5_relhum_min",
+        "era5land_tmean",
+        "era5land_soiltemp_l1_mean",
+        "era5land_soiltemp_l2_mean",
+        "era5land_soilwater_l1_mean",
+        "era5land_soilwater_l2_mean",
+        "era5land_surface_pressure_mean",
+        "era5land_lai_high_mean",
+        "era5land_lai_low_mean"
+      ],
+      "mode": "preflight",
+      "model_sha256": "6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8",
+      "observation_history_cutoff": null,
+      "predictor_bundle_ready": false,
+      "readiness_state": "BLOCKED_INPUT_MISSING",
+      "replay": false,
+      "required_environment_weeks": [
+        "2026-W49"
+      ],
+      "required_products": [
+        "era5_mintemp",
+        "era5_soilmoist",
+        "era5_lai_low",
+        "agera5_relhum_min",
+        "era5land_tmean",
+        "era5land_soiltemp_l1_mean",
+        "era5land_soiltemp_l2_mean",
+        "era5land_soilwater_l1_mean",
+        "era5land_soilwater_l2_mean",
+        "era5land_surface_pressure_mean",
+        "era5land_lai_high_mean",
+        "era5land_lai_low_mean"
+      ],
+      "run_id": "w46-active-w50-readiness",
+      "selected_instance": "STRUCTURED_A3_2026W46",
+      "support_compatible": true,
+      "target_weeks": [
+        "2026-W51",
+        "2026-W52",
+        "2026-W53"
+      ],
+      "uncertainty_compatibility": {
+        "parameter": "NOT_COMPUTED_OPERATIONALLY",
+        "predictive": "P4_EXACT_HURDLE"
+      },
+      "warning_codes": [
+        "PARTIAL_UNCERTAINTY"
+      ]
+    }
+  },
+  "support_reference": {
+    "method": "P4_TRAINING_KNN_RANGE",
+    "model_sha256": "6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8",
+    "scaling_sha256": "ab10ff924de89ec20467f316b03e1e7b2857758467c25ad844a18d2db5a5df46",
+    "fit_manifest_sha256": "05254642384288bdf56da9e631cb57937e0d970e0de1f5bd02de108f51159652",
+    "training_rows": 983626,
+    "artifacts": {
+      "standardized.npy": {
+        "path": "/project/disease_ecology/STGNN-output/operational/structured-a3-2026w46/support/standardized.npy",
+        "sha256": "f8f0e20e9f8ac788e8bed89c09f337a20ea7d587d85d9a6bfc7d0c98ed11da07"
+      },
+      "leave_one_out.npy": {
+        "path": "/project/disease_ecology/STGNN-output/operational/structured-a3-2026w46/support/leave_one_out.npy",
+        "sha256": "a7b24a3cbd06e041c037486f349639daf6505c3853070df1baff6359d3ba434e"
+      },
+      "ranges.parquet": {
+        "path": "/project/disease_ecology/STGNN-output/operational/structured-a3-2026w46/support/ranges.parquet",
+        "sha256": "de68048c03db30adc7d47e574bb517ac2bc0f7db47932f62ec0e1c224e5490ac"
+      }
+    }
+  },
+  "replay_support_summary": {
+    "method": "P4_TRAINING_KNN_RANGE",
+    "reference_sha256": "75aae4501bcd0274ace0c1fc2c93bc96477ca6c4b9aef52f9d7d5bfdd72e4ec0",
+    "support_class_counts": {
+      "CAUTION": 5076,
+      "EXTRAPOLATIVE": 1817,
+      "SUPPORTED": 23218
+    },
+    "thresholds": {
+      "support_rule": "EXTRAPOLATIVE if any min/max exceedance or kNN>training q99; CAUTION if any 1-99 exceedance or kNN>training q95; SUPPORTED otherwise",
+      "training_loo_knn_q50": 0.5178533846744822,
+      "training_loo_knn_q75": 0.6699297739174246,
+      "training_loo_knn_q90": 0.812699388086725,
+      "training_loo_knn_q95": 0.9002444168676169,
+      "training_loo_knn_q99": 1.0884514154912133
+    },
+    "uncertainty": {
+      "parameter": "NOT_COMPUTED_OPERATIONALLY",
+      "predictive": "P4_EXACT_HURDLE"
+    }
+  },
+  "rollback_hashes": {
+    "selector.yaml": "f51038b5fe553f1281418d7ed2c9f1060ca8fe32957708c80bbc7332b89b1e3d",
+    "deployment_manifest.yaml": "0eb09ffe304a929edb0f4d0018b8a0a9eac661fe1b93f95f54be12af10f8a46d"
+  },
+  "preserved_model_hashes": {
+    "W16": "8a6a0a32a1a1e56f810b6aa1eafec5207dc3ac8d45cdf2270999f9721f080d1e",
+    "W29": "1cb694f4323ac2d05d973b5631539bd4e3a95ed3ffe3a7405a9e35c6b377092e",
+    "W44": "b1a66a65efbb9a65f6a4c966044d2f87576ee7e6a1d1a294c0fb1855f684f53b"
+  },
+  "atlas_slurm": [
+    "21430006|COMPLETED|0:0|00:01:06",
+    "21430011|FAILED|1:0|00:00:16",
+    "21430013|COMPLETED|0:0|00:01:29"
+  ],
+  "atlas_regression_tests_passed": 21
+}

@@ -30,12 +30,12 @@ at [`analysis/structured_a3_evaluation/results/frozen_a3_evaluation_manifest.jso
 | Area | Current record |
 |---|---|
 | Supported architecture | Frozen `STRUCTURED_A3`; the original scientific training cutoff remains W16. |
-| Atlas production selection | W29 full fit for the released no-refit scorer. The current P6 contract on the repository tree pins W16. |
-| Latest accepted routine refit | `STRUCTURED_A3_2026W46`; fit acceptance complete, activation blocked. |
+| Atlas production selection | `STRUCTURED_A3_2026W46` for P6 inference and no-refit scoring. |
+| Latest accepted routine refit | `STRUCTURED_A3_2026W46`; routine fit accepted and selected in production. |
 | Forecast qualification | Q1 retrospective completed but target maturity is uncertified (`NOT_ASSIGNED`); independent fixed-W44 prospective qualification is pending. |
 | Scientific limitations | Opportunistic reporting, unexplained source revisions, outcome maturity, frontier support, and residual spatial correlation remain limitations/diagnostics. |
 | Historical decisions | A4, A5, A5B, and evaluated A6 alternatives were not selected; point proximity did not justify a new challenger. See the [decision register](docs/current/model_development_decisions.md). |
-| W46 activation blockers | P6 does not accept the W46 model or support reference, and the required current E0 source weeks are unavailable. See the [activation record](analysis/structured_a3_data_refresh_2026w46/operational_activation.md). |
+| Issue-specific forecast readiness | W49 and W50 are blocked by missing E0 products and issue receipts. See the [activation record](analysis/structured_a3_data_refresh_2026w46/p6_activation.md). |
 
 The detailed artifact identities and provenance are maintained in the
 [canonical current-status record](docs/current/status.md).
@@ -56,7 +56,7 @@ inference path is separate. Atlas products are not vendored in this repository.
 ## Study domain and temporal resolution
 
 The model uses weekly node-level data on 10,037 canonical cells. The original
-W16 frozen model, configured W29 artifact, historical W44 fit, accepted W46
+W16 frozen model, historical W29 and W44 fits, and the active W46
 refit, and retrospective evidence have separate vintages and statuses;
 consult [`docs/current/status.md`](docs/current/status.md) for the canonical
 table.

@@ -2,11 +2,11 @@
 
 This runbook governs issue-time inference and versioned activation of
 accepted `STRUCTURED_A3` fits under the
-[routine refresh policy](current/routine_model_refresh.md). The repository's
-hardened P6 implementation currently binds the W16 model and W16 support
-contract. The Atlas configuration selects the W29 no-refit scorer artifact.
-Confirm the actual code, configuration, selector, and model identities before
-running inference or authorizing a switch. See [current status](current/status.md).
+[routine refresh policy](current/routine_model_refresh.md). The
+[versioned P6 contract](current/p6_fitted_instances.md) separates the immutable
+scientific specification, the selected fitted instance, and the readiness of
+each issue week. Atlas currently selects W46 for P6 and no-refit scoring.
+Confirm code, configuration, selector, and model identities before inference.
 
 ## Routine refresh activation
 
@@ -31,14 +31,15 @@ running inference or authorizing a switch. See [current status](current/status.m
 
 ## Routine preflight
 
-Run `analysis/p6_production_hardening/scripts/p6_production.py --mode
-preflight` with a new run ID, issue week, explicit output root, validated input
-bundle, and P4 reference root. Use an Atlas configuration that has been
-validated for the intended deployment. Review `input_readiness.json`. `READY`
-is required for prospective inference. `READY_WITH_WARNINGS` is permitted only
-for warnings explicitly listed in that configuration. `BLOCKED_*` states
-require correction or a separately governed replay. Preflight must report
-`L(T)=T-1`, all three target weeks, source hashes, and no future-dated source.
+From the checkout selected by Atlas, run
+`analysis/p6_production_hardening/scripts/p6_production.py --mode preflight`
+with `--atlas-config`, a new run ID and output root, and the requested issue
+week. Supply issue receipts through the registered production directory.
+Review `input_readiness.json` for the selected instance, E0 reference,
+required products, actual history cutoff, support and uncertainty provenance,
+and all three targets. A blocked issue keeps its selected model and produces
+no forecasts. Historical replay uses an explicitly separate configuration or
+receipt and output directory.
 
 ## Normal inference run
 
@@ -83,6 +84,9 @@ When outcomes mature, populate the separate delayed-outcome evaluation
 template keyed by run ID, issue week, target week, horizon, and canonical cell.
 Write a new evaluation artifact; do not edit prediction files or the original
 run manifest. A revised environmental product may be used only in an explicit
-replay. Rollback selects a previously validated software/configuration
-version, verifies model/proxy/support/schema hashes, and runs preflight before
-inference. A warning never triggers automatic rollback or retraining.
+replay. Rollback verifies the current and archived selector hashes before restoring
+the previous Atlas selector with `p6_release.py rollback`. Use the archived
+manifest and previous checkout associated with that selector. Re-run the
+no-refit resolver and the applicable inference preflight before use. The
+[W46 activation record](../analysis/structured_a3_data_refresh_2026w46/p6_activation.md) records the archive
+location and hashes. A warning never triggers automatic rollback or retraining.

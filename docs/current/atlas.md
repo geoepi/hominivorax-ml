@@ -1,10 +1,10 @@
 # Atlas execution paths and operations
 
 Atlas deployment uses protected configuration and versioned activation.
-Repository updates do not change the model selector. The live Atlas YAML
-selects W29 for the no-refit scorer. The deployed code checkout and the
-manifest's declared release tag differ, and the hardened P6 entrypoint is on a
-different code tree. See the [deployment check and current status](status.md).
+The Atlas YAML selects the W46 release for P6 and the no-refit scorer. The
+`v1.0.3-research` tag, deployment manifest, and selected checkout identify
+the same commit. The preceding W29 release and rollback archive remain
+available. See [current status](status.md).
 
 ## P6 issue-time operational inference
 
@@ -15,11 +15,10 @@ view, produces h=1–3 inference with P4 support classes, and writes an immutabl
 run-specific output. It does not fit, recalibrate, retune, or promote a model.
 
 Use the [production runbook](../production_runbook.md) and a separately
-validated Atlas configuration for `preflight`, `production`, `verify`, or
-`replay`. The tracked `config/p6_production_config.json` describes the frozen
-W16 model contract; it does not establish that P6 replaced the W29 artifact in
-the active deployment. Reconcile model and configuration identity before any
-operational run.
+validated Atlas selector for `resolve`, `preflight`, `production`, `verify`,
+or `replay`. The tracked `config/p6_production_config.json` preserves legacy
+W16 operation. The live selector pins the versioned W46 P6 configuration.
+See the [fitted-instance and issue contract](p6_fitted_instances.md).
 
 ## P0–P5 full-fit and prospective-evaluation pipeline
 
@@ -46,10 +45,10 @@ submission. This pipeline is distinct from P6 inference.
 The [adopted routine refresh policy](routine_model_refresh.md) covers input
 validation, refitting the unchanged specification, descriptive comparison and
 operational activation. The W46 refresh used the hardened Task 2A, Task 2E,
-causal-history and full-fit launchers. W46 met routine fit acceptance. Its
-[activation record](../../analysis/structured_a3_data_refresh_2026w46/operational_activation.md)
-documents the unresolved inference compatibility checks. W44 is retained as a
-historical fitted instance.
+causal-history and full-fit launchers. W46 met routine fit acceptance and
+passed the operational compatibility replay. Its
+[activation record](../../analysis/structured_a3_data_refresh_2026w46/p6_activation.md) gives the rollback and
+issue-readiness results. W44 remains a historical fitted instance.
 
 The Q1 retrospective workflow is separately recorded under
 `analysis/structured_a3_data_refresh_2026w44/qualification_execution/` on the
