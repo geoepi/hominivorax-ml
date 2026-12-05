@@ -32,6 +32,7 @@ source(file.path("R", "date_utils.R"))
 source(file.path("R", "raster_inventory.R"))
 source(file.path("R", "npy_io.R"))
 source(file.path("R", "production_horizon.R"))
+source(file.path("R", "revised_domain_audit.R"))
 
 environmental_features <- expected_environmental_products()
 analysis_end_value <- value_for("--analysis-end", NA_character_)
