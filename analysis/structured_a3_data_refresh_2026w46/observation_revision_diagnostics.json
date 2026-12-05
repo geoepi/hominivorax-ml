@@ -1,0 +1,293 @@
+{
+  "method": "Diagnostic-only November to December key matching. Preserve multiplicity, compare exact decimals and float64, and quantize comparison keys to decimal places using half-even rounding. This does not establish row identity or edit any source.",
+  "december_sha256": "a29932fefdf7d6ed0ac12fc1a7401a91ee29c480bb78e846addde14c31740327",
+  "november_sha256": "784168081cc1d3206f3537b8731994cbfc34be15be7c515fe06710d4ea9bdaac",
+  "comparison": {
+    "exact_decimal": {
+      "with_host": {
+        "frozen_w16": {
+          "retained": 56540,
+          "added_or_changed": 34465,
+          "removed_or_changed": 34465
+        },
+        "candidate_w46": {
+          "retained": 83716,
+          "added_or_changed": 36889,
+          "removed_or_changed": 36144
+        }
+      },
+      "without_host": {
+        "frozen_w16": {
+          "retained": 56540,
+          "added_or_changed": 34465,
+          "removed_or_changed": 34465
+        },
+        "candidate_w46": {
+          "retained": 83716,
+          "added_or_changed": 36889,
+          "removed_or_changed": 36144
+        }
+      }
+    },
+    "float64": {
+      "with_host": {
+        "frozen_w16": {
+          "retained": 56540,
+          "added_or_changed": 34465,
+          "removed_or_changed": 34465
+        },
+        "candidate_w46": {
+          "retained": 83716,
+          "added_or_changed": 36889,
+          "removed_or_changed": 36144
+        }
+      },
+      "without_host": {
+        "frozen_w16": {
+          "retained": 56540,
+          "added_or_changed": 34465,
+          "removed_or_changed": 34465
+        },
+        "candidate_w46": {
+          "retained": 83716,
+          "added_or_changed": 36889,
+          "removed_or_changed": 36144
+        }
+      }
+    },
+    "decimal_8_places": {
+      "with_host": {
+        "frozen_w16": {
+          "retained": 91005,
+          "added_or_changed": 0,
+          "removed_or_changed": 0
+        },
+        "candidate_w46": {
+          "retained": 119859,
+          "added_or_changed": 746,
+          "removed_or_changed": 1
+        }
+      },
+      "without_host": {
+        "frozen_w16": {
+          "retained": 91005,
+          "added_or_changed": 0,
+          "removed_or_changed": 0
+        },
+        "candidate_w46": {
+          "retained": 119859,
+          "added_or_changed": 746,
+          "removed_or_changed": 1
+        }
+      }
+    },
+    "decimal_6_places": {
+      "with_host": {
+        "frozen_w16": {
+          "retained": 90999,
+          "added_or_changed": 6,
+          "removed_or_changed": 6
+        },
+        "candidate_w46": {
+          "retained": 119852,
+          "added_or_changed": 753,
+          "removed_or_changed": 8
+        }
+      },
+      "without_host": {
+        "frozen_w16": {
+          "retained": 90999,
+          "added_or_changed": 6,
+          "removed_or_changed": 6
+        },
+        "candidate_w46": {
+          "retained": 119852,
+          "added_or_changed": 753,
+          "removed_or_changed": 8
+        }
+      }
+    }
+  },
+  "duplicate_key_groups_and_redundant_rows_by_week": {
+    "2025-W12": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2025-W21": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2025-W24": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2025-W25": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2025-W32": {
+      "groups": 2,
+      "redundant_rows": 2
+    },
+    "2025-W33": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2025-W34": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2025-W35": {
+      "groups": 2,
+      "redundant_rows": 2
+    },
+    "2025-W39": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2025-W40": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2025-W41": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2025-W46": {
+      "groups": 2,
+      "redundant_rows": 2
+    },
+    "2025-W47": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2025-W48": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2025-W50": {
+      "groups": 2,
+      "redundant_rows": 2
+    },
+    "2025-W51": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W01": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W06": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W09": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W10": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W17": {
+      "groups": 3,
+      "redundant_rows": 3
+    },
+    "2026-W18": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W19": {
+      "groups": 2,
+      "redundant_rows": 2
+    },
+    "2026-W21": {
+      "groups": 2,
+      "redundant_rows": 2
+    },
+    "2026-W23": {
+      "groups": 2,
+      "redundant_rows": 3
+    },
+    "2026-W24": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W25": {
+      "groups": 2,
+      "redundant_rows": 2
+    },
+    "2026-W26": {
+      "groups": 2,
+      "redundant_rows": 2
+    },
+    "2026-W27": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W28": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W29": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W30": {
+      "groups": 5,
+      "redundant_rows": 5
+    },
+    "2026-W31": {
+      "groups": 2,
+      "redundant_rows": 3
+    },
+    "2026-W32": {
+      "groups": 3,
+      "redundant_rows": 3
+    },
+    "2026-W33": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W34": {
+      "groups": 3,
+      "redundant_rows": 3
+    },
+    "2026-W35": {
+      "groups": 2,
+      "redundant_rows": 2
+    },
+    "2026-W36": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W37": {
+      "groups": 5,
+      "redundant_rows": 6
+    },
+    "2026-W39": {
+      "groups": 2,
+      "redundant_rows": 2
+    },
+    "2026-W40": {
+      "groups": 5,
+      "redundant_rows": 5
+    },
+    "2026-W42": {
+      "groups": 1,
+      "redundant_rows": 1
+    },
+    "2026-W43": {
+      "groups": 4,
+      "redundant_rows": 4
+    },
+    "2026-W44": {
+      "groups": 6,
+      "redundant_rows": 6
+    },
+    "2026-W45": {
+      "groups": 1,
+      "redundant_rows": 1
+    }
+  }
+}
