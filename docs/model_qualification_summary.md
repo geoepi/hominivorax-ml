@@ -7,6 +7,10 @@ retrospective replay completed, but target maturity was uncertified and its
 scientific qualification decision is `NOT_ASSIGNED`; independent prospective
 qualification remains pending. See [current model status](current/status.md)
 and the [W44 model-development decisions](current/model_development_decisions.md).
+The [adopted routine refresh policy](current/routine_model_refresh.md) governs
+fit acceptance and activation for new instances of the unchanged specification.
+Periodic prospective monitoring evaluates those instances under its own
+eligibility and reporting rules.
 
 Frozen model artifact SHA-256: `8a6a0a32a1a1e56f810b6aa1eafec5207dc3ac8d45cdf2270999f9721f080d1e`
 

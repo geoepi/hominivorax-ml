@@ -25,17 +25,17 @@ Mexico and the United States south of 40°N. The authoritative specification is
 in [`docs/current/model.md`](docs/current/model.md), with the frozen manifest
 at [`analysis/structured_a3_evaluation/results/frozen_a3_evaluation_manifest.json`](analysis/structured_a3_evaluation/results/frozen_a3_evaluation_manifest.json).
 
-## Project status (2026-11-22)
+## Project status (2026-12-05)
 
 | Area | Current record |
 |---|---|
 | Supported architecture | Frozen `STRUCTURED_A3`; the original scientific training cutoff remains W16. |
-| Active production artifact | W29 full fit, according to the last isolation record; the deployed tag is not established by the repository template. |
-| Latest completed candidate | `STRUCTURED_A3_2026W44`; full fit complete, not production-qualified. |
+| Atlas production selection | W29 full fit for the released no-refit scorer. The current P6 contract on the repository tree pins W16. |
+| Latest accepted routine refit | `STRUCTURED_A3_2026W46`; fit acceptance complete, activation blocked. |
 | Forecast qualification | Q1 retrospective completed but target maturity is uncertified (`NOT_ASSIGNED`); independent fixed-W44 prospective qualification is pending. |
 | Scientific limitations | Opportunistic reporting, unexplained source revisions, outcome maturity, frontier support, and residual spatial correlation remain limitations/diagnostics. |
 | Historical decisions | A4, A5, A5B, and evaluated A6 alternatives were not selected; point proximity did not justify a new challenger. See the [decision register](docs/current/model_development_decisions.md). |
-| Remaining operational blocker | Reconcile the tracked P6 W16 model contract with the W29 artifact identified as active in the latest Atlas isolation record before operational deployment. |
+| W46 activation blockers | P6 does not accept the W46 model or support reference, and the required current E0 source weeks are unavailable. See the [activation record](analysis/structured_a3_data_refresh_2026w46/operational_activation.md). |
 
 The detailed artifact identities and provenance are maintained in the
 [canonical current-status record](docs/current/status.md).
@@ -56,8 +56,8 @@ inference path is separate. Atlas products are not vendored in this repository.
 ## Study domain and temporal resolution
 
 The model uses weekly node-level data on 10,037 canonical cells. The original
-W16 frozen model, active W29 production artifact, W44 candidate full fit, and
-retrospective/qualification evidence have separate vintages and statuses;
+W16 frozen model, configured W29 artifact, historical W44 fit, accepted W46
+refit, and retrospective evidence have separate vintages and statuses;
 consult [`docs/current/status.md`](docs/current/status.md) for the canonical
 table.
 
@@ -90,7 +90,7 @@ The canonical operational inference entry point is
 `analysis/p6_production_hardening/scripts/p6_production.py`. It uses the
 versioned `E0_LAST_AVAILABLE` contract for horizons 1–3, retains P4 support
 classes and provenance, and does not refit. The separate P0–P5 pipeline and
-W44 candidate-refresh workflow have distinct purposes and roots; see the
+routine refresh workflow have distinct purposes and roots; see the
 [entrypoint inventory](docs/release/production_entrypoint_inventory.md).
 The P7 publication package is generated from tracked P1–P6 artifacts with:
 

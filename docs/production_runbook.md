@@ -1,11 +1,33 @@
 # STRUCTURED_A3 P6 operational runbook
 
-This runbook describes issue-time inference with the declared frozen
-`STRUCTURED_A3` artifact and `E0_LAST_AVAILABLE` contract. P6 does not train or
-refit. The latest isolation record still identifies the W29 full-fit as the
-active production artifact; reconcile the declared model/configuration with
-that deployment record before a run. The W44 candidate is not production
-qualified and is not an authorized P6 input.
+This runbook governs issue-time inference and versioned activation of
+accepted `STRUCTURED_A3` fits under the
+[routine refresh policy](current/routine_model_refresh.md). The repository's
+hardened P6 implementation currently binds the W16 model and W16 support
+contract. The Atlas configuration selects the W29 no-refit scorer artifact.
+Confirm the actual code, configuration, selector, and model identities before
+running inference or authorizing a switch. See [current status](current/status.md).
+
+## Routine refresh activation
+
+1. Start from an accepted fit and independently verify its model digest,
+   input vintage, scaling parameters, source and product manifests, and
+   output schema. Preserve the immutable W16 scientific reference.
+2. Stage a versioned operational release, configuration, and model-dependent
+   references in a separate location. Test the actual production entrypoint
+   with that release. Verify model, support and uncertainty provenance;
+   document any uncertainty fields explicitly unavailable under the existing
+   output contract. Verify one complete run for h=1–3 with the accepted
+   issue-time environment, causal history, and applicable aggregation. A
+   readiness report alone does not exercise the support and output stages.
+3. Record the active selector and consumer, previous code version, configuration
+   and deployment manifest checksums, previous model identity, and rollback
+   location. Make the switch only after stage verification passes and the
+   existing selector can be updated reversibly as one coherent release.
+4. Verify the resolved model and configuration from the invoking environment
+   after the switch and record activation time, model SHA-256, and verification
+   outcome. Retain the previous release, fitted artifacts, and manifest.
+   Restore the saved selector on a failed switch verification.
 
 ## Routine preflight
 

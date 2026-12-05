@@ -1,61 +1,69 @@
-# Proposed routine model-refresh policy
+# Routine STRUCTURED_A3 refresh policy
 
-**Status: proposal only.** This document separates routine data refresh from
-scientific performance monitoring for discussion. It does not supersede the
-current P0–P7 plan, P6 production runbook, production acceptance rules, or any
-branch-protection/release requirements. Until this proposal is separately
-approved, the existing rules remain binding. It does not authorize W44
-promotion or another model fit.
+The project owner adopted this policy on 2026-12-05. The frozen 34-predictor
+STRUCTURED_A3 specification is the reference for routine refitting. The
+original W16 fit and its scientific qualification record are immutable. Routine
+refits that preserve that specification do not repeat the P0–P7 program. The
+newest fitted instance that passes routine acceptance and operational
+compatibility takes precedence for production use.
 
-## Routine data refresh
+## Initial scientific qualification
 
-**Purpose:** update the established `STRUCTURED_A3` model with the latest
-accepted observations and available environmental predictors while preserving
-the scientific specification. A refresh that changes the training vintage or
-coefficients creates a versioned candidate; it never edits the original W16
-freeze or replaces production automatically.
+The [production qualification plan](../production_qualification_plan.md)
+governs initial qualification and substantive changes to the scientific
+specification. Its findings belong to the declared reference and evaluation
+period. An accepted routine refresh inherits the authorized specification
+and its operating limits. Each fitted instance has its own acceptance,
+operational activation, and prospective evidence records.
 
-The proposed refresh record would include:
+## Routine fit acceptance
 
-- input identity, schema, checksum, duplicate and revision audits, accepted
-  complete-week cutoff, and predictor availability;
-- exact preservation of the 34-predictor order, transforms, response,
-  resolution/domain, theta, penalty, objective, and history cutoffs;
-- optimizer convergence and finite parameter/prediction checks;
-- prediction, raster, and artifact-manifest integrity;
-- reproducible source/software identity and stable checksums;
-- explicit production/development/retrospective output roots, fail-closed
-  overwrite protection, and production-isolation verification;
-- basic comparison safeguards against a declared reference, reported as
-  diagnostics rather than automatic promotion criteria.
+1. Identify the latest acceptable observation and environmental vintage.
+   Verify hashes, schema, coordinates, duplicate and revision handling,
+   temporal coverage, grid and node order. Document an accepted provisional
+   cutoff and its reporting limitations when applicable.
+2. Refit the unchanged specification in an isolated run root. Preserve the
+   response, all 34 predictors and their transforms and order, the scaling
+   rules, 25 × 25 km domain, ISO weeks, strict history cutoffs, theta, penalty,
+   objective, and optimizer settings. The fitted scaling parameters are
+   specific to that instance.
+3. Require convergence and finite parameters and predictions. Validate
+   causal-history cutoffs, predicted occurrence, conditional count and
+   unconditional count products, GeoTIFFs, and complete source and product
+   manifests. Record a reproducible source, code, and software identity.
+4. Compare the candidate against the preceding fitted instance on common
+   support. Review calibration, occurrence and count performance, spatial
+   residuals, geographic and frontier behavior, and material differences.
+   Fitted-period comparisons are descriptive. A material failure requires
+   investigation before operational acceptance.
+5. Record routine fit acceptance and any limitations. Verify operational
+   compatibility and stage activation under the
+   [production runbook](../production_runbook.md). Preserve the previous
+   production identities and rollback procedure before changing the selector.
 
-## Scientific performance monitoring
+## Operational activation
 
-Monitoring assesses predictive reliability over time without delaying each
-routine data update. It would register issue-time forecasts before outcomes,
-track outcome maturity and reporting completeness, and evaluate mature targets
-against prespecified baselines. The record should include calibration and
-accuracy, horizon, region and frontier diagnostics, spatial residual
-correlation, uncertainty and extrapolation, support changes, and triggers for
-deeper scientific review.
+Run focused end-to-end checks for the candidate model and its own training
+scaling, issue-time inputs, support and uncertainty provenance, all three
+forecast horizons, output schema, and product integrity. Preserve E0
+`L(T)=T-1`, causal history, and the established three-week averaging where
+the operational product defines it. Model-dependent references must be
+applicable to the selected fit. A new P0–P7 campaign is unnecessary for a
+refit that meets these requirements.
 
-Monitoring results do not refit, recalibrate, alter thresholds, or promote a
-candidate. A trigger opens a separately governed scientific review. Forecasts
-whose targets are immature or whose issue-time inputs cannot be demonstrated
-remain ineligible for confirmatory scoring.
+Routine execution and bounded technical decisions use approved execution
+governance. Escalate material validation failures, unresolved input semantics,
+substantive scientific changes, and mandatory security requirements. An
+activation blocker leaves the existing production selection in place. Retain
+prior fitted instances with provenance and rollback evidence.
 
-## Relationship to current qualification rules
+## Independent scientific monitoring
 
-The existing `docs/production_qualification_plan.md` requires its P0–P7
-qualification process for production designation. This proposal would allow a
-routine data refresh to use a proportionate set of input, specification,
-optimization, artifact, isolation, and basic performance safeguards, while
-reserving the full scientific monitoring program for prespecified periodic
-evaluation or a triggered review. That change requires explicit policy
-approval and a reconciliation of production-acceptance language before use.
-
-Until then, do not describe a routine refresh as qualified solely because it
-passed operational checks. The W44 model remains
-`CANDIDATE_READY_FOR_REVIEW_NOT_PRODUCTION_QUALIFIED`; its Q1 retrospective
-results have `scientific_qualification_decision: NOT_ASSIGNED` because target
-maturity is uncertified.
+Register issue-time forecasts before outcomes are available, track target
+maturity, and evaluate eligible forecasts against prespecified baselines.
+Monitor calibration, occurrence and count performance, residual spatial
+autocorrelation, geographic transfer, frontier behavior, uncertainty and
+extrapolation. Keep the fit acceptance and monitoring records separate.
+Material deterioration can trigger a separately governed investigation
+or architecture reassessment. Monitoring alone does not change a model,
+threshold, deployment, or acceptance rule.

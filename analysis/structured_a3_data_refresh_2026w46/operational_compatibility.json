@@ -1,0 +1,106 @@
+{
+  "checked_on": "2026-12-05",
+  "scientific_specification": "STRUCTURED_A3",
+  "original_scientific_qualification_reference": "2026-W16",
+  "routine_fit_acceptance": "ACCEPTED_BY_PROJECT_OWNER",
+  "active_production_switch_performed": false,
+  "accepted_instance": "STRUCTURED_A3_2026W46",
+  "accepted_model_sha256": "6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8",
+  "accepted_observation_sha256": "53fbb89aa842068a6ac373f9c7f5aa9a703eb024372a7d35408224df6afe85e4",
+  "endorsed_fit_endpoint": "2026-W46",
+  "reporting_completeness": "PROVISIONAL_UNCERTIFIED",
+  "prospective_improvement_demonstrated": false,
+  "configured_prospective_scoring": {
+    "resolved_model_path": "/project/disease_ecology/STGNN-output/structured_a3_fullfit/model/fullfit_a3_model.json",
+    "resolved_model_sha256": "1cb694f4323ac2d05d973b5631539bd4e3a95ed3ffe3a7405a9e35c6b377092e",
+    "resolved_fit_end_week": "2026-W29",
+    "manifest_identity_fields": {
+      "fit_end_week": "2026-W29",
+      "evaluation_end_week": "2026-W29",
+      "release_tag": "v1.0.1-research",
+      "model_sha": null,
+      "release_sha": "9fa3bbf2896c2bdd6009ad140b158f736b0ef9d9"
+    },
+    "live_config_sha256": "f51038b5fe553f1281418d7ed2c9f1060ca8fe32957708c80bbc7332b89b1e3d",
+    "live_manifest_sha256": "0eb09ffe304a929edb0f4d0018b8a0a9eac661fe1b93f95f54be12af10f8a46d"
+  },
+  "deployed_contract_check": {
+    "deployed_no_refit_manifest_validation": "PASS",
+    "missing_identity_fields": [],
+    "archived_p4_model_sha256": "8a6a0a32a1a1e56f810b6aa1eafec5207dc3ac8d45cdf2270999f9721f080d1e",
+    "production_config_sha256": "f51038b5fe553f1281418d7ed2c9f1060ca8fe32957708c80bbc7332b89b1e3d",
+    "deployment_manifest_sha256": "0eb09ffe304a929edb0f4d0018b8a0a9eac661fe1b93f95f54be12af10f8a46d"
+  },
+  "atlas_checkout": {
+    "tag": "v1.0.2-research",
+    "commit": "b1095e7fc8ef94ce4613aa7adcdc643e76a2e927",
+    "contains_p6": false
+  },
+  "p6_workspace_probe": {
+    "model_id": "STRUCTURED_A3",
+    "hardcoded_model_sha256": "8a6a0a32a1a1e56f810b6aa1eafec5207dc3ac8d45cdf2270999f9721f080d1e",
+    "horizons": [
+      1,
+      2,
+      3
+    ],
+    "proxy": "E0_LAST_AVAILABLE",
+    "trial_binding": {
+      "code": "PRODUCTION_CONFIG_MODEL_MISMATCH",
+      "state": "BLOCKED_MODEL_INTEGRITY"
+    },
+    "candidate_expected_schema_keys_missing": [
+      "feature_count",
+      "model",
+      "preprocessing"
+    ],
+    "candidate_fitted_artifact_horizon": [
+      "2025-W01",
+      "2026-W46"
+    ],
+    "candidate_causal_history_end": "2026-W46",
+    "weekly_environmental_count": {
+      "2026-W46": 12,
+      "2026-W47": 0,
+      "2026-W48": 0,
+      "2026-W49": 0
+    },
+    "p4_reference_metadata": [],
+    "issue_weeks": {
+      "2026-W47": {
+        "reference_week": "2026-W46",
+        "reference_in_candidate_bundle": true,
+        "reference_raster_count": 12,
+        "issue_in_candidate_bundle": false,
+        "missing_target_weeks": [
+          "2026-W48",
+          "2026-W49",
+          "2026-W50"
+        ]
+      },
+      "2026-W49": {
+        "reference_week": "2026-W48",
+        "reference_in_candidate_bundle": false,
+        "reference_raster_count": 0,
+        "issue_in_candidate_bundle": false,
+        "missing_target_weeks": [
+          "2026-W50",
+          "2026-W51",
+          "2026-W52"
+        ]
+      },
+      "2026-W50": {
+        "reference_week": "2026-W49",
+        "reference_in_candidate_bundle": false,
+        "reference_raster_count": 0,
+        "issue_in_candidate_bundle": false,
+        "missing_target_weeks": [
+          "2026-W51",
+          "2026-W52",
+          "2026-W53"
+        ]
+      }
+    }
+  },
+  "focused_p6_contract_tests_passed": 5
+}

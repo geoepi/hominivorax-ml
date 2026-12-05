@@ -1,11 +1,10 @@
 # Atlas execution paths and operations
 
-Atlas deployment is controlled by protected configuration and explicit
-release decisions. Updating the repository or `main` does not change the
-deployed model. The latest documented isolation record identifies the W29
-full-fit as the active production artifact; see the [current status](status.md).
-The Git-tracked Atlas configuration files are examples, not proof of the
-deployed tag or active path.
+Atlas deployment uses protected configuration and versioned activation.
+Repository updates do not change the model selector. The live Atlas YAML
+selects W29 for the no-refit scorer. The deployed code checkout and the
+manifest's declared release tag differ, and the hardened P6 entrypoint is on a
+different code tree. See the [deployment check and current status](status.md).
 
 ## P6 issue-time operational inference
 
@@ -42,16 +41,15 @@ artifact, performs no refit, and writes eligible post-horizon scores to its
 separate output root. Use `--dry-run` to inspect the dependency chain before
 submission. This pipeline is distinct from P6 inference.
 
-## W44 candidate-refresh development workflow
+## Routine STRUCTURED_A3 refresh
 
-The W44 candidate refresh is a development workflow represented by
-`scripts/w44_execution_preflight.py`, `scripts/run_task2e_refresh.R`, and
-`hpc/run_task2e_refresh.sbatch` on the consolidated W44 branch. It created
-`STRUCTURED_A3_2026W44` in the separate development root
-`/project/disease_ecology/STGNN-output/structured_a3_refresh_2026w44`.
-That candidate remains `CANDIDATE_READY_FOR_REVIEW_NOT_PRODUCTION_QUALIFIED`.
-Its presence in the W44 branch does not change production configuration or
-authorize another refresh, qualification run, or promotion.
+The [adopted routine refresh policy](routine_model_refresh.md) covers input
+validation, refitting the unchanged specification, descriptive comparison and
+operational activation. The W46 refresh used the hardened Task 2A, Task 2E,
+causal-history and full-fit launchers. W46 met routine fit acceptance. Its
+[activation record](../../analysis/structured_a3_data_refresh_2026w46/operational_activation.md)
+documents the unresolved inference compatibility checks. W44 is retained as a
+historical fitted instance.
 
 The Q1 retrospective workflow is separately recorded under
 `analysis/structured_a3_data_refresh_2026w44/qualification_execution/` on the
