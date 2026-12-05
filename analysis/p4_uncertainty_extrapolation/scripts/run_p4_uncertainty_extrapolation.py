@@ -222,8 +222,11 @@ def p2_inputs(args: argparse.Namespace) -> dict[str, Any]:
     }
 
 
-def training_reference(features: np.ndarray) -> tuple[np.ndarray, np.ndarray, dict[str, Any], pd.DataFrame]:
-    raw_train = np.asarray(features[:TRAIN_WEEK_COUNT], dtype=np.float64).reshape(-1, FEATURE_COUNT)
+def training_reference(
+    features: np.ndarray, train_week_count: int = TRAIN_WEEK_COUNT,
+    reference_weeks: str = "2025-W01:2026-W16",
+) -> tuple[np.ndarray, np.ndarray, dict[str, Any], pd.DataFrame]:
+    raw_train = np.asarray(features[:train_week_count], dtype=np.float64).reshape(-1, FEATURE_COUNT)
     train_standardized, _, state = standardize(raw_train, raw_train, FEATURE_ORDER)
     scaled_indices = set(state["scaled_feature_indices"])
     rows: list[dict[str, Any]] = []
@@ -234,7 +237,7 @@ def training_reference(features: np.ndarray) -> tuple[np.ndarray, np.ndarray, di
         rows.append({
             "feature_index": index,
             "feature_name": name,
-            "reference_weeks": "2025-W01:2026-W16",
+            "reference_weeks": reference_weeks,
             "reference_rows": int(len(raw_train)),
             "transformation_state": "standardized_from_training_only" if index in scaled_indices else "frozen_unscaled_indicator_or_calendar",
             "training_mean": float(state["training_mean"][index]),
