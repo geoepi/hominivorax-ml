@@ -212,11 +212,14 @@ def legacy_replay():
     old_path = base / "w47-replay/predictions.parquet"
     old = pd.read_parquet(old_path)
     require(len(new) == len(old) == 30111, "Legacy fixture has wrong row count")
-    pd.testing.assert_frame_equal(new, old[new.columns], check_exact=True)
+    metadata = read(old_path.with_name("run_manifest.json"))
+    new = shadow.production.add_metadata(new, metadata["run_id"], metadata["warning_codes"], "replay")
+    shadow.production.validate_output(new, "2026-W47", metadata["run_id"])
+    pd.testing.assert_frame_equal(new, old, check_exact=True)
     return {"classification": "HISTORICAL_REPLAY_COMPATIBILITY", "rows": len(new),
             "exact_prediction_parity": True, "reference": record(old_path)}
 
-def execute(out):
+def execute(out, *, resume=False):
     before = frozen_identities()
     manifest = read(RUN / "shadow_manifest.json")
     cutoff_time = contract.utc(manifest["input_information_cutoff_utc"])
@@ -238,9 +241,9 @@ def execute(out):
     targets = issue["target_weeks"]
     ranges = pd.read_parquet(support["ranges.parquet"])
     masks = spatial_masks(nodes, features[:, :, HISTORY_COLS], classified)
-    out.mkdir(parents=False, exist_ok=False)
+    out.mkdir(parents=False, exist_ok=resume)
     restricted = out / "restricted"
-    restricted.mkdir(mode=0o700)
+    restricted.mkdir(mode=0o700, exist_ok=resume)
     nodes.loc[masks["border corridor"], ["model_node_id", "row", "column", "lon", "lat"]].to_csv(
         restricted / "focal-nodes.csv", index=False)
     historical = historical_context(out, classified, fit, nodes, masks["border corridor"])
@@ -260,7 +263,19 @@ def execute(out):
                 witness = p6.future_history(fit, nodes, classified, cutoff, target_at_reference)
                 require(np.array_equal(state, np.broadcast_to(witness[0], state.shape)),
                         "Persistent history differs from H0 at the reference week")
-            values, bounds = p6.predict(fit, issue, (final, nodes, support), proxy_id=shadow.PROXY)
+            checkpoint_path = restricted / f"{scenario}.parquet"
+            if resume and checkpoint_path.exists():
+                saved = pd.read_parquet(checkpoint_path)
+                require(saved.scenario.eq(scenario).all() and saved.classification.eq(STUDY).all()
+                        and saved.history_proxy_id.eq(history_proxy).all() and saved.history_cutoff.eq(cutoff).all()
+                        and np.array_equal(saved[ORDER].to_numpy(), final.reshape(-1, len(ORDER))),
+                        "Saved scenario changed provenance or predictor values")
+                names = ["scenario", "classification", "history_proxy_id", "history_cutoff", "history_reference_week"]
+                values = saved.drop(columns=[*names, *ORDER, "history_violations",
+                                             "novelty_above_q99", *[c for c in saved if ":" in c]])
+                bounds = manifest["predictions"]["support_thresholds"]
+            else:
+                values, bounds = p6.predict(fit, issue, (final, nodes, support), proxy_id=shadow.PROXY)
             require(len(values) == 20074 and not values.duplicated(KEYS).any()
                     and np.isfinite(values[METRICS]).all().all()
                     and np.array_equal(values.expected_count, values.p_occurrence * values.conditional_count_mean)
@@ -289,7 +304,10 @@ def execute(out):
                                ["scenario", "target_week", "horizon", "model_node_id", *METRICS,
                                 "support_class", "novelty_knn_distance", "history_violations"]]
             focal.to_csv(restricted / f"{scenario}-maps.csv", index=False)
-            values.join(contributions).to_parquet(restricted / f"{scenario}.parquet", index=False)
+            if not checkpoint_path.exists():
+                partial = checkpoint_path.with_suffix(".parquet.part")
+                values.join(contributions).to_parquet(partial, index=False)
+                partial.rename(checkpoint_path)
             scenarios.append({"scenario": scenario, "classification": STUDY, "history_proxy": history_proxy,
                               "cutoff": cutoff, "cutoff_partial_source_week": cutoff == "2026-W49",
                               "history_age": timing.age(cutoff),
@@ -326,4 +344,6 @@ def execute(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    execute(parser.parse_args().output)
+    parser.add_argument("--resume", action="store_true")
+    args = parser.parse_args()
+    execute(args.output, resume=args.resume)

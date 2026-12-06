@@ -83,3 +83,23 @@ sparse or contradictory Mexico, U.S., frontier and unoccupied results before
 confirming any contiguous age-by-horizon envelope. A failed cell cannot be
 overridden by pooled results. This design can support only experimental
 prospective shadow evaluation subject to SAE review.
+
+
+The implementation records a second descriptive contrast against H0 through O.
+The same-age matched H0 comparison is the primary screen. Apply the same
+five-point extrapolative-share tolerance separately in Mexico and the U.S.
+Measure frontier Brier deterioration at the existing 0.002 tolerance among
+previously unoccupied cells within 100 km of prior reports. In the collapsed
+cells, require at least a five-percentage-point reduction in global
+extrapolative share. Report the named frontier group separately from all
+previously unoccupied cells.
+
+Plan 20 scenarios across two target weeks per archived fit for 8,431,080 total
+node-horizon predictions. The through-O H0 reference already appears in each
+environment under history age 1. Use 21 origin workers with 8 CPUs, 16 GiB,
+a 90-minute ceiling and at most four simultaneous jobs. Allow up to 6 GiB of
+study storage and two additional hours for preparation and aggregation. Check
+the plan against the verified archive and storage inventory before running.
+Preserve successful origin checkpoints. Re-run only failed origins under a
+matching input and code identity. The archive contains no verified
+as-available source vintages or mature-outcome receipts for this panel.
