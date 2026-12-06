@@ -509,11 +509,12 @@ def add_metadata(predictions: pd.DataFrame, run_id: str, warnings: list[str], mo
     return predictions[OUTPUT_COLUMNS]
 
 
-def validate_output(predictions: pd.DataFrame, issue_week: str, run_id: str) -> None:
+def validate_output(predictions: pd.DataFrame, issue_week: str, run_id: str, *, horizon_count=3) -> None:
     if list(predictions.columns) != OUTPUT_COLUMNS:
         raise P6Error("OUTPUT_SCHEMA_INVALID", "output columns do not match the P6 stable schema")
-    if len(predictions) != 3 * 10037:
-        raise P6Error("OUTPUT_ROW_COUNT_INVALID", f"expected {3 * 10037} rows, observed {len(predictions)}")
+    expected_rows = horizon_count * 10037
+    if len(predictions) != expected_rows:
+        raise P6Error("OUTPUT_ROW_COUNT_INVALID", f"expected {expected_rows} rows, observed {len(predictions)}")
     if predictions[["target_week", "horizon", "model_node_id"]].duplicated().any():
         raise P6Error("DUPLICATE_TARGET_WEEK", "output target keys are duplicated")
     if predictions["issue_week"].ne(issue_week).any() or predictions["production_run_id"].ne(run_id).any():
@@ -567,17 +568,18 @@ def resolve_fitted(args, config):
         raise P6Error("FITTED_INSTANCE_INVALID", str(exc), "BLOCKED_MODEL_INTEGRITY") from exc
 
 
-def validate_fitted_output(predictions, issue_week, run_id, instance_id, model_sha, replay):
-    validate_output(predictions, issue_week, run_id)
+def validate_fitted_output(predictions, issue_week, run_id, instance_id, model_sha, replay, *,
+                           horizons=(1, 2, 3), proxy_id="E0_LAST_AVAILABLE"):
+    validate_output(predictions, issue_week, run_id, horizon_count=len(horizons))
     keys = predictions.sort_values(["horizon", "model_node_id"])
-    if not np.array_equal(keys["model_node_id"], np.tile(np.arange(10037), 3)):
+    if not np.array_equal(keys["model_node_id"], np.tile(np.arange(10037), len(horizons))):
         raise P6Error("OUTPUT_COVERAGE_INVALID", "missing canonical node keys")
-    if not np.array_equal(keys["horizon"], np.repeat([1, 2, 3], 10037)) or not np.array_equal(
-        keys["target_week"], np.repeat([target_week(issue_week, h) for h in (1, 2, 3)], 10037)
+    if not np.array_equal(keys["horizon"], np.repeat(horizons, 10037)) or not np.array_equal(
+        keys["target_week"], np.repeat([target_week(issue_week, h) for h in horizons], 10037)
     ):
         raise P6Error("OUTPUT_COVERAGE_INVALID", "target weeks or horizons differ")
     if (keys["model_id"].ne(instance_id).any() or keys["model_sha256"].ne(model_sha).any()
-            or keys["proxy_id"].ne("E0_LAST_AVAILABLE").any()):
+            or keys["proxy_id"].ne(proxy_id).any()):
         raise P6Error("OUTPUT_PROVENANCE_INVALID", "output fitted-instance or proxy identity differs")
     if not keys["warning_flags"].str.split(";").map(lambda flags: ("HISTORICAL_REPLAY" in flags) == replay).all():
         raise P6Error("OUTPUT_PROVENANCE_INVALID", "output replay label differs")
