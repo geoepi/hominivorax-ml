@@ -19,7 +19,7 @@ stopifnot(
 )
 raster <- terra::rast(nrow = 2, ncol = 2, xmin = -107, xmax = -105, ymin = 30, ymax = 32, crs = "EPSG:3857")
 geometry <- a3_cell_geometry(raster, c(1L, 4L))
-stopifnot(isTRUE(all.equal(unname(sf::st_coordinates(sf::st_centroid(geometry))), terra::xyFromCell(raster, c(1L, 4L)))))
+stopifnot(isTRUE(all.equal(unname(sf::st_coordinates(sf::st_centroid(geometry))), unname(terra::xyFromCell(raster, c(1L, 4L))))))
 frame <- sf::st_sf(week = rep(c("2026-W45", "2026-W46"), each = 2),
                    value = c(0, NA_real_, 0.8, 0.1), geometry = rep(geometry, 2))
 extent <- list(bbox = NULL, native_bbox = as.vector(terra::ext(raster)))
