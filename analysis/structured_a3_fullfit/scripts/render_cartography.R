@@ -122,6 +122,8 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
   boundary_names <- unlist(lapply(A3_BOUNDARY_FILES, function(file) {
     Sys.glob(file.path(boundary_root, paste0(sub("[.]shp$", "", file), ".*")))
   }), use.names = FALSE)
+  focal_boundary <- file.path(script_dir, "../../p7c_figure_refinement/results/boundaries/study_states_wgs84.csv")
+  boundary_names <- c(boundary_names, focal_boundary)
   boundary_hashes <- setNames(vapply(boundary_names, a3_sha256, character(1)), basename(boundary_names))
   if (verify_existing) {
     prior <- jsonlite::read_json(file.path(output_root, "figure_manifest.json"))
@@ -145,6 +147,7 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
     return(invisible(NULL))
   }
   boundaries <- a3_read_boundaries(boundary_root)
+  focal_states <- sf::st_as_sf(fread(focal_boundary), wkt = "geometry_wkt", crs = 4326)
   countries <- boundaries$countries
   international_border <- local({
     previous <- sf::sf_use_s2(FALSE)
@@ -162,6 +165,10 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
   )
   endpoints <- list(pacific = unname(border_xy[which.min(border_xy[, 1]), 1:2]),
                     gulf = unname(border_xy[which.max(border_xy[, 1]), 1:2]))
+  stopifnot(
+    max(abs(endpoints$pacific - c(-117.13, 32.54))) < 0.25,
+    max(abs(endpoints$gulf - c(-97.15, 25.96))) < 0.25
+  )
   states <- boundaries$states
   named_states <- c("California", "Arizona", "New Mexico", "Texas")
   stopifnot(all(named_states %in% states$name))
@@ -181,6 +188,8 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
   limits[limits == 0] <- 1
   expected_positive <- predictions$expected_count[which(predictions$expected_count > 0)]
   reference <- if (length(expected_positive)) median(expected_positive) else NULL
+  positive_probability <- predictions$p_occurrence[which(predictions$p_occurrence > 0)]
+  probability_reference <- if (length(positive_probability)) median(positive_probability) else NULL
 
   snapshot_weeks <- unique(c(weeks[1L], weeks[ceiling(length(weeks) / 2)],
                             weeks[which(weeks >= "2026-W17")[1L]],
@@ -232,12 +241,15 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
   for (view in names(A3_EXTENTS)) {
     spec <- A3_EXTENTS[[view]]
     spec$native_bbox <- as.vector(terra::ext(template))
+    spec$native_crs <- sf::st_crs(terra::crs(template))
     rows <- extent_rows[[view]]
     # Include intersecting edge tiles for display. Membership is separately registered by centroid.
     display <- geometry
-    map_crs <- sf::st_crs(template |> terra::crs())
+    map_crs <- spec$native_crs
+    view_boundaries <- boundaries
     if (!is.null(spec$bbox)) {
       map_crs <- sf::st_crs(4326)
+      view_boundaries$states <- focal_states
       display <- sf::st_transform(geometry, map_crs)
       frame_box <- sf::st_as_sfc(sf::st_bbox(setNames(spec$bbox, c("xmin", "xmax", "ymin", "ymax"))[c(1, 3, 2, 4)], crs = map_crs))
       drawn <- which(lengths(sf::st_intersects(sf::st_set_crs(display, NA), sf::st_set_crs(frame_box, NA))) > 0L)
@@ -246,7 +258,7 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
     }
     bounds <- if (is.null(spec$bbox)) spec$native_bbox else spec$bbox
     crop_bounds <- setNames(bounds[c(1, 3, 2, 4)], c("xmin", "ymin", "xmax", "ymax"))
-    layers <- lapply(boundaries, function(layer) {
+    layers <- lapply(view_boundaries, function(layer) {
       projected <- sf::st_transform(layer, map_crs)
       outlines <- sf::st_boundary(sf::st_geometry(sf::st_make_valid(projected)))
       # Crop linework in the coordinate plane, without creating an artificial border at the frame.
@@ -255,7 +267,11 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
     })
     make_frame <- function(ws, values) {
       do.call(rbind, lapply(ws, function(wk) {
-        sf::st_sf(week = wk, value = values(wk)[drawn], geometry = display[drawn])
+        if (is.null(spec$bbox)) {
+          data.table(week = wk, value = values(wk), x = xy[, 1], y = xy[, 2])
+        } else {
+          sf::st_sf(week = wk, value = values(wk)[drawn], geometry = display[drawn])
+        }
       }))
     }
     prefix <- tolower(view)
@@ -270,14 +286,15 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
         for (ws in groups) {
           panelled <- length(ws) > 1L
           subtitle <- paste(spec$label, if (panelled) "Fitted-period comparison" else ws, sep = " | ")
-          scales_to_draw <- if (kind == "six_week" && metric == "expected_count" && !is.null(reference)) {
+          contrast_reference <- switch(metric, expected_count = reference, p_occurrence = probability_reference)
+          scales_to_draw <- if (kind == "six_week" && !is.null(contrast_reference)) {
             c("linear", "scaled_log1p")
           } else "linear"
           for (transformation in scales_to_draw) {
             enhanced <- transformation == "scaled_log1p"
             frame <- make_frame(ws, metric_values)
             plot <- a3_map(
-              frame, spec, layers, a3_fill_scale(metric_label, upper, if (enhanced) reference else NULL),
+              frame, spec, layers, a3_fill_scale(metric_label, upper, if (enhanced) contrast_reference else NULL),
               if (enhanced) paste(metric_label, "(enhanced contrast)") else metric_label, subtitle,
               if (panelled) spec$columns else NULL
             )
@@ -360,7 +377,7 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
 
   figures <- rbindlist(index)
   expected_files <- 2L * (nrow(interpretation) + length(A3_EXTENTS) *
-    (length(A3_METRICS) * (length(latest) + 2L) + length(latest) + 1L + !is.null(reference))) +
+    (length(A3_METRICS) * (length(latest) + 2L) + length(latest) + 1L + !is.null(reference) + !is.null(probability_reference))) +
     (length(A3_EXTENTS) + 1L) * length(A3_METRICS)
   stopifnot(!anyDuplicated(figures$file), nrow(figures) == expected_files)
   fwrite(figures, file.path(staging, "figure_manifest.csv"))
@@ -382,7 +399,7 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
     display_clipping = "Original projected cell polygons reprojected for display and clipped at the frame; no value resampling",
     palette = A3_PALETTE, nodata = A3_NODATA, background = A3_BACKGROUND,
     metric_upper_limits = as.list(limits), primary_transformation = "linear",
-    expected_count_log1p_reference = reference,
+    expected_count_log1p_reference = reference, occurrence_log1p_reference = probability_reference,
     prediction_observation_layers = FALSE, observation_context = "Restricted Atlas product: counts on modeled cells",
     metrics = as.list(A3_METRICS), figure_files = nrow(figures), animation_fps = list(latest_six = 2L, fitted_period = 4L),
     figure_manifest_sha256 = a3_sha256(file.path(staging, "figure_manifest.csv")),

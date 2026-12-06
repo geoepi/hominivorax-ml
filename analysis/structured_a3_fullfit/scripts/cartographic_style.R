@@ -60,7 +60,8 @@ a3_map_theme <- function() {
       plot.subtitle = ggplot2::element_text(size = 10),
       plot.caption = ggplot2::element_text(size = 8, hjust = 0),
       legend.position = "bottom", legend.title = ggplot2::element_text(size = 8),
-      legend.text = ggplot2::element_text(size = 8)
+      legend.text = ggplot2::element_text(size = 8),
+      plot.margin = ggplot2::margin(8, 14, 8, 8)
     )
 }
 
@@ -94,9 +95,13 @@ a3_cell_geometry <- function(raster, cells) {
 a3_map <- function(frame, extent, boundaries, scale, title, subtitle, columns = NULL) {
   focal <- !is.null(extent$bbox)
   bbox <- if (focal) extent$bbox else extent$native_bbox
-  crs <- if (focal) sf::st_crs(4326) else sf::st_crs(frame)
-  plot <- ggplot2::ggplot(frame) +
-    ggplot2::geom_sf(ggplot2::aes(fill = value), colour = NA) +
+  crs <- if (focal) sf::st_crs(4326) else extent$native_crs
+  cell_layer <- if (focal) {
+    ggplot2::geom_sf(ggplot2::aes(fill = value), colour = NA)
+  } else {
+    ggplot2::geom_raster(ggplot2::aes(x = x, y = y, fill = value), interpolate = FALSE)
+  }
+  plot <- ggplot2::ggplot(frame) + cell_layer +
     a3_boundary_layers(boundaries) + scale +
     ggplot2::coord_sf(
       crs = crs, default_crs = crs, xlim = bbox[1:2], ylim = bbox[3:4],
@@ -105,7 +110,10 @@ a3_map <- function(frame, extent, boundaries, scale, title, subtitle, columns = 
     ggplot2::labs(title = title, subtitle = subtitle,
                   caption = "Gray: missing modeled value. White: outside modeled cells.") +
     a3_map_theme()
-  if (!is.null(columns)) plot <- plot + ggplot2::facet_wrap(~week, ncol = columns)
+  if (!is.null(columns)) {
+    plot <- plot + ggplot2::facet_wrap(~week, ncol = columns) +
+      ggplot2::theme(axis.text.x = ggplot2::element_blank(), panel.spacing = grid::unit(8, "pt"))
+  }
   if (focal) {
     plot <- plot + ggspatial::annotation_scale(location = "bl", width_hint = 0.18) +
       ggspatial::annotation_north_arrow(

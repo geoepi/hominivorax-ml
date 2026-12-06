@@ -76,16 +76,17 @@ Focal membership uses geographic cell centroids and inclusive bounds.
 | Mexico–Texas border corridor | EPSG:4326, −107.5 to −96° longitude, 24 to 33° latitude | 8.5 × 6.5 in | 3 columns × 2 rows |
 | U.S.–Mexico border corridor | EPSG:4326, −118 to −96° longitude, 24 to 35° latitude | 10 × 6 in | 2 columns × 3 rows |
 
-State, country and coastal outlines come from the pinned Atlas Natural Earth
-shapefiles and are drawn over the cells. Focal maps use true north arrows and
+Country and coastal outlines come from the Atlas Natural Earth shapefiles.
+The full-domain view uses Natural Earth state outlines. Focal maps use the
+P7C WGS84 state boundary derivative referenced by the W50 maps. Focal maps use true north arrows and
 distance scale bars. The international boundary is checked against the
 expanded frame. The Mexico–Texas frame retains the historical 1,689 node IDs.
 
 Occurrence maps use a linear 0–1 probability scale. Conditional and
 unconditional count maps use linear scales from zero to each metric's
 full-domain maximum across the fitted archive. The enhanced six-week
-expected-count companion applies `log1p(value / median_positive_value)`
-with labels in original recorded-count units. Identical metric scales apply
+occurrence and expected-count companions apply `log1p(value / median_positive_value)`
+with labels in the original probability or recorded-count units. Identical metric scales apply
 across weeks, extent, and animation frames within a fitted instance.
 
 The output includes weekly surfaces for the latest six complete weeks,

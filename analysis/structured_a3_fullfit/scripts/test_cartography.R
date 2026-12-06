@@ -22,11 +22,13 @@ geometry <- a3_cell_geometry(raster, c(1L, 4L))
 stopifnot(isTRUE(all.equal(unname(sf::st_coordinates(sf::st_centroid(geometry))), unname(terra::xyFromCell(raster, c(1L, 4L))))))
 frame <- sf::st_sf(week = rep(c("2026-W45", "2026-W46"), each = 2),
                    value = c(0, NA_real_, 0.8, 0.1), geometry = rep(geometry, 2))
-extent <- list(bbox = NULL, native_bbox = as.vector(terra::ext(raster)))
-plot <- a3_map(frame, extent, list(), a3_fill_scale("Probability", 1), "Occurrence", "Six weeks", 2)
+centers <- terra::xyFromCell(raster, c(1L, 4L))
+frame_xy <- cbind(sf::st_drop_geometry(frame), as.data.frame(rbind(centers, centers)))
+extent <- list(bbox = NULL, native_bbox = as.vector(terra::ext(raster)), native_crs = sf::st_crs(frame))
+plot <- a3_map(frame_xy, extent, list(), a3_fill_scale("Probability", 1), "Occurrence", "Six weeks", 2)
 built <- ggplot2::ggplot_build(plot)
 stopifnot(
-  length(plot$layers) == 1L, inherits(plot$layers[[1L]]$geom, "GeomSf"),
+  length(plot$layers) == 1L, inherits(plot$layers[[1L]]$geom, "GeomRaster"),
   identical(as.numeric(built$plot$scales$get_scales("fill")$get_limits()), c(0, 1)),
   identical(as.character(built$data[[1L]]$fill[1:2]), c(A3_PALETTE[1], A3_NODATA)),
   identical(built$layout$panel_params[[1]]$x_range, built$layout$panel_params[[2]]$x_range),
