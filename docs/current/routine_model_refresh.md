@@ -67,3 +67,11 @@ extrapolation. Keep the fit acceptance and monitoring records separate.
 Material deterioration can trigger a separately governed investigation
 or architecture reassessment. Monitoring alone does not change a model,
 threshold, deployment, or acceptance rule.
+
+### Fitted-period cartography
+
+The full-fit product workflow publishes the three
+[canonical figure extents](../../analysis/structured_a3_fullfit/README.md#canonical-fitted-period-maps)
+to a versioned figure directory with a source-bound manifest. The same
+Atlas launcher can render a completed refresh from its archived predictions
+and GeoTIFFs. Observation-context products remain on Atlas.

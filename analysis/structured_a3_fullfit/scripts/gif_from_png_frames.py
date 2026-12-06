@@ -72,9 +72,10 @@ def read_png(path: Path) -> tuple[int, int, bytes]:
     return width, height, bytes(rgb)
 
 
-def palette() -> list[tuple[int, int, int]]:
+def palette(stops: list[tuple[int, int, int]] | None = None) -> list[tuple[int, int, int]]:
     # Fixed inferno-like sequential palette plus neutral colors for the map frame.
-    stops = [(0, 0, 4), (31, 12, 72), (85, 15, 109), (136, 34, 106), (186, 54, 85), (227, 89, 51), (249, 140, 10), (252, 255, 164)]
+    if stops is None:
+        stops = [(0, 0, 4), (31, 12, 72), (85, 15, 109), (136, 34, 106), (186, 54, 85), (227, 89, 51), (249, 140, 10), (252, 255, 164)]
     colors: list[tuple[int, int, int]] = []
     for index in range(240):
         position = index / 239 * (len(stops) - 1)
@@ -174,8 +175,11 @@ def subblocks(payload: bytes) -> bytes:
     return b"".join(bytes((len(chunk),)) + chunk for chunk in chunks) + b"\x00"
 
 
-def write_gif(frames: list[tuple[int, int, bytes]], output: Path, fps: float) -> None:
-    colors = palette()
+def write_gif(
+    frames: list[tuple[int, int, bytes]], output: Path, fps: float,
+    stops: list[tuple[int, int, int]] | None = None,
+) -> None:
+    colors = palette(stops)
     lookup = build_lookup(colors)
     width, height = frames[0][0], frames[0][1]
     if any((frame[0], frame[1]) != (width, height) for frame in frames):
@@ -201,12 +205,21 @@ def main() -> None:
     parser.add_argument("--frames", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--fps", required=True, type=float)
+    parser.add_argument("--palette", help="Ordered comma-separated RGB hex stops")
     args = parser.parse_args()
+    stops = None
+    if args.palette is not None:
+        try:
+            stops = [tuple(bytes.fromhex(color)) for color in args.palette.split(",")]
+        except ValueError:
+            parser.error("--palette requires RGB hex stops")
+        if len(stops) < 2 or any(len(color) != 3 for color in stops):
+            parser.error("--palette requires at least two RGB hex stops")
     paths = sorted(args.frames.glob("frame_*.png"))
     if not paths:
         raise SystemExit("no PNG frames found")
     frames = [read_png(path) for path in paths]
-    write_gif(frames, args.output, args.fps)
+    write_gif(frames, args.output, args.fps, stops)
     print(f"GIF COMPLETE frames={len(frames)} width={frames[0][0]} height={frames[0][1]} output={args.output}")
 
 

@@ -119,3 +119,8 @@ python analysis/structured_a3_fullfit/scripts/run_fullfit_products.py finalize \
   --response-end "${response_end}" \
   --mask-path "${mask_path}" \
   --resume-after-fit
+
+cartography_root="${STGNN_CARTOGRAPHY_OUTPUT_ROOT:-${output_root}_cartography_v2}"
+bash analysis/structured_a3_fullfit/scripts/run_cartography.sbatch \
+  --input-root "${output_root}" \
+  --output-root "${cartography_root}"

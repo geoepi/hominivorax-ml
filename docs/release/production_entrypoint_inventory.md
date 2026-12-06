@@ -34,3 +34,12 @@ records the latest artifact identities and their limits.
   supported production entrypoints. Their decision and preservation status is
   in `docs/current/model_development_decisions.md` and the maintenance
   reconciliation records.
+
+## Fitted-period figure products
+
+`analysis/structured_a3_fullfit/scripts/run_cartography.sbatch` renders
+canonical descriptive maps from persisted STRUCTURED_A3 full-fit products.
+The routine full-fit Slurm launcher invokes it after finalization.
+Production-full-fit P4 uses the same R renderer after validating GeoTIFFs.
+The cartographic directory has its own figure manifest and sits beside the
+numerical output root.
