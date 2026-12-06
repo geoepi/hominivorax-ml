@@ -10,6 +10,7 @@ import rasterio
 
 import p6_instances as instances
 from p6_instances import CompatibilityError, NODE_COUNT, fullfit, p4, require
+from p6_time import IssueTime, week
 from build_a3_front_features import _source_counts
 from run_task3a_v2_audit import causal_front_descriptors
 
@@ -19,11 +20,6 @@ CALENDAR_PERIOD = 52.1775
 STATIC_NAMES = fullfit.FEATURE_ORDER[12:22]
 DISTANCES = ("distance_to_any_prior_detection_km", "distance_to_previous4_detection_km",
              "weeks_since_any_detection_within_50km")
-
-
-def week(day):
-    y, w, _ = day.isocalendar()
-    return f"{y:04d}-W{w:02d}"
 
 
 def environment_proxy(values, proxy):
@@ -128,11 +124,12 @@ def validate_support(fit):
             for name, entry in fit.support["artifacts"].items()}
 
 
-def prepare(fit, issue_week, receipts_root, environmental_root, replay):
-    issue = instances.monday(issue_week)
-    as_of = datetime.combine(issue, datetime.min.time(), timezone.utc)
-    reference = week(issue - timedelta(weeks=1))
-    targets = [week(issue + timedelta(weeks=h)) for h in HORIZONS]
+def prepare(fit, issue_week, receipts_root, environmental_root, replay, *,
+            reference=None, horizons=HORIZONS, verified_receipt=None):
+    timing = IssueTime(issue_week)
+    issue, as_of = timing.start, timing.timestamp
+    reference = timing.last_completed if reference is None else reference
+    targets = [timing.target(h) for h in horizons]
     inventory = issue_inventory(environmental_root, reference)
     report = {"architecture": instances.ARCHITECTURE, "selected_instance": fit.data["instance_id"],
               "model_sha256": fit.data["model"]["sha256"], "issue_week": issue_week,
@@ -151,7 +148,7 @@ def prepare(fit, issue_week, receipts_root, environmental_root, replay):
     receipt_path = Path(receipts_root) / f"{issue_week}.json"
     if report["missing_environment_products"]:
         report["blockers"].append({"code": "MISSING_E0_PRODUCTS", "message": f"Required environmental products for {reference} are absent"})
-    if not receipt_path.is_file():
+    if verified_receipt is None and not receipt_path.is_file():
         report["blockers"].append({"code": "MISSING_ISSUE_RECEIPT", "message": "Issue-time environmental and history receipt is missing"})
     if not replay and instances.timestamp(fit.data["accepted_at_utc"]) > as_of:
         report["blockers"].append({"code": "MODEL_NOT_ACCEPTED_BY_ISSUE", "message": "Fitted instance was accepted after the issue"})
@@ -159,8 +156,12 @@ def prepare(fit, issue_week, receipts_root, environmental_root, replay):
         return report, None
     base = receipt_path.parent
     try:
-        receipt = instances.read(receipt_path)
-        report["input_receipt_sha256"] = instances.sha(receipt_path)
+        if verified_receipt is None:
+            receipt = instances.read(receipt_path)
+            report["input_receipt_sha256"] = instances.sha(receipt_path)
+        else:
+            receipt = verified_receipt
+            report["input_receipt_sha256"] = instances.payload_sha(receipt)
         require(receipt["schema_version"] == 1 and receipt["issue_week"] == issue_week,
                 "Issue receipt schema or issue week differs")
         require(not receipt.get("replay_only", False) or replay, "Receipt is restricted to historical replay")
@@ -202,23 +203,24 @@ def prepare(fit, issue_week, receipts_root, environmental_root, replay):
         causal = future_history(fit, nodes, classified, cutoff, targets)
         stock, landscape = static_predictors(fit)
         def expand(array):
-            return np.broadcast_to(array, (len(HORIZONS), *array.shape))
+            return np.broadcast_to(array, (len(horizons), *array.shape))
 
         features = np.concatenate((expand(environment_proxy([values], "E0_LAST_AVAILABLE")), expand(stock),
-                                   np.broadcast_to(calendar[:, None, :], (len(HORIZONS), NODE_COUNT, 2)),
+                                   np.broadcast_to(calendar[:, None, :], (len(horizons), NODE_COUNT, 2)),
                                    causal, expand(landscape)), axis=2)
-        require(features.shape == (3, NODE_COUNT, 34) and np.isfinite(features).all(),
+        require(features.shape == (len(horizons), NODE_COUNT, 34) and np.isfinite(features).all(),
                 "Prediction features violate frozen shape or finite-value contract")
     except (CompatibilityError, OSError, ValueError, TypeError, KeyError, IndexError) as exc:
         report["blockers"].append({"code": "INCOMPATIBLE_ISSUE_INPUT", "message": str(exc)})
         return report, None
     report["predictor_bundle_ready"] = True
-    report["forecast_horizons_available"] = list(HORIZONS)
+    report["forecast_horizons_available"] = list(horizons)
     return report, (features, nodes, support_paths)
 
 
-def predict(fit, issue_report, bundle):
+def predict(fit, issue_report, bundle, *, proxy_id="E0_LAST_AVAILABLE"):
     features, nodes, support_paths = bundle
+    horizons = issue_report["forecast_horizons_available"]
     raw = features.reshape(-1, 34)
     scaling = fit.model["scaling"]
     standardized = (raw - scaling["training_mean"]) / scaling["training_sd"]
@@ -241,13 +243,13 @@ def predict(fit, issue_report, bundle):
                         ["EXTRAPOLATIVE_SUPPORT;PARTIAL_UNCERTAINTY", "CAUTION_SUPPORT;PARTIAL_UNCERTAINTY"],
                         default="PARTIAL_UNCERTAINTY")
     result = pd.DataFrame({
-        "canonical_node_id": np.tile(nodes["canonical_node_id"].to_numpy(), len(HORIZONS)),
-        "model_node_id": np.tile(nodes["model_node_id"].to_numpy(), len(HORIZONS)),
+        "canonical_node_id": np.tile(nodes["canonical_node_id"].to_numpy(), len(horizons)),
+        "model_node_id": np.tile(nodes["model_node_id"].to_numpy(), len(horizons)),
         "issue_week": issue_report["issue_week"], "target_week": np.repeat(issue_report["target_weeks"], NODE_COUNT),
-        "horizon": np.repeat(HORIZONS, NODE_COUNT), "p_occurrence": p, "conditional_count_mean": conditional,
+        "horizon": np.repeat(horizons, NODE_COUNT), "p_occurrence": p, "conditional_count_mean": conditional,
         "expected_count": p * conditional, "full_q025": intervals["full_q025"], "full_q975": intervals["full_q975"],
         "p_boot_sd": np.nan, "expected_boot_sd": np.nan, "novelty_knn_distance": distance, "support_class": support_class,
         "warning_flags": warning, "model_uncertainty_status": fit.data["uncertainty"]["parameter"],
-        "model_id": fit.data["instance_id"], "model_sha256": fit.data["model"]["sha256"], "proxy_id": "E0_LAST_AVAILABLE",
+        "model_id": fit.data["instance_id"], "model_sha256": fit.data["model"]["sha256"], "proxy_id": proxy_id,
     })
     return result, thresholds
