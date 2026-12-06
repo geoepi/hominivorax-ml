@@ -30,6 +30,17 @@ def prepare(out, decision):
     choice = read(decision)
     require(choice["stage_a_disposition"] == "H1_DIAGNOSTIC_MECHANISM_SUPPORTED",
             "Archived scoring is ineligible without the Stage A decision")
+    gate = choice["stage_a_artifact_manifest"]
+    mechanism = read(verified(gate["path"], gate["sha256"]))
+    require(mechanism["nominal_issue"] == "2026-W50"
+            and [item["horizon"] for item in mechanism["mechanism"]] == [1, 2]
+            and all(item["numerical_gate_pass"] for item in mechanism["mechanism"]),
+            "Stage A artifact manifest does not support both registered horizons")
+    validation = choice["stage_a_validation"]
+    stage_a = read(verified(validation["path"], validation["sha256"]))
+    require(stage_a["legacy_replay"]["exact_prediction_parity"]
+            and stage_a["predictive_rows_per_scenario"] == 20074 and len(stage_a["scenarios"]) == 8,
+            "Stage A validation or legacy replay parity is incomplete")
     prior = read(ARCHIVE / "evaluation_inputs.json")
     require(prior["origins"] == ORIGINS, "Archived origin roster differs")
     numeric = {name: prior["numeric_inputs"][name] for name in NUMERIC}
@@ -100,8 +111,9 @@ def run_origin(out, origin, workers):
         for item in inputs["products"]:
             verified(item["path"], item["sha256"])
         return
-    source = {name: Path(entry["path"]) for name, entry in declared["numeric"].items()}
-    features = np.load(declared["features"]["path"], mmap_mode="r", allow_pickle=False)
+    source = {name: verified(entry["path"], entry["sha256"]) for name, entry in declared["numeric"].items()}
+    features = np.load(verified(declared["features"]["path"], declared["features"]["sha256"]),
+                       mmap_mode="r", allow_pickle=False)
     environment = np.load(source["dynamic_features"], mmap_mode="r", allow_pickle=False)
     counts = np.load(source["targets_count"], mmap_mode="r", allow_pickle=False)
     labels = pd.read_parquet(source["weeks"], columns=["iso_week"]).iso_week.tolist()
@@ -123,14 +135,17 @@ def run_origin(out, origin, workers):
             and np.array_equal(sd, fit["preprocessing"]["training_sd"]), "Archived support and scaling differ")
     tree = cKDTree(standardized, leafsize=40, compact_nodes=True, balanced_tree=True)
     loo = tree.query(standardized, k=2, workers=workers)[0][:, 1]
-    edges = pd.read_parquet(declared["edges"]["path"])
+    edges = pd.read_parquet(verified(declared["edges"]["path"], declared["edges"]["sha256"]))
     source_ids, destination_ids = edges.source_node.to_numpy(int), edges.target_node.to_numpy(int)
     past = meta["history"]
     placeholders = [past["distance_placeholder_km"]] * 2 + [past["recency_placeholder_weeks"]]
     focal = nodes.lon.between(-107.5, -96) & nodes.lat.between(24, 33)
     require(focal.sum() == 1689, "Border mask differs from Stage A")
-    texas_ids = pd.read_csv(out / "texas.csv").model_node_id
+    texas_path = verified(out / "texas.csv", (out / "texas.csv.sha256").read_text().split()[0])
+    texas_ids = pd.read_csv(texas_path).model_node_id
     texas = nodes.model_node_id.isin(texas_ids)
+    require(texas.any() and nodes.loc[texas, "country_or_domain_region"].eq("U.S.-to-40N").all(),
+            "Texas state assignment differs from canonical U.S. support")
     geographies = ["all", "Mexico", "U.S.-to-40N", "Texas", "border corridor"]
     spatial = []
     ranges_rows = []
@@ -198,7 +213,7 @@ def run_origin(out, origin, workers):
     pd.DataFrame(ranges_rows).to_csv(predicted / "range-violations.csv", index=False)
     p5a.write_json(complete, {"classification": LABEL, "origin": origin, "rows": 40*N,
                              "inputs_identity": record(out / "inputs.json"), "worker": record(Path(__file__)),
-                             "fit_sha256": row["fit"]["sha256"], "runtime_seconds": time.monotonic() - started,
+                             "fit_sha256": row["fit"]["sha256"], "texas_assignment": record(texas_path), "runtime_seconds": time.monotonic() - started,
                              "products": [record(p) for p in [parquet, predicted/"spatial.csv",
                                                               predicted/"range-violations.csv"]]})
 
