@@ -23,7 +23,7 @@ from p6_shadow_contract import CLASSIFICATION, HORIZONS, PROXY, IssueTime, requi
 
 ATLAS_SHADOW = Path("/project/disease_ecology/STGNN-output/structured_a3_shadow_forecasts/v1")
 ATLAS_SELECTOR = Path("/project/disease_ecology/STGNN-production-config/atlas-production.yaml")
-KNOWN_ERRORS = (ValueError, OSError, KeyError, TypeError, IndexError, RuntimeError)
+KNOWN_ERRORS = (ValueError, OSError, KeyError, TypeError, IndexError, RuntimeError, subprocess.SubprocessError)
 
 
 def active_model(selector):
