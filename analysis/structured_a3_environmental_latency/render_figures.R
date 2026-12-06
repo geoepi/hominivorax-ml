@@ -2,8 +2,6 @@
 args <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(args) == 1L)
 directory <- args[[1]]
-library(ggplot2)
-
 read_table <- function(name) read.csv(file.path(directory, name), stringsAsFactors = FALSE)
 performance <- read_table("performance.csv")
 paired <- read_table("paired.csv")
@@ -14,55 +12,90 @@ frontier <- subset(assessed, stratum_type == "frontier" & tolower(stratum) == "f
 
 colors <- c("E0-DYNAMIC" = "#246f8f", "E1-DYNAMIC" = "#368b46",
             "E1W-A" = "#975631", "E1W-B" = "#7b5aa6", "E1W-C" = "#bf3775")
-style <- theme_minimal(base_size = 11) +
-  theme(legend.position = "bottom", panel.grid.minor = element_blank())
 caption <- "Simulated environmental latency using revised-vintage grids"
-save_plot <- function(plot, name, width = 10, height = 4.2) {
-  ggsave(file.path(directory, paste0(name, ".svg")), plot, device = grDevices::svg,
-         width = width, height = height, units = "in", bg = "white")
-}
-line_plot <- function(data, x, y, x_label, y_label, breaks) {
-  ggplot(data, aes(x = .data[[x]], y = .data[[y]], color = proxy)) +
-    geom_line(linewidth = 0.6) + geom_point(size = 1.3) +
-    scale_color_manual(values = colors) +
-    scale_x_continuous(breaks = breaks) +
-    labs(x = x_label, y = y_label, color = NULL, caption = caption) + style
-}
 age_label <- "Environmental age at issue (weeks)"
 horizon_label <- "Forecast horizon (weeks)"
 loss_label <- "Mean exact joint hurdle NLL"
-horizon_facet <- facet_wrap(vars(horizon), labeller = label_both)
-age_facet <- facet_wrap(vars(age), labeller = label_both)
 
-save_plot(line_plot(whole, "age", "joint_nll", age_label, loss_label, 1:4) +
-            horizon_facet, "loss_by_environmental_age")
-save_plot(line_plot(whole, "horizon", "joint_nll", horizon_label, loss_label, 1:3) +
-            age_facet, "loss_by_forecast_horizon")
+with_svg <- function(name, width, height, draw) {
+  svg(file.path(directory, paste0(name, ".svg")), width, height, bg = "white")
+  on.exit(dev.off())
+  draw()
+}
+
+line_panels <- function(data, x, y, breaks, x_label, y_label, panel, name,
+                        ncol = 3, common_scale = TRUE, title = "") {
+  labels <- sort(unique(data[[panel]]))
+  stopifnot(length(labels) > 0L)
+  rows <- ceiling(length(labels) / ncol)
+  with_svg(name, max(8, ncol * 3.1), rows * 2.65 + 1, function() {
+    par(mfrow = c(rows, ncol), mar = c(3, 4, 2, 0.8), oma = c(2.5, 0, 2, 0))
+    for (label in labels) {
+      points <- data[data[[panel]] == label, ]
+      values <- if (common_scale) data[[y]] else points[[y]]
+      limits <- if (any(is.finite(values))) range(values, finite = TRUE) else c(0, 1)
+      plot(range(breaks), limits, type = "n", xaxt = "n", xlab = x_label, ylab = y_label,
+           main = if (panel %in% c("age", "horizon")) paste(panel, label) else label,
+           cex.main = 0.85, cex.lab = 0.8)
+      axis(1, at = breaks, cex.axis = 0.8)
+      abline(h = axTicks(2), col = "#e8eaed")
+      for (proxy in names(colors)) {
+        series <- points[points$proxy == proxy, ]
+        series <- series[order(series[[x]]), ]
+        lines(series[[x]], series[[y]], type = "b", col = colors[[proxy]],
+              lwd = 1.55, pch = 19, cex = 0.65)
+      }
+      if (label == labels[length(labels)]) {
+        legend("topright", legend = names(colors), lty = 1, col = colors, bty = "n", cex = 0.65)
+      }
+    }
+    mtext(caption, side = 1, outer = TRUE, line = 0.9, cex = 0.75)
+    mtext(title, side = 3, outer = TRUE, font = 2, line = 0.6)
+  })
+}
+
+line_panels(whole, "age", "joint_nll", 1:4, age_label, loss_label, "horizon",
+            "loss_by_environmental_age")
+line_panels(whole, "horizon", "joint_nll", 1:3, horizon_label, loss_label, "age",
+            "loss_by_forecast_horizon", ncol = 4)
+
 heat <- subset(paired, cohort == "assessment" & reference == "E0-DYNAMIC")
-limit <- max(abs(heat$joint_nll_estimate), 0.001)
-save_plot(ggplot(heat, aes(factor(horizon), proxy, fill = joint_nll_estimate)) +
-            geom_tile(color = "white") + age_facet +
-            scale_fill_gradient2(low = "#2166ac", mid = "#fafafa", high = "#b2182b",
-                                 limits = c(-limit, limit)) +
-            labs(x = horizon_label, y = NULL, fill = "Paired NLL change",
-                 title = "Difference from legacy E0", caption = caption) + style,
-          "proxy_age_horizon_heatmap")
+with_svg("proxy_age_horizon_heatmap", 10, 4.4, function() {
+  limit <- max(abs(heat$joint_nll_estimate), 0.001)
+  palette <- colorRampPalette(c("#2166ac", "#fafafa", "#b2182b"))(101)
+  bins <- seq(-limit, limit, length.out = 102)
+  par(mar = c(5, 9, 4, 1))
+  plot(c(0.5, 12.5), c(0.25, 5.5), type = "n", axes = FALSE,
+       xlab = "Environmental age (d) and forecast horizon (h)", ylab = "",
+       main = "Paired joint NLL change from legacy E0")
+  for (row in seq_len(nrow(heat))) {
+    item <- heat[row, ]
+    x <- (item$age - 1L) * 3L + item$horizon
+    y <- 6L - match(item$proxy, names(colors))
+    index <- findInterval(item$joint_nll_estimate, bins, all.inside = TRUE)
+    rect(x - 0.49, y - 0.36, x + 0.49, y + 0.36, col = palette[index], border = "white")
+    text(x, y, formatC(item$joint_nll_estimate, digits = 2, format = "g"), cex = 0.65,
+         col = if (index < 20L || index > 80L) "white" else "black")
+  }
+  axis(1, at = 1:12, labels = paste0("d", rep(1:4, each = 3L), " h", rep(1:3, 4L)),
+       tick = FALSE, cex.axis = 0.75)
+  axis(2, at = 1:5, labels = rev(names(colors)), las = 1, tick = FALSE, cex.axis = 0.8)
+  mtext(caption, side = 1, line = 4, cex = 0.75)
+})
 
 at_h3 <- subset(whole, horizon == 3)
 calibration <- data.frame(at_h3[c("age", "proxy")], diagnostic = "Calibration intercept",
                           value = at_h3$calibration_intercept)
 support <- data.frame(at_h3[c("age", "proxy")], diagnostic = "Extrapolative share",
                       value = at_h3$extrapolative_share)
-save_plot(line_plot(rbind(calibration, support), "age", "value", age_label, NULL, 1:4) +
-            facet_wrap(vars(diagnostic), scales = "free_y") +
-            ggtitle("Calibration and support at forecast horizon 3"), "calibration_and_support")
+line_panels(rbind(calibration, support), "age", "value", 1:4, age_label, "", "diagnostic",
+            "calibration_and_support", ncol = 2, common_scale = FALSE,
+            title = "Calibration and support at forecast horizon 3")
 
-save_plot(line_plot(frontier, "age", "joint_nll", age_label, loss_label, 1:4) +
-            horizon_facet + ggtitle("Previously unoccupied nodes"), "frontier_loss")
+line_panels(frontier, "age", "joint_nll", 1:4, age_label, loss_label, "horizon",
+            "frontier_loss", title = "Previously unoccupied nodes")
 
 env <- aggregate(rmse ~ predictor + proxy + extrapolation,
                  subset(environment, proxy != "REALIZED_ENV"), mean)
-save_plot(line_plot(env, "extrapolation", "rmse", "Environmental extrapolation (weeks)",
-                    "Mean RMSE (original predictor units)", 2:7) +
-            facet_wrap(vars(predictor), scales = "free_y", ncol = 4),
-          "extrapolation_environment_error", width = 12, height = 8)
+line_panels(env, "extrapolation", "rmse", 2:7, "Extrapolation (weeks)", "RMSE (predictor units)",
+            "predictor", "extrapolation_environment_error", ncol = 4, common_scale = FALSE)
