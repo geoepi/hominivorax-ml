@@ -31,12 +31,7 @@ def main() -> int:
     command = ["Rscript", "--vanilla", str(renderer), "--output-root", str(output), "--mask", str(mask), "--resume-after-fit"]
     if boundary_root is not None:
         command.extend(["--boundary-root", str(boundary_root)])
-    completed = subprocess.run(command, cwd=ctx.repo_root, text=True)
-    if completed.returncode != 0:
-        raise RuntimeError(f"spatial product renderer exited with status {completed.returncode}")
     qa_path = output / "manifests/geotiff_qa.csv"
-    if not qa_path.exists():
-        raise RuntimeError("STOP: spatial renderer did not produce GeoTIFF QA")
     figure_root = output.with_name(f"{output.name}_cartography_v2")
     cartography = [
         "Rscript", "--vanilla", str(renderer.with_name("render_cartography.R")),
@@ -44,6 +39,12 @@ def main() -> int:
     ]
     if boundary_root is not None:
         cartography.extend(["--boundary-root", str(boundary_root)])
+    if (figure_root / "figure_manifest.json").is_file():
+        cartography.append("--verify-existing")
+    else:
+        subprocess.run(command, cwd=ctx.repo_root, check=True)
+        if not qa_path.exists():
+            raise RuntimeError("STOP: spatial renderer did not produce GeoTIFF QA")
     subprocess.run(cartography, cwd=ctx.repo_root, check=True)
     payload = {
         "status": "products_complete", "mode": ctx.mode, "run_id": ctx.run_id,

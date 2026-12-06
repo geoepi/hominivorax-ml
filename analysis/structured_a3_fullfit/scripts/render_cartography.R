@@ -1,15 +1,20 @@
 #!/usr/bin/env Rscript
 
-suppressPackageStartupMessages(library(data.table))
+suppressPackageStartupMessages({
+  library(data.table)
+  library(ggplot2)
+})
 script_dir <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))))
 source(file.path(script_dir, "cartographic_style.R"))
+source(file.path(script_dir, "interpretation_figures.R"))
 
-render_cartography <- function(input_root, output_root, boundary_root, require_master) {
+render_cartography <- function(input_root, output_root, boundary_root, require_master, verify_existing) {
   input_root <- normalizePath(input_root, mustWork = TRUE)
   parent <- normalizePath(dirname(output_root), mustWork = TRUE)
   output_root <- file.path(parent, basename(output_root))
+  destination_link <- Sys.readlink(output_root)
   if (output_root == input_root || startsWith(output_root, paste0(input_root, "/")) ||
-      file.exists(output_root) || !is.na(Sys.readlink(output_root)) && nzchar(Sys.readlink(output_root))) {
+      (!verify_existing && file.exists(output_root)) || (!is.na(destination_link) && nzchar(destination_link))) {
     stop("Use a new figure directory outside the numerical source root")
   }
   staging <- tempfile(paste0(".", basename(output_root), "-"), tmpdir = parent)
@@ -57,13 +62,12 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
     all(grepl("^(geotiff|raster_summaries)/[A-Za-z0-9_/-]+[.]tif$", qa$relative_path))
   )
 
-  interpretation <- c(
-    "coefficients/occurrence_coefficients_ranked", "coefficients/count_coefficients_ranked",
-    "importance/predictive_importance", "effects/effect_response", "seasonality/seasonal_effect"
+  effect_selection <- "interpretation/effects/selected_effect_predictors.csv"
+  interp_files <- c(
+    "model/fullfit_a3_coefficients.csv", "interpretation/importance/predictive_importance.csv",
+    "interpretation/effects/effect_response.csv", effect_selection,
+    "interpretation/seasonality/seasonal_effect.csv"
   )
-  interp_files <- unlist(lapply(interpretation, function(stem) {
-    paste0("interpretation/", stem, c(".csv", ".png", ".pdf"))
-  }))
   source_rel <- c(archive_rel, model_rel, qa_rel, fit_rel, qa$relative_path, interp_files)
   sources <- identity(source_rel)
   if (!identical(unname(sources[qa$relative_path]), qa$sha256) ||
@@ -119,6 +123,27 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
     Sys.glob(file.path(boundary_root, paste0(sub("[.]shp$", "", file), ".*")))
   }), use.names = FALSE)
   boundary_hashes <- setNames(vapply(boundary_names, a3_sha256, character(1)), basename(boundary_names))
+  if (verify_existing) {
+    prior <- jsonlite::read_json(file.path(output_root, "figure_manifest.json"))
+    prior_sources <- unlist(prior$inputs_sha256)
+    index_path <- file.path(output_root, "figure_manifest.csv")
+    grid_path <- file.path(output_root, "grid_value_qa.csv")
+    stopifnot(
+      identical(prior$status, "complete"), identical(prior$specification, A3_CARTOGRAPHY_VERSION),
+      identical(prior_sources[names(sources)], sources),
+      identical(prior_sources[names(master_identity)[names(master_identity) %in% names(prior_sources)]],
+                master_identity[names(master_identity) %in% names(prior_sources)]),
+      identical(unlist(prior$boundary_sha256), boundary_hashes),
+      identical(a3_sha256(index_path), prior$figure_manifest_sha256),
+      identical(a3_sha256(grid_path), prior$grid_value_qa_sha256)
+    )
+    index <- fread(index_path, select = c("file", "sha256"))
+    stopifnot(nrow(index) == prior$figure_files, !anyDuplicated(index$file),
+              all(grepl("^[A-Za-z0-9_/-]+[.](png|pdf|gif)$", index$file)),
+              identical(unname(vapply(file.path(output_root, index$file), a3_sha256, character(1))), index$sha256))
+    message("Verified existing cartography: ", output_root)
+    return(invisible(NULL))
+  }
   boundaries <- a3_read_boundaries(boundary_root)
   countries <- boundaries$countries
   international_border <- local({
@@ -164,7 +189,7 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
   # Use archive values for display, verifying their correspondence with the float32 GeoTIFFs.
   verified <- list()
   checks <- list()
-  for (wk in unique(c(latest, snapshot_weeks))) {
+  for (wk in weeks) {
     archive_rows <- predictions[week == wk]
     for (metric in names(A3_METRICS)) {
       rel <- metric_qa[week == wk & variable == metric, relative_path]
@@ -215,11 +240,19 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
       map_crs <- sf::st_crs(4326)
       display <- sf::st_transform(geometry, map_crs)
       frame_box <- sf::st_as_sfc(sf::st_bbox(setNames(spec$bbox, c("xmin", "xmax", "ymin", "ymax"))[c(1, 3, 2, 4)], crs = map_crs))
-      drawn <- which(lengths(sf::st_intersects(display, frame_box)) > 0L)
+      drawn <- which(lengths(sf::st_intersects(sf::st_set_crs(display, NA), sf::st_set_crs(frame_box, NA))) > 0L)
     } else {
       drawn <- seq_along(geometry)
     }
-    layers <- lapply(boundaries, function(layer) sf::st_transform(layer, map_crs))
+    bounds <- if (is.null(spec$bbox)) spec$native_bbox else spec$bbox
+    crop_bounds <- setNames(bounds[c(1, 3, 2, 4)], c("xmin", "ymin", "xmax", "ymax"))
+    layers <- lapply(boundaries, function(layer) {
+      projected <- sf::st_transform(layer, map_crs)
+      outlines <- sf::st_boundary(sf::st_geometry(sf::st_make_valid(projected)))
+      # Crop linework in the coordinate plane, without creating an artificial border at the frame.
+      outlines <- sf::st_set_crs(outlines, NA)
+      sf::st_sf(geometry = sf::st_set_crs(suppressWarnings(sf::st_crop(outlines, crop_bounds)), map_crs))
+    })
     make_frame <- function(ws, values) {
       do.call(rbind, lapply(ws, function(wk) {
         sf::st_sf(week = wk, value = values(wk)[drawn], geometry = display[drawn])
@@ -270,6 +303,25 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
       if (status != 0L || !file.exists(gif_path)) stop("GIF encoding failed for ", view, " / ", metric)
       record(gif_rel, "animation", view, metric, latest, upper, "linear",
              c(archive_rel, metric_qa[week %in% latest & variable == metric, relative_path]), spec$size)
+      if (view == "FULL_DOMAIN") {
+        existing <- list.files(animation_frames, full.names = TRUE)
+        unlink(existing)
+        for (wk in weeks) {
+          frame <- make_frame(wk, metric_values)
+          plot <- a3_map(frame, spec, layers, a3_fill_scale(metric_label, upper),
+                         metric_label, paste(spec$label, wk, sep = " | "))
+          ggplot2::ggsave(file.path(animation_frames, sprintf("frame_%04d.png", match(wk, weeks))),
+                          plot, width = spec$size[1], height = spec$size[2], dpi = 75, bg = "white")
+        }
+        period_rel <- file.path(prefix, "animation", paste0(metric, "_fitted_period.gif"))
+        period_path <- file.path(staging, period_rel)
+        status <- system2("python3", c(shQuote(helper), "--frames", shQuote(animation_frames),
+                          "--output", shQuote(period_path), "--fps", "4", "--palette",
+                          shQuote(paste(sub("^#", "", A3_PALETTE), collapse = ","))))
+        if (status != 0L || !file.exists(period_path)) stop("Fitted-period GIF encoding failed for ", metric)
+        record(period_rel, "animation_fitted_period", view, metric, weeks, upper, "linear",
+               c(archive_rel, metric_qa[variable == metric, relative_path]), spec$size)
+      }
       unlink(animation_frames, recursive = TRUE)
     }
     observation_values <- function(wk) predictions[week == wk, observed_count]
@@ -294,21 +346,22 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
     )
   }
 
-  for (stem in interpretation) {
-    for (format in c("png", "pdf")) {
-      rel <- paste0("interpretation/", stem, ".", format)
-      destination <- file.path(staging, rel)
-      dir.create(dirname(destination), recursive = TRUE, showWarnings = FALSE)
-      if (!file.copy(file.path(input_root, rel), destination)) stop("Could not copy ", rel)
-      record(rel, "interpretation", NA_character_, NA_character_, character(), NA_real_,
-             NA_character_, c(rel, paste0("interpretation/", stem, ".csv")), c(NA_real_, NA_real_))
-    }
+  interpretation_root <- file.path(staging, "interpretation")
+  interpretation <- a3_render_interpretation(input_root, interpretation_root,
+                                             unname(sources[model_rel]), as.character(Sys.Date()))
+  for (file in list.files(interpretation_root, pattern = "[.](pdf|png)$", recursive = TRUE)) {
+    stem <- sub("[.](pdf|png)$", "", basename(file))
+    inputs <- interpretation[figure == stem, source_table]
+    if (startsWith(stem, "effect_response_")) inputs <- c(inputs, effect_selection)
+    stopifnot(length(inputs) > 0L, all(inputs %in% interp_files))
+    record(file.path("interpretation", file), "interpretation", NA_character_, NA_character_,
+           character(), NA_real_, NA_character_, inputs, c(NA_real_, NA_real_))
   }
 
   figures <- rbindlist(index)
-  expected_files <- 2L * (length(interpretation) + length(A3_EXTENTS) *
+  expected_files <- 2L * (nrow(interpretation) + length(A3_EXTENTS) *
     (length(A3_METRICS) * (length(latest) + 2L) + length(latest) + 1L + !is.null(reference))) +
-    length(A3_EXTENTS) * length(A3_METRICS)
+    (length(A3_EXTENTS) + 1L) * length(A3_METRICS)
   stopifnot(!anyDuplicated(figures$file), nrow(figures) == expected_files)
   fwrite(figures, file.path(staging, "figure_manifest.csv"))
   fwrite(rbindlist(checks), file.path(staging, "grid_value_qa.csv"))
@@ -331,7 +384,7 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
     metric_upper_limits = as.list(limits), primary_transformation = "linear",
     expected_count_log1p_reference = reference,
     prediction_observation_layers = FALSE, observation_context = "Restricted Atlas product: counts on modeled cells",
-    metrics = as.list(A3_METRICS), figure_files = nrow(figures), animation_fps = 2L,
+    metrics = as.list(A3_METRICS), figure_files = nrow(figures), animation_fps = list(latest_six = 2L, fitted_period = 4L),
     figure_manifest_sha256 = a3_sha256(file.path(staging, "figure_manifest.csv")),
     grid_value_qa_sha256 = a3_sha256(file.path(staging, "grid_value_qa.csv"))
   ), file.path(staging, "figure_manifest.json"), auto_unbox = TRUE, pretty = TRUE, digits = NA)
@@ -350,5 +403,5 @@ option <- function(name, default = NULL) {
 }
 render_cartography(
   option("--input-root"), option("--output-root"), option("--boundary-root", A3_BOUNDARY_ROOT),
-  require_master = !("--before-finalize" %in% args)
+  require_master = !("--before-finalize" %in% args), verify_existing = "--verify-existing" %in% args
 )

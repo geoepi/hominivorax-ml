@@ -74,6 +74,7 @@ def read_png(path: Path) -> tuple[int, int, bytes]:
 
 def palette(stops: list[tuple[int, int, int]] | None = None) -> list[tuple[int, int, int]]:
     # Fixed inferno-like sequential palette plus neutral colors for the map frame.
+    custom = stops is not None
     if stops is None:
         stops = [(0, 0, 4), (31, 12, 72), (85, 15, 109), (136, 34, 106), (186, 54, 85), (227, 89, 51), (249, 140, 10), (252, 255, 164)]
     colors: list[tuple[int, int, int]] = []
@@ -84,6 +85,8 @@ def palette(stops: list[tuple[int, int, int]] | None = None) -> list[tuple[int, 
         a, b = stops[left], stops[left + 1]
         colors.append(tuple(round(a[channel] + fraction * (b[channel] - a[channel])) for channel in range(3)))
     colors.extend((value, value, value) for value in range(0, 240, 16))
+    if custom:
+        colors[-1] = (189, 189, 189)
     colors.append((255, 255, 255))  # Preserve the required opaque white background exactly.
     return colors[:256]
 
@@ -97,11 +100,13 @@ def build_lookup(colors: list[tuple[int, int, int]]) -> list[int]:
     return lookup
 
 
-def quantize(rgb: bytes, lookup: list[int]) -> bytes:
+def quantize(rgb: bytes, lookup: list[int], exact: dict[tuple[int, int, int], int]) -> bytes:
     result = bytearray(len(rgb) // 3)
     for index in range(len(result)):
         red, green, blue = rgb[index * 3 : index * 3 + 3]
-        result[index] = lookup[(red // 8) * 1024 + (green // 8) * 32 + blue // 8]
+        result[index] = exact.get(
+            (red, green, blue), lookup[(red // 8) * 1024 + (green // 8) * 32 + blue // 8]
+        )
     return bytes(result)
 
 
@@ -181,6 +186,7 @@ def write_gif(
 ) -> None:
     colors = palette(stops)
     lookup = build_lookup(colors)
+    exact = {color: index for index, color in enumerate(colors)} if stops is not None else {}
     width, height = frames[0][0], frames[0][1]
     if any((frame[0], frame[1]) != (width, height) for frame in frames):
         raise ValueError("all animation frames must have identical dimensions")
@@ -194,7 +200,7 @@ def write_gif(
         header.extend(b"!\xf9\x04\x00" + struct.pack("<H", delay) + b"\x00\x00")
         header.extend(b"," + struct.pack("<HHHH", 0, 0, frame_width, frame_height) + b"\x00")
         header.extend(bytes((8,)))
-        header.extend(subblocks(lzw_codes(quantize(rgb, lookup))))
+        header.extend(subblocks(lzw_codes(quantize(rgb, lookup, exact))))
     header.extend(b";")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(bytes(header))

@@ -90,8 +90,8 @@ across weeks, extent, and animation frames within a fitted instance.
 
 The output includes weekly surfaces for the latest six complete weeks,
 six-week summaries, fitted-period progression snapshots, animated GIFs,
-separate recorded-count context maps, and the existing five interpretation
-figures. Static figures are PDF and PNG. Keep observation-context figures
+separate recorded-count context maps, and eight revised interpretation
+figures. Full-domain animations also cover the fitted period. Static figures are PDF and PNG. Keep observation-context figures
 on Atlas. The figure manifests store source and output checksums, grid
 membership, geographic frames, scales, week selections, and figure
 inventory. `grid_value_qa.csv` records comparison against the original
