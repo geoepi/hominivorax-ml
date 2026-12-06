@@ -36,7 +36,7 @@ class ShadowIntegrationTests(TestCase):
     def test_prospective_commitment_and_late_issue_block(self):
         timing = contract.IssueTime("2026-W50")
         fit = SimpleNamespace()
-        report = {"model": {"model_id": "fixture"}, "environment_receipt": {"sha256": "env"},
+        report = {"model": {"model_id": "fixture", "code_git_sha": "fixture-commit"}, "environment_receipt": {"sha256": "env"},
                   "history_receipt": {"sha256": "obs"}, "predictor_sha256": "pred",
                   "eligible_horizons": [1, 2], "blockers": [], "environment_reference_week": "2026-W47",
                   "shadow_readiness": {}}
@@ -46,6 +46,8 @@ class ShadowIntegrationTests(TestCase):
             args = SimpleNamespace(root=root, issue_week=timing.label, action="plan", atlas_config=selector)
             registry = root / "registry"
             with patch.object(shadow_runner, "ATLAS_SELECTOR", selector), patch.object(
+                shadow_runner.subprocess, "run", return_value=SimpleNamespace(stdout="")
+            ), patch.object(
                 shadow_runner, "assess", side_effect=lambda *args: (dict(report, blockers=[]), fit, (), None)
             ), patch.object(shadow_runner, "write_predictions", return_value={"run_id": "fixture-run"}) as predict:
                 with patch.object(contract, "now", return_value=timing.timestamp - timedelta(seconds=1)):

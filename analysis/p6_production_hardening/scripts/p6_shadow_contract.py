@@ -120,5 +120,4 @@ def select_environment(directory, issue, *, replay=False):
     require(len(entries) == 1 or entries[-1][:3] != entries[-2][:3],
             "Ambiguous environmental vintage at the latest eligible timestamp")
     _, _, _, path, receipt = entries[-1]
-    eligible(issue, receipt["week"])
     return record(path), receipt

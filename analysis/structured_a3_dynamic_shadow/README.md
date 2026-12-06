@@ -31,8 +31,8 @@ Use `p6_shadow.py environment-receipt --issue-week WEEK --atlas-config "$SELECTO
 Use `p6_shadow.py history-receipt` with a JSON declaration containing:
 
 - `source`, `source_release_receipt`, `canonical_assignment` and `classification` file records, each with absolute `path` and `sha256`.
-- `source_available_at_utc` from an independently retained, operator-authenticated release receipt. The release receipt contains `source` and `available_at_utc`.
-- `canonical_nodes_sha256` and the classifier provenance. The assignment record contains `source`, `classification`, `canonical_nodes_sha256`, `canonical_mask_sha256` and `duplicate_disposition`.
+- `source_available_at_utc` from an independently retained, operator-authenticated release receipt. The release receipt contains `source`, `available_at_utc` and `evidence_class: SOURCE_RELEASE_VERIFIED_FOR_FORWARD_USE` for a prospective issue.
+- `canonical_nodes_sha256` and the classifier provenance. The assignment record contains `source`, `classification`, `canonical_nodes_sha256`, `canonical_mask_sha256`, `duplicate_disposition` and `evidence_class: CANONICAL_CLASSIFICATION_VERIFIED_FOR_FORWARD_USE` for a prospective issue.
 - `cutoff_week`, `latest_observed_week`, `duplicate_disposition` and `reporting_limitations`. The cutoff describes accepted history actually available to the issue. The last recorded detection week alone provides no completeness determination.
 
 With the accepted history receipt and the canonical active Atlas selector, run preflight before the issue, then issue once the UTC time arrives. Finish inference before the first target week starts. Use the repository's Atlas CPU environment and suitable Slurm allocation for inference. Use the same checkout and input records for both commands.
@@ -44,7 +44,7 @@ python analysis/p6_production_hardening/scripts/p6_shadow.py issue \
   --issue-week "$ISSUE_WEEK" --atlas-config "$SELECTOR" --history "$HISTORY_RECEIPT"
 ```
 
-Registry records under `registry/prospective/<issue>` include blocked attempts, the pre-issue commitment and, if issued, the immutable registration. Runs use a distinct file name and parquet classification. State for official production stays with its existing production receipts and manifests. Historical replay uses the separate `replay` action and registry, with optional isolated fixture roots under `v1/fixtures`. No age-4 experimental execution is enabled.
+Registry records under `registry/prospective/<issue>` include blocked attempts, successive immutable pre-issue commitments and, if issued, the immutable registration. The latest commitment must still match the exact inputs at issue. Runs use a distinct file name and parquet classification. State for official production stays with its existing production receipts and manifests. Historical replay uses the separate `replay` action and registry, with optional isolated fixture roots under `v1/fixtures`. No age-4 experimental execution is enabled.
 
 The shadow assessment also runs legacy P6 readiness. A paired comparator requires the existing P6 production receipt, compatible environmental data and the same history classification digest, cutoff and availability. It requires byte-equivalent non-environmental predictors and an exact pre-issue commitment to the legacy receipt and matrix. The comparator has the same shadow classification and targets as its pair. Blocked legacy readiness is preserved in the shadow attempt.
 

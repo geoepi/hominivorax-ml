@@ -24,6 +24,15 @@ The locked assessment compares archived age 4 with legacy exact E0 and realized 
 
 Mexico's extrapolative share increased against legacy E0 by 5.05 and 6.82 points at archived horizons 1 and 2. The corresponding U.S. increases were 0.45 and 0.84 points. U.S. NLL increased against both benchmarks at both shorter horizons. Only 15 U.S. positives contributed to horizon 1. At horizon 2 the overall supported, caution and extrapolative shares were 39.86%, 54.56% and 5.58%, compared with 69.42%, 27.70% and 2.88% for legacy E0. The original locked global support limit and the geographic review serve distinct purposes.
 
-The [paired results](../structured_a3_environmental_latency/results/paired.csv) contain all seven pointwise bounds and the block-bootstrap interval. The [performance results](../structured_a3_environmental_latency/results/performance.csv) contain occurrence, count, calibration, intervals and support shares for both comparators and each geography, prior occupancy stratum and frontier distance band. The archived `frontier=False` row represents previously unoccupied nodes. Distance bands report proximity separately.
+| Archived horizon | Strategy | Brier | Average precision | Conditional MAE | Expected-count MAE | Calibration intercept | Calibration slope | Observed/expected |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | Dynamic age 4 | 0.03041 | 0.42542 | 1.6553 | 0.1540 | −0.0196 | 1.1634 | 0.7057 |
+| 1 | Legacy E0 | 0.03039 | 0.42689 | 1.6727 | 0.1542 | −0.0006 | 1.1674 | 0.7049 |
+| 1 | Realized | 0.03041 | 0.42536 | 1.6895 | 0.1550 | −0.0024 | 1.1679 | 0.6980 |
+| 2 | Dynamic age 4 | 0.03081 | 0.43338 | 1.6290 | 0.1442 | 0.1692 | 1.1126 | 0.8227 |
+| 2 | Legacy E0 | 0.03082 | 0.43266 | 1.6471 | 0.1444 | 0.1897 | 1.1174 | 0.8218 |
+| 2 | Realized | 0.03085 | 0.43081 | 1.6663 | 0.1452 | 0.1866 | 1.1170 | 0.8121 |
+
+The [filtered paired screen](age4_paired_screen.csv) contains all seven pointwise bounds and the block-bootstrap interval. The [filtered performance table](age4_benchmark_performance.csv) contains occurrence, count, calibration, intervals and support shares for both comparators and each geography, prior occupancy stratum and frontier distance band. The archived `frontier=False` row represents previously unoccupied nodes. Distance bands report proximity separately. These tables are direct selections from the [locked paired results](../structured_a3_environmental_latency/results/paired.csv) and [locked performance results](../structured_a3_environmental_latency/results/performance.csv).
 
 Archived age 4 maps to P6 age 5 at the same UTC timestamp, and archived horizons 1 and 2 map to P6 horizons 0 and 1. The archive result does not justify issuing at age 4 or 5 in P6. The shorter archived cells retain their development-informed designation. P6 age 4 and horizons 1–2 separately correspond to archived age 3 and horizons 2–3. These combinations can inform a separately authorized, development-informed experimental arm. The current command leaves it disabled and the original thresholds and decision remain in force.
