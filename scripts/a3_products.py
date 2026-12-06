@@ -41,7 +41,7 @@ def main() -> int:
         cartography.extend(["--boundary-root", str(boundary_root)])
     if (figure_root / "figure_manifest.json").is_file():
         cartography.append("--verify-existing")
-    else:
+    elif not (output / "structured_a3_fullfit_output_manifest.csv").is_file():
         subprocess.run(command, cwd=ctx.repo_root, check=True)
         if not qa_path.exists():
             raise RuntimeError("STOP: spatial renderer did not produce GeoTIFF QA")
