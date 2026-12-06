@@ -1,5 +1,6 @@
 """Synthetic regressions at the shared P6 shadow and production interfaces."""
 
+from datetime import timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -11,11 +12,59 @@ import pandas as pd
 
 import p6_issue as p6
 import p6_production as production
+import p6_shadow as shadow_runner
 import p6_shadow_contract as contract
 from p6_shadow_outcomes import link
 
 
 class ShadowIntegrationTests(TestCase):
+    def test_portfolio_schema_and_common_complete_week(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory) / "data" / "production"
+            manifest = {
+                "status": "success", "profile": "production", "output_root": directory,
+                "product_ids": list(p6.ENV_NAMES), "portfolio_inventory_start": "2022-01-01",
+                "portfolio_inventory_end": "2026-11-22", "source_git_commit": "abc",
+                "installed_git_commit": "abc",
+            }
+            self.assertEqual(shadow_runner.portfolio_identity(manifest, root, "2026-W47"), "abc")
+            with self.assertRaises(contract.ShadowBlock):
+                shadow_runner.portfolio_identity(manifest, root, "2026-W48")
+            with self.assertRaises(contract.ShadowBlock):
+                shadow_runner.portfolio_identity({**manifest, "product_ids": []}, root, "2026-W47")
+
+    def test_prospective_commitment_and_late_issue_block(self):
+        timing = contract.IssueTime("2026-W50")
+        fit = SimpleNamespace()
+        report = {"model": {"model_id": "fixture"}, "environment_receipt": {"sha256": "env"},
+                  "history_receipt": {"sha256": "obs"}, "predictor_sha256": "pred",
+                  "eligible_horizons": [1, 2], "blockers": [], "environment_reference_week": "2026-W47",
+                  "shadow_readiness": {}}
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            selector = root / "active.yaml"
+            args = SimpleNamespace(root=root, issue_week=timing.label, action="plan", atlas_config=selector)
+            registry = root / "registry"
+            with patch.object(shadow_runner, "ATLAS_SELECTOR", selector), patch.object(
+                shadow_runner, "assess", side_effect=lambda *args: (dict(report, blockers=[]), fit, (), None)
+            ), patch.object(shadow_runner, "write_predictions", return_value={"run_id": "fixture-run"}) as predict:
+                with patch.object(contract, "now", return_value=timing.timestamp - timedelta(seconds=1)):
+                    self.assertEqual(shadow_runner.execute_locked(args, timing, False, registry), 0)
+                    self.assertFalse(predict.called)
+                args.action = "issue"
+                with patch.object(contract, "now", return_value=timing.timestamp + timedelta(weeks=1)):
+                    self.assertEqual(shadow_runner.execute_locked(args, timing, False, registry), 2)
+                    self.assertFalse(predict.called)
+                with patch.object(contract, "now", return_value=timing.timestamp + timedelta(seconds=1)):
+                    self.assertEqual(shadow_runner.execute_locked(args, timing, False, registry), 0)
+                    self.assertTrue(predict.called)
+                with patch.object(contract, "now", return_value=timing.timestamp + timedelta(seconds=2)):
+                    self.assertEqual(shadow_runner.execute_locked(args, timing, False, registry), 2)
+            registered = contract.read(registry / "registered.json")
+            self.assertEqual(registered["product_classification"], contract.CLASSIFICATION)
+            self.assertEqual(registered["status"], "DYNAMIC_SHADOW_FORECAST_REGISTERED")
+            self.assertEqual(len(list((registry / "attempts").glob("*.json"))), 4)
+
     def test_output_contract_rejects_shadow_in_production(self):
         nodes = np.arange(p6.NODE_COUNT)
         frame = pd.DataFrame({

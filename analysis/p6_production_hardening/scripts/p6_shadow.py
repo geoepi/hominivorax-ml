@@ -2,8 +2,10 @@
 
 import argparse
 import hashlib
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
+import os
 from pathlib import Path
+import subprocess
 import sys
 from types import SimpleNamespace
 
@@ -20,6 +22,7 @@ import p6_shadow_contract as contract
 from p6_shadow_contract import CLASSIFICATION, HORIZONS, PROXY, IssueTime, require
 
 ATLAS_SHADOW = Path("/project/disease_ecology/STGNN-output/structured_a3_shadow_forecasts/v1")
+ATLAS_SELECTOR = Path("/project/disease_ecology/STGNN-production-config/atlas-production.yaml")
 KNOWN_ERRORS = (ValueError, OSError, KeyError, TypeError, IndexError, RuntimeError)
 
 
@@ -41,20 +44,55 @@ def active_model(selector):
     }
 
 
-def environment_receipt(fit, reference, root, portfolio, acquisition_at, processing_at):
+def portfolio_identity(manifest, root, reference):
+    end = (IssueTime(reference).start + timedelta(days=6)).isoformat()
+    require(manifest["status"] == "success" and manifest["profile"] == "production"
+            and (Path(manifest["output_root"]) / "data" / "production").resolve() == Path(root).resolve()
+            and set(manifest["product_ids"]) == set(p6.ENV_NAMES)
+            and manifest["portfolio_inventory_start"] <= IssueTime(reference).start.isoformat()
+            and end <= manifest["portfolio_inventory_end"],
+            "Successful portfolio does not cover the common production week and products")
+    require(manifest["source_git_commit"] == manifest["installed_git_commit"],
+            "Portfolio source and installed software differ")
+    return manifest["source_git_commit"]
+
+
+def stage_accounting(manifest, reference):
+    stages = {}
+    portfolio_done = contract.utc(manifest["completed_at"].replace(" UTC", "Z"))
+    previous = IssueTime(reference).timestamp + timedelta(weeks=1)
+    for stage, field in (("acquisition", "source_job_ids"), ("processing", "aggregation_job_ids")):
+        expected = {str(value) for value in manifest[field].values()}
+        require(len(expected) >= 5 and all(job.isdecimal() for job in expected),
+                f"Portfolio {stage} Slurm inventory is incomplete")
+        command = ["sacct", "-X", "-n", "-P", "-j", ",".join(sorted(expected)), "-o", "JobIDRaw,State,End"]
+        result = subprocess.run(command, env={**os.environ, "TZ": "UTC"}, check=True, capture_output=True, text=True)
+        records = {}
+        for line in result.stdout.splitlines():
+            job, state, end = line.rstrip("|").split("|")
+            require(job in expected and job not in records and state == "COMPLETED", f"Incomplete {stage} job")
+            completed = contract.utc(end + "Z")
+            require(previous <= completed <= portfolio_done, f"Invalid {stage} completion timestamp")
+            records[job] = contract.iso(completed)
+        require(set(records) == expected, f"Missing {stage} Slurm accounting")
+        stages[stage] = records
+        previous = max(map(contract.utc, records.values()))
+    return stages
+
+
+def sidecar_created(metadata):
+    # cds-datagrab writes its created_utc field with an implicit UTC offset.
+    moment = datetime.fromisoformat(metadata["created_utc"].replace(" UTC", "Z"))
+    return moment if moment.tzinfo is not None else moment.replace(tzinfo=timezone.utc)
+
+
+def environment_receipt(fit, reference, root, portfolio):
     manifest = contract.read(portfolio)
-    require(manifest["status"] == "success", "Portfolio validation must have succeeded")
-    processing = contract.utc(processing_at)
-    acquired = contract.utc(acquisition_at)
+    commit = portfolio_identity(manifest, root, reference)
     week_end = IssueTime(reference).timestamp + timedelta(weeks=1)
-    require(week_end <= acquired <= processing <= contract.now(),
-            "Portfolio completion times do not enclose the completed observation week")
-    require(contract.utc(manifest["completed_at"].replace(" UTC", "Z")) >= processing,
-            "Portfolio validation precedes the claimed processing completion")
-    require(manifest["portfolio_inventory_start"] <= IssueTime(reference).start.isoformat()
-            and manifest["portfolio_inventory_end"] >= (week_end - timedelta(days=1)).date().isoformat(),
-            "Portfolio validation does not cover this observation week")
-    require(manifest["source_commit"] == manifest["installed_commit"], "Portfolio source and install differ")
+    completed = contract.utc(manifest["completed_at"].replace(" UTC", "Z"))
+    require(week_end <= completed <= contract.now(), "Portfolio completion timestamp is inconsistent")
+    accounting = stage_accounting(manifest, reference)
     nodes_path = instances.source_path(fit, "nodes")
     nodes = p6.fullfit.validate_nodes(pd.read_parquet(nodes_path))
     mask_path = instances.verified(fit.data["canonical_mask"], fit.manifest_path.parent, "canonical mask")
@@ -72,6 +110,8 @@ def environment_receipt(fit, reference, root, portfolio, acquisition_at, process
         raster = paths[0]
         sidecar = raster.with_name(raster.name + ".json")
         metadata = contract.read(sidecar)
+        require(sidecar_created(metadata) <= completed,
+                f"{name} weekly product was created after portfolio validation")
         days = metadata["selected_daily_dates"]
         daily_paths = metadata["selected_daily_paths"]
         digests = metadata["selected_daily_sha256"]
@@ -94,15 +134,18 @@ def environment_receipt(fit, reference, root, portfolio, acquisition_at, process
     return {
         "schema_version": 1, "record_type": "environment_availability", "classification": CLASSIFICATION,
         "week": reference, "available_at_utc": created, "created_at_utc": created, "products": entries,
-        "validated_portfolio": contract.record(portfolio), "source_software_commit": manifest["source_commit"],
+        "validated_portfolio": contract.record(portfolio), "source_software_commit": commit,
         "processing_specification_sha256": instances.payload_sha(fit.data["environment_specification"]),
         "canonical_nodes_sha256": instances.sha(nodes_path), "canonical_mask_sha256": instances.sha(mask_path),
         "complete_common_week": True, "canonical_grid_and_support_verified": True,
-        "acquisition_completed_at_utc": acquisition_at, "processing_completed_at_utc": processing_at,
+        "portfolio_completed_at_utc": contract.iso(completed),
+        "acquisition_completed_at_utc": max(accounting["acquisition"].values()),
+        "processing_completed_at_utc": max(accounting["processing"].values()),
+        "slurm_completed_jobs_utc": accounting,
     }
 
 
-def verify_environment(fit, environmental, issue, replay):
+def verify_environment(fit, environmental, environmental_root, issue, replay):
     available, _ = contract.verify_times(environmental, issue, replay=replay)
     require(environmental["schema_version"] == 1
             and environmental["record_type"] == "environment_availability"
@@ -114,19 +157,32 @@ def verify_environment(fit, environmental, issue, replay):
             instances.payload_sha(fit.data["environment_specification"]),
             "Environmental receipt does not authenticate the complete canonical fitted-instance specification")
     portfolio = contract.read(contract.checked_file(environmental["validated_portfolio"]))
-    require(portfolio["status"] == "success" and portfolio["source_commit"] ==
-            portfolio["installed_commit"] == environmental["source_software_commit"],
+    reference = environmental["week"]
+    require(portfolio_identity(portfolio, environmental_root, reference) == environmental["source_software_commit"],
             "Environmental receipt portfolio identity differs")
-    require(contract.utc(environmental["acquisition_completed_at_utc"]) <=
-            contract.utc(environmental["processing_completed_at_utc"]) <= available,
-            "Environmental acquisition, processing or availability time differs")
+    completed = contract.utc(environmental["portfolio_completed_at_utc"])
+    require(completed == contract.utc(portfolio["completed_at"].replace(" UTC", "Z"))
+            and IssueTime(reference).timestamp + timedelta(weeks=1) <= completed <= available,
+            "Environmental portfolio validation or availability time differs")
+    accounting = environmental["slurm_completed_jobs_utc"]
+    acquisition = accounting["acquisition"]
+    processing = accounting["processing"]
+    require(set(acquisition) == set(map(str, portfolio["source_job_ids"].values()))
+            and set(processing) == set(map(str, portfolio["aggregation_job_ids"].values()))
+            and environmental["acquisition_completed_at_utc"] == max(acquisition.values())
+            and environmental["processing_completed_at_utc"] == max(processing.values())
+            and IssueTime(reference).timestamp + timedelta(weeks=1) <= min(map(contract.utc, acquisition.values()))
+            <= max(map(contract.utc, acquisition.values())) <= min(map(contract.utc, processing.values()))
+            <= max(map(contract.utc, processing.values())) <= completed,
+            "Environmental acquisition or processing completion evidence differs")
     entries = environmental["products"]
     require(set(entries) == set(p6.ENV_NAMES), "Environmental receipt lacks frozen products", missing=True)
     for entry in entries.values():
         require(contract.utc(entry["available_at_utc"]) == available, "Environmental products lack a common availability time")
         require(len(entry["daily"]) == 7, "Environmental receipt lacks seven daily source records")
         metadata = contract.read(contract.checked_file(entry["sidecar"]))
-        require([row["date"] for row in entry["daily"]] == metadata["selected_daily_dates"]
+        require(sidecar_created(metadata) <= completed
+                and [row["date"] for row in entry["daily"]] == metadata["selected_daily_dates"]
                 and [row["path"] for row in entry["daily"]] == metadata["selected_daily_paths"]
                 and [row["sha256"] for row in entry["daily"]] == metadata["selected_daily_sha256"],
                 "Daily receipt identity differs from validated weekly aggregation")
@@ -152,7 +208,8 @@ def validate_history_artifacts(fit, history):
     require(history["canonical_nodes_sha256"] == nodes == assignment["canonical_nodes_sha256"]
             and assignment["canonical_mask_sha256"] == fit.data["canonical_mask"]["sha256"]
             and assignment["classification"] == history["classification"]
-            and assignment["source"] == history["source"],
+            and assignment["source"] == history["source"]
+            and assignment["duplicate_disposition"] == history["duplicate_disposition"],
             "Observation receipt does not bind source, classification and fitted canonical domain")
     frame = pd.read_parquet(contract.checked_file(history["classification"]), columns=["iso_week"])
     weeks = set(frame["iso_week"].dropna())
@@ -163,7 +220,7 @@ def validate_history_artifacts(fit, history):
 
 def verify_history(fit, history, issue, replay):
     contract.verify_times(history, issue, replay=replay)
-    require(issue.completed(history["cutoff_week"]) and issue.completed(history["latest_observed_week"]),
+    require(issue.completed(history["cutoff_week"]) and (replay or issue.completed(history["latest_observed_week"])),
             "Observation-history cutoff or source contains an incomplete or future week")
     return validate_history_artifacts(fit, history)
 
@@ -203,7 +260,7 @@ def assess(args, issue, replay):
         require(history_path.is_file(), "Observation-history receipt is missing", missing=True)
         history_id = contract.record(history_path)
         history = verify_history(fit, contract.read(history_path), issue, replay)
-        entries = verify_environment(fit, environmental, issue, replay)
+        entries = verify_environment(fit, environmental, environmental_root, issue, replay)
         receipt = {"schema_version": 1, "issue_week": issue.label, "environment": entries,
                    "observation_history": history, "replay_only": replay}
         report.update({"history_receipt": history_id, "observation_cutoff": history["cutoff_week"]})
@@ -260,26 +317,40 @@ def write_predictions(root, args, issue, fit, report, bundle, *, replay, legacy=
 def execute(args):
     issue = IssueTime(args.issue_week)
     replay = args.action == "replay"
+    registry = args.root / "registry" / ("historical_replay" if replay else "prospective") / issue.label
+    with contract.exclusive(registry / ".issue.lock"):
+        return execute_locked(args, issue, replay, registry)
+
+
+def execute_locked(args, issue, replay, registry):
     identity = {"issue_week": issue.label, "issue_timestamp_utc": contract.iso(issue.timestamp),
                 "product_classification": CLASSIFICATION, "proxy_id": PROXY}
-    registry = args.root / "registry" / ("historical_replay" if replay else "prospective") / issue.label
-    if args.action == "plan":
-        require(contract.now() < issue.timestamp, "Prospective commitment must be created before the issue")
-    else:
-        require(contract.now() >= issue.timestamp, "Issue has not occurred")
+    first_target = IssueTime(issue.target(HORIZONS[0])).timestamp
     action_stamp = contract.now().strftime("%Y%m%dT%H%M%S%fZ")
     attempt = registry / "attempts" / f"{args.action}-{action_stamp}.json"
     report = {"blockers": []}
     try:
+        if not replay:
+            require(args.atlas_config.resolve() == ATLAS_SELECTOR.resolve(),
+                    "Prospective shadow inference requires the active Atlas selector")
+            require(not (registry / "registered.json").exists(), "Prospective issue is already registered")
+        if args.action == "plan":
+            require(contract.now() < issue.timestamp, "Prospective commitment must be created before the issue")
+        else:
+            require(contract.now() >= issue.timestamp, "Issue has not occurred")
+            require(replay or contract.now() < first_target, "First target has started; use historical replay")
         report, fit, bundle, legacy_bundle = assess(args, issue, replay)
         if not report["blockers"]:
             inputs = {key: report[key] for key in ("model", "environment_receipt", "history_receipt",
                                                    "predictor_sha256", "eligible_horizons")}
+            legacy_inputs = {key: report[key] for key in ("legacy_environment_receipt_sha256",
+                                                          "legacy_predictor_sha256") if key in report}
             if args.action == "plan":
                 committed_at = contract.now()
                 require(committed_at < issue.timestamp, "Preflight finished after the issue boundary")
                 contract.write_once(registry / "commitment.json",
-                                    {**identity, "inputs": inputs, "committed_at_utc": contract.iso(committed_at)})
+                                    {**identity, "inputs": inputs, "legacy_inputs": legacy_inputs,
+                                     "committed_at_utc": contract.iso(committed_at)})
                 report["status"] = "PREFLIGHT_COMMITTED"
             else:
                 if not replay:
@@ -290,8 +361,12 @@ def execute(args):
                             and contract.utc(commitment["committed_at_utc"]) < issue.timestamp
                             and commitment["inputs"] == inputs,
                             "Post-issue inputs or code differ from the pre-issue commitment")
+                    if not legacy_inputs or commitment["legacy_inputs"] != legacy_inputs:
+                        if legacy_inputs:
+                            report["legacy_pair_blocker"] = "LEGACY_RECEIPT_OR_PREDICTORS_NOT_COMMITTED"
+                        legacy_bundle = None
                 run = args.root / "runs" / ("historical_replay" if replay else "prospective") / issue.label
-                run = run / (action_stamp if replay else "primary")
+                run = run / action_stamp
                 run.mkdir(parents=True, exist_ok=False)
                 args.legacy_reference = issue.last_completed
                 args.shadow_reference = report["environment_reference_week"]
@@ -300,6 +375,9 @@ def execute(args):
                 if legacy_bundle is not None:
                     report["paired_legacy"] = write_predictions(run, args, issue, fit, report["legacy_readiness"],
                                                                legacy_bundle, replay=replay, legacy=True)
+                finished_at = contract.now()
+                require(replay or finished_at < first_target, "Inference completed after the first target started")
+                report["forecast_completed_at_utc"] = contract.iso(finished_at)
                 report["status"] = "HISTORICAL_REPLAY_COMPLETE" if replay else "DYNAMIC_SHADOW_FORECAST_REGISTERED"
                 report["outcome_evaluation_status"] = ("HISTORICAL_REPLAY" if replay else
                                                        "DYNAMIC_SHADOW_MONITORING_PENDING_OUTCOMES")
@@ -328,8 +406,6 @@ def main():
     parser.add_argument("--history-declaration", type=Path)
     parser.add_argument("--root", type=Path, default=ATLAS_SHADOW)
     parser.add_argument("--portfolio", type=Path)
-    parser.add_argument("--acquisition-at-utc")
-    parser.add_argument("--processing-at-utc")
     args = parser.parse_args()
     root = args.root.resolve()
     namespace = ATLAS_SHADOW.resolve()
@@ -348,7 +424,7 @@ def main():
     if args.action == "environment-receipt":
         config, fit, _ = active_model(args.atlas_config)
         receipt = environment_receipt(fit, args.issue_week, Path(config["issue_inputs"]["environmental_root"]),
-                                      args.portfolio, args.acquisition_at_utc, args.processing_at_utc)
+                                      args.portfolio)
         digest = instances.payload_sha(receipt)
         path = root / "receipts" / "environment" / f"{args.issue_week}-{digest}.json"
         contract.write_once(path, receipt)

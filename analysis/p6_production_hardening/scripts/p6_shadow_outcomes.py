@@ -34,6 +34,12 @@ def archive(registration, vintage_path):
             "Forecast registry identity differs")
     manifest_path = contract.checked_file(forecast["run_manifest"])
     manifest = contract.read(manifest_path)
+    root = ATLAS_SHADOW / "outcome_vintages" / manifest["run_id"]
+    with contract.exclusive(root / ".vintage.lock"):
+        return append_vintage(manifest, forecast, vintage_path, root)
+
+
+def append_vintage(manifest, forecast, vintage_path, root):
     artifact = contract.checked_file(manifest["predictions"]["artifact"])
     prediction = pd.read_parquet(artifact)
     vintage = contract.read(vintage_path)
@@ -49,8 +55,10 @@ def archive(registration, vintage_path):
     contract.checked_file(vintage["source"])
     assignment = contract.read(contract.checked_file(vintage["canonical_assignment"]))
     history = contract.read(contract.checked_file(manifest["history_receipt"]))
+    history_assignment = contract.read(contract.checked_file(history["canonical_assignment"]))
     require(vintage["canonical_nodes_sha256"] == history["canonical_nodes_sha256"] ==
             assignment["canonical_nodes_sha256"]
+            and history_assignment["canonical_mask_sha256"] == assignment["canonical_mask_sha256"]
             and assignment["classification"] == vintage["classification"] and assignment["source"] == vintage["source"],
             "Outcome classification is not bound to the same canonical nodes")
     classified = pd.read_parquet(contract.checked_file(vintage["classification"]))
@@ -60,7 +68,6 @@ def archive(registration, vintage_path):
     matched["reporting_age_days"] = matched["target_week"].map(
         lambda week: (available - contract.IssueTime(contract.IssueTime(week).target(1)).timestamp).total_seconds() / 86400
     )
-    root = manifest_path.parent / "outcome_vintages"
     digest = contract.sha(vintage_path)
     previous = []
     for path in root.glob("*/vintage.json"):

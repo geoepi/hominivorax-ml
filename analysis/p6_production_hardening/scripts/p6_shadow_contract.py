@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import mkstemp
@@ -73,6 +74,17 @@ def write_once(path, payload):
         os.link(tmp, path)
     finally:
         tmp.unlink()
+
+
+@contextmanager
+def exclusive(path):
+    """Serialize Atlas writers without leaving a stale process lock."""
+    import fcntl
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+b") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
 
 
 def eligible(issue, reference, *, max_age=3, max_extrapolation=5):
