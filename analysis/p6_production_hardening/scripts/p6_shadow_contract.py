@@ -61,7 +61,7 @@ def checked_file(entry):
     return path
 
 
-def write_once(path, payload):
+def write_once(path, payload, *, before=None):
     """Publish a complete JSON record in one step and refuse replacement."""
     path.parent.mkdir(parents=True, exist_ok=True)
     descriptor, name = mkstemp(dir=path.parent)
@@ -71,6 +71,7 @@ def write_once(path, payload):
             handle.write(json.dumps(payload, indent=2, sort_keys=True, allow_nan=False).encode() + b"\n")
             handle.flush()
             os.fsync(handle.fileno())
+        require(before is None or now() < before, "Registration deadline passed before publication")
         os.link(tmp, path)
     finally:
         tmp.unlink()
@@ -95,25 +96,40 @@ def eligible(issue, reference, *, max_age=3, max_extrapolation=5):
     return HORIZONS
 
 
-def verify_times(receipt, issue, *, replay=False):
+def information_cutoff(issue, generation_started):
+    return min(issue.timestamp, generation_started)
+
+
+def completed_by(issue, label, cutoff):
+    return issue.completed(label) and IssueTime(label).timestamp + timedelta(weeks=1) <= cutoff
+
+
+def lead_hours(issue, timestamp, horizons=HORIZONS):
+    return {issue.target(h): (IssueTime(issue.target(h)).timestamp - timestamp).total_seconds() / 3600
+            for h in horizons}
+
+
+def verify_times(receipt, issue, *, replay=False, available_before=None):
     available = utc(receipt["available_at_utc"])
     created = utc(receipt["created_at_utc"])
     require(available <= created <= now(), "Receipt availability or creation timestamp is inconsistent")
-    require(replay or created < issue.timestamp, "Receipt was not established strictly before issue")
+    cutoff = issue.timestamp if available_before is None else available_before
+    require(replay or created < cutoff, "Receipt was not established strictly before the information cutoff")
     return available, created
 
 
-def select_environment(directory, issue, *, replay=False):
+def select_environment(directory, issue, *, replay=False, available_before=None):
     """Use the newest eligible documented vintage. Integrity failures block its use."""
+    cutoff = issue.timestamp if available_before is None else available_before
     entries = []
     for path in sorted(directory.glob("*.json")):
         receipt = read(path)
         reference = receipt["week"]
-        if not issue.completed(reference):
+        if not issue.completed(reference) or (not replay and not completed_by(issue, reference, cutoff)):
             continue
-        if not replay and utc(receipt["created_at_utc"]) >= issue.timestamp:
+        if not replay and utc(receipt["created_at_utc"]) >= cutoff:
             continue
-        available, created = verify_times(receipt, issue, replay=replay)
+        available, created = verify_times(receipt, issue, replay=replay, available_before=cutoff)
         entries.append((monday(reference), available, created, path, receipt))
     require(bool(entries), "No eligible environmental availability receipt", missing=True)
     entries.sort(key=lambda e: e[:3])
