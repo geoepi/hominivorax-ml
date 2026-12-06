@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "analysis/structured_a3_environmental_latency"))
 from evaluate import (N, ORIGINS, P2, P7I, SHARED, ParquetSink, cKDTree,
                       hurdle_predictive_distribution, p5a, p7i, read, record, require,
                       spatial_moran, support_class_from_inputs, training_reference,
-                      verified, ztnb_loglikelihood)
+                      verified as verify_archive_hash, ztnb_loglikelihood)
 from stage_a import p6, contract
 
 LABEL = "SIMULATED_OBSERVATION_HISTORY_LATENCY"
@@ -24,6 +24,10 @@ NUMERIC = ("weeks", "nodes", "dynamic_features", "targets_count")
 FEATURES = p6.fullfit.FEATURE_ORDER
 DIMS = p7i.HISTORY_START, p7i.HISTORY_END
 HISTORY_NAMES = p6.fullfit.HISTORY_FEATURES
+
+
+def verified(path, expected):
+    return verify_archive_hash(Path(path), expected)
 
 
 def prepare(out, decision):
