@@ -1,0 +1,52 @@
+{
+  "disposition": "ENVIRONMENTAL_LATENCY_EVIDENCE_INSUFFICIENT",
+  "evidence_class": "SIMULATED_ENVIRONMENTAL_LATENCY",
+  "scientific_assessment": "SAE_SUPERVISORY_REVIEW_CONFIRMED",
+  "selected_production_proxy": "E0_LAST_AVAILABLE",
+  "production_environmental_age_weeks": 1,
+  "production_forecast_horizons_weeks": [
+    1,
+    2,
+    3
+  ],
+  "production_extrapolation_horizons_weeks": [
+    2,
+    3,
+    4
+  ],
+  "supported_dynamic_strategy": null,
+  "supported_dynamic_environmental_age_weeks": null,
+  "supported_dynamic_extrapolation_horizon_weeks": null,
+  "shadow_candidate": "E0-DYNAMIC",
+  "shadow_candidate_numerical_age_cap_weeks": 3,
+  "shadow_candidate_numerical_extrapolation_cap_weeks": 6,
+  "shadow_operational_execution_authorized": false,
+  "weighted_variant_passed_preregistered_improvement": false,
+  "accepted_and_active_instance": "STRUCTURED_A3_2026W46",
+  "model_sha256": "6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8",
+  "release": "v1.0.3-research",
+  "release_commit": "a5f1312b60b3c07347255a84193b504c2c3fa5f1",
+  "active_selector_sha256": "bcaa0493d446d73ac774970f3545dd177e351b29619412e597f6c66887f20c4d",
+  "deployment_switch_performed": false,
+  "rollback_selector_sha256": "f51038b5fe553f1281418d7ed2c9f1060ca8fe32957708c80bbc7332b89b1e3d",
+  "verified_as_issued_receipts_available": false,
+  "historical_outcome_maturity_certified": false,
+  "issue_readiness": {
+    "2026-W49": {
+      "issue_timestamp_utc": "2026-11-30T00:00:00Z",
+      "status_in_audit": "BLOCKED_INPUT_MISSING",
+      "required_e0_week": "2026-W48",
+      "hypothetical_age_using_current_W46": 3,
+      "retained_issue_receipt": false,
+      "surviving_W46_product_created_after_issue": true
+    },
+    "2026-W50": {
+      "issue_timestamp_utc": "2026-12-07T00:00:00Z",
+      "status_in_audit": "BLOCKED_INPUT_MISSING",
+      "audit_timing": "PRE_ISSUE",
+      "required_e0_week": "2026-W49",
+      "hypothetical_age_using_current_W46": 4,
+      "retained_issue_receipt": false
+    }
+  }
+}
