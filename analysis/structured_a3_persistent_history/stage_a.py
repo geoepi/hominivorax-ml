@@ -265,7 +265,7 @@ def execute(out):
                     and np.isfinite(values[METRICS]).all().all()
                     and np.array_equal(values.expected_count, values.p_occurrence * values.conditional_count_mean)
                     and values.full_q025.le(values.full_q975).all()
-                    and values[["p_boot_sd", "expected_boot_sd"]].isna().all(),
+                    and values[["p_boot_sd", "expected_boot_sd"]].isna().all().all(),
                     "Stage A prediction contract differs")
             if scenario == "H0-W46":
                 require(np.array_equal(final, features), "H0 experimental entry differs from registered features")
