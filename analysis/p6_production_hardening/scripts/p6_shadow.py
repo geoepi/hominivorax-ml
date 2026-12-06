@@ -145,8 +145,8 @@ def environment_receipt(fit, reference, root, portfolio):
     }
 
 
-def verify_environment(fit, environmental, environmental_root, issue, replay):
-    available, _ = contract.verify_times(environmental, issue, replay=replay)
+def verify_environment(fit, environmental, environmental_root, issue, replay, *, as_of=None):
+    available, _ = contract.verify_times(environmental, issue, replay=replay, available_before=as_of)
     require(environmental["schema_version"] == 1
             and environmental["record_type"] == "environment_availability"
             and environmental["complete_common_week"] is True
@@ -221,10 +221,13 @@ def validate_history_artifacts(fit, history, *, prospective=False):
     return history
 
 
-def verify_history(fit, history, issue, replay):
-    contract.verify_times(history, issue, replay=replay)
+def verify_history(fit, history, issue, replay, *, as_of=None):
+    cutoff = issue.timestamp if as_of is None else as_of
+    contract.verify_times(history, issue, replay=replay, available_before=cutoff)
     require(issue.completed(history["cutoff_week"]) and (replay or issue.completed(history["latest_observed_week"])),
             "Observation-history cutoff or source contains an incomplete or future week")
+    require(replay or contract.completed_by(issue, history["cutoff_week"], cutoff),
+            "Observation-history cutoff was incomplete at the information cutoff")
     return validate_history_artifacts(fit, history, prospective=not replay)
 
 
@@ -238,7 +241,8 @@ def create_history_receipt(fit, declaration):
     return validate_history_artifacts(fit, receipt)
 
 
-def assess(args, issue, replay):
+def assess(args, issue, replay, *, as_of=None):
+    cutoff = issue.timestamp if as_of is None else as_of
     config, fit, identity = active_model(args.atlas_config)
     issue_inputs = config["issue_inputs"]
     environmental_root = issue_inputs["environmental_root"]
@@ -254,9 +258,14 @@ def assess(args, issue, replay):
               "scientific_monitoring_warnings": ["PARTIAL_UNCERTAINTY", "MONITOR_MEXICO_EXTRAPOLATIVE_SUPPORT"]}
     try:
         require(issue.completed(fit.data["fit_end_week"]), "Active fit training ends after the last completed week")
-        require(replay or instances.timestamp(fit.data["accepted_at_utc"]) <= issue.timestamp,
-                "Active fitted instance was accepted after issue")
-        env_id, environmental = contract.select_environment(args.root / "receipts" / "environment", issue, replay=replay)
+        require(replay or contract.completed_by(issue, fit.data["fit_end_week"], cutoff),
+                "Active fit training was incomplete at the information cutoff")
+        accepted_at = fit.data["accepted_at_utc"]
+        require(replay or instances.timestamp(accepted_at) < cutoff,
+                "Active fitted instance was not accepted before the information cutoff")
+        report["model_accepted_at_utc"] = accepted_at
+        env_id, environmental = contract.select_environment(args.root / "receipts" / "environment", issue,
+                                                             replay=replay, available_before=cutoff)
         reference = environmental["week"]
         report.update({"environment_receipt": env_id, "environment_reference_week": reference,
                        "environment_age": issue.age(reference),
@@ -268,11 +277,14 @@ def assess(args, issue, replay):
                 "Observation history must use the controlled receipt directory")
         require(history_path.is_file(), "Observation-history receipt is missing", missing=True)
         history_id = contract.record(history_path)
-        history = verify_history(fit, contract.read(history_path), issue, replay)
-        entries = verify_environment(fit, environmental, environmental_root, issue, replay)
+        history = verify_history(fit, contract.read(history_path), issue, replay, as_of=cutoff)
+        entries = verify_environment(fit, environmental, environmental_root, issue, replay, as_of=cutoff)
         receipt = {"schema_version": 1, "issue_week": issue.label, "environment": entries,
                    "observation_history": history, "replay_only": replay}
-        report.update({"history_receipt": history_id, "observation_cutoff": history["cutoff_week"]})
+        report.update({"history_receipt": history_id, "observation_cutoff": history["cutoff_week"],
+                       "observation_history_age_weeks": issue.age(history["cutoff_week"]),
+                       "observation_available_at_utc": history["available_at_utc"],
+                       "observation_source_available_at_utc": history["source_available_at_utc"]})
         shadow, bundle = p6.prepare(fit, issue.label, issue_inputs["receipts_root"], environmental_root,
                                     replay, reference=reference, horizons=HORIZONS, verified_receipt=receipt)
         report["shadow_readiness"] = shadow
@@ -281,14 +293,19 @@ def assess(args, issue, replay):
             raise contract.ShadowBlock("Shadow predictor construction failed", missing=missing)
         if legacy_bundle is not None:
             legacy_path = Path(issue_inputs["receipts_root"]) / f"{issue.label}.json"
-            old = instances.read(legacy_path)["observation_history"]
+            legacy_receipt = instances.read(legacy_path)
+            old = legacy_receipt["observation_history"]
             old_classification = instances.verified(old["classification"], legacy_path.parent, "legacy history")
-            paired = (instances.sha(old_classification) == history["classification"]["sha256"]
+            time_eligible = replay or (contract.completed_by(issue, issue.last_completed, cutoff)
+                                       and all(contract.utc(product["available_at_utc"]) <= cutoff
+                                               for product in legacy_receipt["environment"].values()))
+            paired = (time_eligible and instances.sha(old_classification) == history["classification"]["sha256"]
                       and old["cutoff_week"] == history["cutoff_week"]
                       and contract.utc(old["available_at_utc"]) == contract.utc(history["available_at_utc"])
                       and np.array_equal(legacy_bundle[0][:, :, 12:], bundle[0][:, :, 12:]))
             if not paired:
-                report["legacy_pair_blocker"] = "LEGACY_HISTORY_IDENTITY_DIFFERS"
+                report["legacy_pair_blocker"] = ("LEGACY_HISTORY_IDENTITY_DIFFERS" if time_eligible
+                                                 else "LEGACY_ENVIRONMENT_UNAVAILABLE_AT_ACTUAL_CUTOFF")
                 legacy_bundle = None
             else:
                 report["legacy_paired_readiness"] = legacy_predictions
@@ -335,9 +352,12 @@ def execute(args):
 
 def execute_locked(args, issue, replay, registry):
     identity = {"issue_week": issue.label, "issue_timestamp_utc": contract.iso(issue.timestamp),
+                "nominal_issue_timestamp_utc": contract.iso(issue.timestamp),
                 "product_classification": CLASSIFICATION, "proxy_id": PROXY}
     first_target = IssueTime(issue.target(HORIZONS[0])).timestamp
-    action_stamp = contract.now().strftime("%Y%m%dT%H%M%S%fZ")
+    action_started = contract.now()
+    cutoff = contract.information_cutoff(issue, action_started)
+    action_stamp = action_started.strftime("%Y%m%dT%H%M%S%fZ")
     attempt = registry / "attempts" / f"{args.action}-{action_stamp}.json"
     report = {"blockers": []}
     try:
@@ -349,12 +369,13 @@ def execute_locked(args, issue, replay, registry):
             clean = subprocess.run(["git", "-C", str(checkout), "status", "--porcelain", "--untracked-files=no"],
                                    capture_output=True, text=True, check=True)
             require(not clean.stdout, "Prospective inference requires a clean tracked checkout")
-        if args.action == "plan":
-            require(contract.now() < issue.timestamp, "Prospective commitment must be created before the issue")
+        if replay:
+            require(action_started >= issue.timestamp, "Nominal issue has not occurred; historical replay is ineligible")
+        elif args.action == "plan":
+            require(action_started < issue.timestamp, "Prospective commitment must be created before the nominal issue")
         else:
-            require(contract.now() >= issue.timestamp, "Issue has not occurred")
-            require(replay or contract.now() < first_target, "First target has started; use historical replay")
-        report, fit, bundle, legacy_bundle = assess(args, issue, replay)
+            require(action_started < first_target, "First target has started; use historical replay")
+        report, fit, bundle, legacy_bundle = assess(args, issue, replay, as_of=cutoff)
         if not report["blockers"]:
             require(replay or report["model"].get("code_git_sha", "unknown") != "unknown",
                     "Prospective inference requires a verifiable Git commit")
@@ -365,19 +386,36 @@ def execute_locked(args, issue, replay, registry):
             if args.action == "plan":
                 committed_at = contract.now()
                 require(committed_at < issue.timestamp, "Preflight finished after the issue boundary")
-                contract.write_once(registry / "commitments" / f"{action_stamp}.json",
-                                    {**identity, "inputs": inputs, "legacy_inputs": legacy_inputs,
-                                     "committed_at_utc": contract.iso(committed_at)})
+                commitment = {**identity, "inputs": inputs, "legacy_inputs": legacy_inputs,
+                              "input_information_cutoff_utc": contract.iso(cutoff),
+                              "committed_at_utc": contract.iso(committed_at)}
+                prior_sha = getattr(args, "prior_commitment_sha256", None)
+                if prior_sha is not None:
+                    prior = latest_commitment(registry)
+                    previous = contract.read(prior)
+                    expected = {**previous["inputs"], "model": {**previous["inputs"]["model"],
+                                "code_git_sha": inputs["model"]["code_git_sha"]}}
+                    require(contract.sha(prior) == prior_sha and expected == inputs
+                            and previous["legacy_inputs"] == legacy_inputs,
+                            "Successor commitment changes a previously committed input identity")
+                    commitment["prior_commitment"] = contract.record(prior)
+                contract.write_once(registry / "commitments" / f"{action_stamp}.json", commitment,
+                                    before=issue.timestamp)
                 report["status"] = "PREFLIGHT_COMMITTED"
             else:
                 if not replay:
-                    commitments = sorted((registry / "commitments").glob("*.json"))
-                    require(bool(commitments), "No immutable pre-issue commitment exists")
-                    commitment = contract.read(commitments[-1])
+                    commitment_path = latest_commitment(registry)
+                    commitment = contract.read(commitment_path)
+                    expected_sha = getattr(args, "expected_commitment_sha256", None)
+                    require(expected_sha is None or contract.sha(commitment_path) == expected_sha,
+                            "Current commitment differs from the specified checksum")
                     require(all(commitment.get(k) == v for k, v in identity.items())
                             and contract.utc(commitment["committed_at_utc"]) < issue.timestamp
+                            and contract.utc(commitment["committed_at_utc"]) < action_started
                             and commitment["inputs"] == inputs,
-                            "Post-issue inputs or code differ from the pre-issue commitment")
+                            "Forecast inputs or code differ from the prior commitment")
+                    report["input_commitment"] = contract.record(commitment_path)
+                    report["input_information_cutoff_utc"] = contract.iso(cutoff)
                     if not legacy_inputs or commitment["legacy_inputs"] != legacy_inputs:
                         if legacy_inputs:
                             report["legacy_pair_blocker"] = "LEGACY_RECEIPT_OR_PREDICTORS_NOT_COMMITTED"
@@ -393,8 +431,12 @@ def execute_locked(args, issue, replay, registry):
                     report["paired_legacy"] = write_predictions(run, args, issue, fit, report["legacy_paired_readiness"],
                                                                legacy_bundle, replay=replay, legacy=True)
                 finished_at = contract.now()
+                require(action_started <= finished_at, "Forecast completion precedes generation start")
                 require(replay or finished_at < first_target, "Inference completed after the first target started")
                 report["forecast_completed_at_utc"] = contract.iso(finished_at)
+                report["forecast_generation_started_at_utc"] = contract.iso(action_started)
+                report["generation_before_nominal_issue"] = action_started < issue.timestamp
+                report["lead_hours_at_forecast_completion"] = contract.lead_hours(issue, finished_at)
                 report["status"] = "HISTORICAL_REPLAY_COMPLETE" if replay else "DYNAMIC_SHADOW_FORECAST_REGISTERED"
                 report["outcome_evaluation_status"] = ("HISTORICAL_REPLAY" if replay else
                                                        "DYNAMIC_SHADOW_MONITORING_PENDING_OUTCOMES")
@@ -403,8 +445,15 @@ def execute_locked(args, issue, replay, registry):
                 run_id = report["predictions"]["run_id"]
                 contract.write_once(manifest, {**identity, **report, "run_id": run_id, "historical_replay": replay})
                 report["run_manifest"] = contract.record(manifest)
+                registered_at = contract.now()
+                require(finished_at <= registered_at, "Registration precedes forecast completion")
+                require(replay or registered_at < first_target, "First target started before registration")
+                report["registered_at_utc"] = contract.iso(registered_at)
+                report["lead_hours_at_registration"] = contract.lead_hours(issue, registered_at)
+                report["hours_before_nominal_issue_at_registration"] = (
+                    issue.timestamp - registered_at).total_seconds() / 3600
                 contract.write_once(registry / (f"replay-{action_stamp}.json" if replay else "registered.json"),
-                                    {**identity, **report})
+                                    {**identity, **report}, before=None if replay else first_target)
     except KNOWN_ERRORS as exc:
         report["status"] = getattr(exc, "status", "DYNAMIC_SHADOW_BLOCKED_PROVENANCE")
         report["blockers"].append(str(exc))
@@ -412,6 +461,12 @@ def execute_locked(args, issue, replay, registry):
     contract.write_once(attempt, result)
     print(f'{issue.label} {report["status"]} {attempt}')
     return 2 if report["blockers"] else 0
+
+
+def latest_commitment(registry):
+    commitments = sorted((registry / "commitments").glob("*.json"))
+    require(bool(commitments), "No immutable pre-issue commitment exists")
+    return commitments[-1]
 
 
 def main():
@@ -423,7 +478,13 @@ def main():
     parser.add_argument("--history-declaration", type=Path)
     parser.add_argument("--root", type=Path, default=ATLAS_SHADOW)
     parser.add_argument("--portfolio", type=Path)
+    parser.add_argument("--prior-commitment-sha256")
+    parser.add_argument("--expected-commitment-sha256")
     args = parser.parse_args()
+    require(args.prior_commitment_sha256 is None or args.action == "plan",
+            "The prior commitment checksum is used only for plan")
+    require(args.expected_commitment_sha256 is None or args.action == "issue",
+            "The expected commitment checksum is used only for issue")
     root = args.root.resolve()
     namespace = ATLAS_SHADOW.resolve()
     require(root == namespace or root.is_relative_to(namespace / "fixtures"),

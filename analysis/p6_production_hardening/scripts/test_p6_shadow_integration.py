@@ -48,16 +48,24 @@ class ShadowIntegrationTests(TestCase):
             with patch.object(shadow_runner, "ATLAS_SELECTOR", selector), patch.object(
                 shadow_runner.subprocess, "run", return_value=SimpleNamespace(stdout="")
             ), patch.object(
-                shadow_runner, "assess", side_effect=lambda *args: (dict(report, blockers=[]), fit, (), None)
+                shadow_runner, "assess", side_effect=lambda *args, **kwargs: (dict(report, blockers=[]), fit, (), None)
             ), patch.object(shadow_runner, "write_predictions", return_value={"run_id": "fixture-run"}) as predict:
-                with patch.object(contract, "now", return_value=timing.timestamp - timedelta(seconds=1)):
+                with patch.object(contract, "now", return_value=timing.timestamp - timedelta(hours=2)):
                     self.assertEqual(shadow_runner.execute_locked(args, timing, False, registry), 0)
                     self.assertFalse(predict.called)
+                prior = shadow_runner.latest_commitment(registry)
+                args.prior_commitment_sha256 = contract.sha(prior)
+                report["model"] = {**report["model"], "code_git_sha": "successor-commit"}
+                with patch.object(contract, "now", return_value=timing.timestamp - timedelta(hours=1, minutes=1)):
+                    self.assertEqual(shadow_runner.execute_locked(args, timing, False, registry), 0)
+                successor = shadow_runner.latest_commitment(registry)
+                self.assertEqual(contract.read(successor)["prior_commitment"], contract.record(prior))
+                args.expected_commitment_sha256 = contract.sha(successor)
                 args.action = "issue"
                 with patch.object(contract, "now", return_value=timing.timestamp + timedelta(weeks=1)):
                     self.assertEqual(shadow_runner.execute_locked(args, timing, False, registry), 2)
                     self.assertFalse(predict.called)
-                with patch.object(contract, "now", return_value=timing.timestamp + timedelta(seconds=1)):
+                with patch.object(contract, "now", return_value=timing.timestamp - timedelta(hours=1)):
                     self.assertEqual(shadow_runner.execute_locked(args, timing, False, registry), 0)
                     self.assertTrue(predict.called)
                 with patch.object(contract, "now", return_value=timing.timestamp + timedelta(seconds=2)):
@@ -65,7 +73,13 @@ class ShadowIntegrationTests(TestCase):
             registered = contract.read(registry / "registered.json")
             self.assertEqual(registered["product_classification"], contract.CLASSIFICATION)
             self.assertEqual(registered["status"], "DYNAMIC_SHADOW_FORECAST_REGISTERED")
-            self.assertEqual(len(list((registry / "attempts").glob("*.json"))), 4)
+            self.assertTrue(registered["generation_before_nominal_issue"])
+            self.assertEqual(registered["nominal_issue_timestamp_utc"], "2026-12-07T00:00:00Z")
+            self.assertEqual(registered["forecast_generation_started_at_utc"], "2026-12-06T23:00:00Z")
+            self.assertEqual(registered["registered_at_utc"], "2026-12-06T23:00:00Z")
+            self.assertEqual(registered["hours_before_nominal_issue_at_registration"], 1)
+            self.assertEqual(registered["lead_hours_at_registration"], {"2026-W51": 169, "2026-W52": 337})
+            self.assertEqual(len(list((registry / "attempts").glob("*.json"))), 5)
 
     def test_output_contract_rejects_shadow_in_production(self):
         nodes = np.arange(p6.NODE_COUNT)

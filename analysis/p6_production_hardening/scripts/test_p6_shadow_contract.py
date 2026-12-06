@@ -56,6 +56,28 @@ class ShadowContractTests(unittest.TestCase):
             contract.verify_times({"available_at_utc": "2027-01-03T23:59:59Z",
                                    "created_at_utc": "2027-01-03T23:59:58Z"}, self.issue)
 
+    def test_early_cutoff_never_uses_a_pending_week_or_later_receipt(self):
+        cutoff = contract.utc("2027-01-03T20:00:00Z")
+        self.assertEqual(contract.information_cutoff(self.issue, cutoff), cutoff)
+        self.assertEqual(contract.information_cutoff(self.issue, self.clock), self.issue.timestamp)
+        self.assertTrue(contract.completed_by(self.issue, "2026-W52", cutoff))
+        self.assertFalse(contract.completed_by(self.issue, "2026-W53", cutoff))
+        receipt = {"week": "2026-W52", "available_at_utc": "2027-01-03T19:00:00Z",
+                   "created_at_utc": "2027-01-03T20:00:00Z"}
+        with self.assertRaises(contract.ShadowBlock):
+            contract.verify_times(receipt, self.issue, available_before=cutoff)
+        with TemporaryDirectory() as directory:
+            path = Path(directory)
+            older = {**receipt, "week": "2026-W51", "created_at_utc": "2027-01-03T19:00:00Z"}
+            contract.write_once(path / "timely.json", older)
+            contract.write_once(path / "too-late.json", receipt)
+            self.assertEqual(contract.select_environment(path, self.issue, available_before=cutoff)[1], older)
+            self.assertEqual(contract.select_environment(path, self.issue)[1], receipt)
+            expired = path / "cannot-register.json"
+            with self.assertRaises(contract.ShadowBlock):
+                contract.write_once(expired, {}, before=self.clock)
+            self.assertFalse(expired.exists())
+
     def test_reference_selection_and_revision(self):
         with TemporaryDirectory() as directory:
             base = Path(directory)
