@@ -33,18 +33,25 @@ a3_extent_cells <- function(nodes, bbox) {
 a3_fill_scale <- function(label, upper, reference = NULL) {
   stopifnot(is.finite(upper), upper > 0)
   transform <- "identity"
+  breaks <- ggplot2::waiver()
+  labels <- scales::label_number()
   if (!is.null(reference)) {
     stopifnot(is.finite(reference), reference > 0)
     transform <- scales::trans_new(
       "scaled_log1p", function(x) log1p(x / reference),
       function(x) reference * expm1(x), domain = c(0, Inf)
     )
+    breaks <- transform$inverse(seq(0, transform$transform(upper), length.out = 5L))
+    breaks[5L] <- upper
+    labels <- function(values) vapply(values, function(value) {
+      format(signif(value, 2L), trim = TRUE, scientific = value > 0 && value < 0.001)
+    }, character(1))
   }
   ggplot2::scale_fill_gradientn(
     name = label, colours = A3_PALETTE, limits = c(0, upper),
     trans = transform, na.value = A3_NODATA,
-    labels = scales::label_number(),
-    guide = ggplot2::guide_colorbar(barwidth = grid::unit(44, "mm"))
+    breaks = breaks, labels = labels,
+    guide = ggplot2::guide_colorbar(barwidth = grid::unit(if (is.null(reference)) 44 else 60, "mm"))
   )
 }
 

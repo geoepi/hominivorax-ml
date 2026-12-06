@@ -323,13 +323,17 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
       if (view == "FULL_DOMAIN") {
         existing <- list.files(animation_frames, full.names = TRUE)
         unlink(existing)
-        for (wk in weeks) {
+        workers <- max(1L, as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", "1")))
+        render_frame <- function(wk) {
           frame <- make_frame(wk, metric_values)
           plot <- a3_map(frame, spec, layers, a3_fill_scale(metric_label, upper),
                          metric_label, paste(spec$label, wk, sep = " | "))
           ggplot2::ggsave(file.path(animation_frames, sprintf("frame_%04d.png", match(wk, weeks))),
                           plot, width = spec$size[1], height = spec$size[2], dpi = 75, bg = "white")
+          TRUE
         }
+        frame_results <- parallel::mclapply(weeks, render_frame, mc.cores = workers)
+        if (!all(vapply(frame_results, isTRUE, logical(1)))) stop("Fitted-period frame rendering failed")
         period_rel <- file.path(prefix, "animation", paste0(metric, "_fitted_period.gif"))
         period_path <- file.path(staging, period_rel)
         status <- system2("python3", c(shQuote(helper), "--frames", shQuote(animation_frames),

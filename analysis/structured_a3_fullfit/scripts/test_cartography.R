@@ -34,7 +34,12 @@ stopifnot(
   identical(built$layout$panel_params[[1]]$x_range, built$layout$panel_params[[2]]$x_range),
   identical(built$layout$panel_params[[1]]$y_range, built$layout$panel_params[[2]]$y_range)
 )
-transformation <- a3_fill_scale("Count", 4, 0.01)$trans
+enhanced <- a3_fill_scale("Count", 4, 0.01)
+transformation <- enhanced$trans
 values <- c(0, 0.01, 0.1, 1, 4)
-stopifnot(isTRUE(all.equal(values, transformation$inverse(transformation$transform(values)))))
+gaps <- diff(transformation$transform(enhanced$breaks))
+stopifnot(
+  isTRUE(all.equal(values, transformation$inverse(transformation$transform(values)))),
+  length(gaps) == 4L, all(gaps > 0), diff(range(gaps)) < 1e-10
+)
 message("Cartographic style, extent, scale, geometry and layer checks passed")
