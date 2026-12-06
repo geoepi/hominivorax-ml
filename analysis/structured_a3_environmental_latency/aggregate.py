@@ -58,6 +58,14 @@ def main(root):
     for proxy,age in CASES:
         f = pd.concat([pd.read_parquet(paths[o]/"predictions.parquet",filters=[("proxy","=",proxy),("age","=",age)])
                        for o in ORIGINS],ignore_index=True)
+        positive = f["observed_count"].gt(0)
+        require(f["observed_positive"].equals(positive), "Occurrence labels disagree with counts")
+        require(np.isfinite(f.loc[positive,"conditional_nll"]).all()
+                and f.loc[~positive,"conditional_nll"].isna().all(), "Invalid positive-count loss")
+        require(np.allclose(f["joint_nll"], f["bernoulli_nll"] + f["conditional_nll"].fillna(0), atol=1e-12, rtol=0),
+                "Joint loss disagrees with its components")
+        require(np.allclose(f["expected_count"], f["p_occurrence"] * f["conditional_count_mean"], atol=1e-12, rtol=0),
+                "Expected count disagrees with hurdle identity")
         keys = f[["origin","horizon","model_node_id","target_week","observed_count"]]
         require(len(keys)==len(ORIGINS)*3*N and not keys[["origin","horizon","model_node_id"]].duplicated().any(),
                 "Incomplete or duplicated evaluation panel")
