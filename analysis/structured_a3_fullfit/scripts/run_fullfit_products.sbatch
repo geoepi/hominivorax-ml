@@ -62,6 +62,16 @@ else
 fi
 python3 scripts/w44_execution_preflight.py "${preflight_args[@]}"
 
+cartography_root="${output_root}_cartography_v2"
+if [[ "${resume_after_fit}" == "1" && -f "${output_root}/structured_a3_fullfit_output_manifest.csv" ]]; then
+  cartography_args=(--input-root "${output_root}" --output-root "${cartography_root}")
+  if [[ -f "${cartography_root}/figure_manifest.json" ]]; then
+    cartography_args+=(--verify-existing)
+  fi
+  bash analysis/structured_a3_fullfit/scripts/run_cartography.sbatch "${cartography_args[@]}"
+  exit 0
+fi
+
 module load py-torch/2.10.0
 source /project/disease_ecology/STGNN-python-venv/bin/activate
 if [[ "${build_front}" == "1" ]]; then
@@ -119,3 +129,7 @@ python analysis/structured_a3_fullfit/scripts/run_fullfit_products.py finalize \
   --response-end "${response_end}" \
   --mask-path "${mask_path}" \
   --resume-after-fit
+
+bash analysis/structured_a3_fullfit/scripts/run_cartography.sbatch \
+  --input-root "${output_root}" \
+  --output-root "${cartography_root}"

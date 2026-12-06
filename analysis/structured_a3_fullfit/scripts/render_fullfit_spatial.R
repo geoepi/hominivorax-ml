@@ -9,6 +9,9 @@ suppressPackageStartupMessages({
   library(arrow)
 })
 
+script_dir <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))))
+source(file.path(script_dir, "cartographic_style.R"))
+
 args <- commandArgs(trailingOnly = TRUE)
 if (!"--resume-after-fit" %in% args) stop("spatial rendering requires the explicit --resume-after-fit continuation")
 arg <- function(name, default = NULL, required = FALSE) {
@@ -38,9 +41,6 @@ git_sha <- tryCatch(system2("git", c("rev-parse", "HEAD"), stdout = TRUE, stderr
 horizon <- read_json(horizon_path, simplifyVector = TRUE)
 pred <- as.data.table(arrow::read_parquet(pred_path)); pred[, week := as.character(week)]; setorder(pred, week, model_node_id)
 weeks <- sort(unique(pred$week))
-obs_path <- file.path(out, "predictions", "observed_detections.csv")
-obs <- if (file.exists(obs_path)) fread(obs_path) else data.table()
-if (nrow(obs)) obs[, week := as.character(week)]
 node_cols <- c("model_node_id", "canonical_node_id", "raster_cell", "row", "column", "x", "y", "lon", "lat", "country_or_domain_region")
 req <- c("week", node_cols, "p_occurrence", "conditional_count_mean", "expected_count", "observed_count")
 if (!all(req %in% names(pred)) || nrow(pred) != length(weeks) * 10037L) stop("prediction archive contract failed")
@@ -116,24 +116,33 @@ target_crs <- st_crs(crs(mask)); ext_values <- as.vector(ext(mask)); read_bounda
   })
 }
 land <- read_boundary("ne_10m_land.shp"); countries <- read_boundary("ne_50m_admin_0_countries.shp"); states <- read_boundary("ne_50m_admin_1_states_provinces_lakes.shp")
-obs_sf <- NULL; if (nrow(obs)) obs_sf <- st_transform(st_as_sf(obs, coords = c("lon", "lat"), crs = 4326, remove = FALSE), target_crs)
 boundary_layers <- function() { x <- list(); if (!is.null(land) && nrow(land)) x <- c(x, list(geom_sf(data = land, fill = NA, colour = "grey75", linewidth = .15, inherit.aes = FALSE))); if (!is.null(countries) && nrow(countries)) x <- c(x, list(geom_sf(data = countries, fill = NA, colour = "grey35", linewidth = .22, inherit.aes = FALSE))); if (!is.null(states) && nrow(states)) x <- c(x, list(geom_sf(data = states, fill = NA, colour = "grey62", linewidth = .12, inherit.aes = FALSE))); x }
 map_theme <- theme_minimal(base_size = 9) + theme(panel.grid = element_blank(), panel.background = element_rect(fill = "white", colour = NA), axis.title = element_blank(), axis.text = element_blank(), axis.ticks = element_blank(), legend.title = element_text(size = 8), legend.text = element_text(size = 7), plot.caption = element_text(size = 5, hjust = 0))
 coord_map <- coord_sf(crs = target_crs, xlim = ext_values[1:2], ylim = ext_values[3:4], expand = FALSE, datum = NA)
 footer <- function(w) paste0("Structured A3 | repository SHA ", git_sha, " | full-fit end ", horizon$full_fit_end_week, " | prediction ", w, " | generated ", Sys.Date(), " | Descriptive full-fit output; not an independent validation product.")
 map_frame <- function(w, variable) { r <- rast(raster_paths[[w]][[variable]]); x <- as.data.table(as.data.frame(r, xy = TRUE, na.rm = TRUE)); setnames(x, 3L, "value"); x[, week := w]; x }
-observed_layer <- function(w) { if (is.null(obs_sf) || !nrow(obs_sf)) return(NULL); z <- obs_sf[obs_sf$week == w, ]; if (!nrow(z)) return(NULL); geom_sf(data = z, shape = 1, colour = "#C62828", fill = NA, size = .7, stroke = .35, inherit.aes = FALSE) }
-plot_map <- function(w, variable, limit, observed = TRUE) { f <- map_frame(w, variable); label <- if (variable == "p_occurrence") "P(recorded detection)" else if (variable == "expected_count") "Expected recorded count" else "E[Y | Y > 0]"; p <- ggplot(f, aes(x = x, y = y, fill = value)) + geom_raster() + boundary_layers() + scale_fill_viridis_c(option = "C", limits = c(0, limit), oob = scales::squish, name = label) + coord_map + labs(title = paste(variable, w), caption = footer(w)) + map_theme; if (observed) p <- p + observed_layer(w); p }
-row_plot <- function(ws, variable, limit) { f <- rbindlist(lapply(ws, map_frame, variable = variable)); label <- if (variable == "p_occurrence") "P(recorded detection)" else "Expected recorded count"; p <- ggplot(f, aes(x = x, y = y, fill = value)) + geom_raster() + boundary_layers() + scale_fill_viridis_c(option = "C", limits = c(0, limit), oob = scales::squish, name = label) + facet_wrap(~week, nrow = 1) + coord_map + labs(title = paste("STRUCTURED A3", label), caption = footer(paste(ws, collapse = ", "))) + map_theme; for (w in ws) p <- p + observed_layer(w); p }
+plot_map <- function(w, variable, limit) {
+  label <- A3_METRICS[[variable]]
+  ggplot(map_frame(w, variable), aes(x = x, y = y, fill = value)) +
+    geom_raster(interpolate = FALSE) + boundary_layers() + a3_fill_scale(label, limit) +
+    coord_map + labs(title = paste(label, w), caption = footer(w)) + a3_map_theme()
+}
+row_plot <- function(ws, variable, limit) {
+  label <- A3_METRICS[[variable]]
+  f <- rbindlist(lapply(ws, map_frame, variable = variable))
+  ggplot(f, aes(x = x, y = y, fill = value)) + geom_raster(interpolate = FALSE) +
+    boundary_layers() + a3_fill_scale(label, limit) + facet_wrap(~week, ncol = 3) +
+    coord_map + labs(title = label, caption = footer(tail(ws, 1L))) + a3_map_theme()
+}
 
-pmax <- max(pred$p_occurrence); emax <- max(pred$expected_count); snapshots <- unique(c(weeks[1L], weeks[max(1L, ceiling(length(weeks) / 2))], weeks[which(weeks >= "2026-W17")[1L]], weeks[max(1L, length(weeks) - 2L)], tail(weeks, 1L))); snapshots <- snapshots[!is.na(snapshots)]
+pmax <- 1; emax <- max(pred$expected_count); if (emax == 0) emax <- 1; snapshots <- unique(c(weeks[1L], weeks[max(1L, ceiling(length(weeks) / 2))], weeks[which(weeks >= "2026-W17")[1L]], weeks[max(1L, length(weeks) - 2L)], tail(weeks, 1L))); snapshots <- snapshots[!is.na(snapshots)]
 pdf(file.path(out, "interpretation/spatial_snapshots.pdf"), width = 12, height = 8); grid::grid.newpage(); grid::pushViewport(grid::viewport(layout = grid::grid.layout(2, 1))); print(row_plot(snapshots, "p_occurrence", pmax), vp = grid::viewport(layout.pos.row = 1L)); print(row_plot(snapshots, "expected_count", emax), vp = grid::viewport(layout.pos.row = 2L)); grid::popViewport(); dev.off()
 png(file.path(out, "interpretation/spatial_snapshots.png"), width = 3600, height = 2400, res = 300); grid::grid.newpage(); grid::pushViewport(grid::viewport(layout = grid::grid.layout(2, 1))); print(row_plot(snapshots, "p_occurrence", pmax), vp = grid::viewport(layout.pos.row = 1L)); print(row_plot(snapshots, "expected_count", emax), vp = grid::viewport(layout.pos.row = 2L)); grid::popViewport(); dev.off()
 
 nowcast_weeks <- tail(weeks, min(6L, length(weeks)))
 for (w in nowcast_weeks) { path <- file.path(out, "nowcast_pdf", paste0("structured_a3_nowcast_", gsub("-", "_", w), ".pdf")); pdf(path, width = 11, height = 8.5); grid::grid.newpage(); grid::pushViewport(grid::viewport(layout = grid::grid.layout(2, 1))); print(plot_map(w, "p_occurrence", pmax), vp = grid::viewport(layout.pos.row = 1L)); print(plot_map(w, "expected_count", emax), vp = grid::viewport(layout.pos.row = 2L)); grid::popViewport(); dev.off() }
 summary_pdf <- file.path(out, "nowcast_pdf", paste0("structured_a3_nowcast_summary_through_", gsub("-", "_", tail(weeks, 1L)), ".pdf")); pdf(summary_pdf, width = 12, height = 8); grid::grid.newpage(); grid::pushViewport(grid::viewport(layout = grid::grid.layout(2, 1))); print(row_plot(nowcast_weeks, "p_occurrence", pmax), vp = grid::viewport(layout.pos.row = 1L)); print(row_plot(nowcast_weeks, "expected_count", emax), vp = grid::viewport(layout.pos.row = 2L)); grid::popViewport(); dev.off()
-writeLines(c(paste0("nowcast_start_week: ", nowcast_weeks[1L]), paste0("nowcast_end_week: ", tail(nowcast_weeks, 1L)), paste0("number_of_weeks: ", length(nowcast_weeks)), "layout_source: existing Task 3E exact-cell continuous map workflow (docs/V2A_MAP_FIGURES.md and scripts/task3e_raster_outputs.R)", "classification: descriptive full-fit output; not an independent validation product."), file.path(out, "manifests/nowcast_period_provenance.txt"))
+writeLines(c(paste0("nowcast_start_week: ", nowcast_weeks[1L]), paste0("nowcast_end_week: ", tail(nowcast_weeks, 1L)), paste0("number_of_weeks: ", length(nowcast_weeks)), "layout_source: STRUCTURED_A3 cartographic specification v2", "classification: descriptive full-fit output; not an independent validation product."), file.path(out, "manifests/nowcast_period_provenance.txt"))
 
 coef_plot <- function(path, title) { z <- fread(path); z[, predictor := reorder(predictor, coefficient)]; ggplot(z, aes(predictor, coefficient, colour = group)) + geom_hline(yintercept = 0, colour = "grey70") + geom_point(size = 2) + coord_flip() + labs(title = title, subtitle = "Conditional model coefficients; standardized continuous predictors", x = NULL, y = "Coefficient") + theme_minimal(base_size = 9) }
 for (spec in list(list(file = "occurrence_coefficients_ranked.csv", title = "STRUCTURED A3 occurrence coefficients"), list(file = "count_coefficients_ranked.csv", title = "STRUCTURED A3 positive-count coefficients"))) { p <- coef_plot(file.path(out, "interpretation/coefficients", spec$file), spec$title); stem <- sub("\\.csv$", "", spec$file); ggsave(file.path(out, "interpretation/coefficients", paste0(stem, ".png")), p, width = 10, height = 8, dpi = 300); ggsave(file.path(out, "interpretation/coefficients", paste0(stem, ".pdf")), p, width = 10, height = 8) }
@@ -144,5 +153,5 @@ weekly <- fread(file.path(out, "tables/weekly_prediction_summary.csv")); p <- gg
 
 task_path <- file.path(out, "manifests/fullfit_product_task_manifest.csv")
 if (file.exists(task_path)) { task <- fread(task_path); task[, status := ifelse(file.exists(file.path(out, output)), "COMPLETED", "FAILED")]; task[, checksum := vapply(output, function(x) { p <- file.path(out, x); if (file.exists(p)) sha(p) else NA_character_ }, character(1L))]; fwrite(task, task_path) }
-writeLines(c(paste0("repository_sha: ", git_sha), paste0("fit_end_week: ", horizon$full_fit_end_week), paste0("node_count: ", nrow(nodes)), paste0("weekly_prediction_count: ", length(weeks)), paste0("weekly_geotiff_count: ", length(weeks) * 3L), paste0("summary_geotiff_count: ", length(summary_specs)), paste0("crs: ", crs(mask)), paste0("resolution: ", paste(res(mask), collapse = " x ")), paste0("spot_checks_passed: ", all(spot_table$passed)), paste0("nowcast_start_week: ", nowcast_weeks[1L]), paste0("nowcast_end_week: ", tail(nowcast_weeks, 1L)), "layout_source: Task 3E exact-cell continuous map workflow"), file.path(out, "manifests/spatial_render_summary.txt"))
+writeLines(c(paste0("repository_sha: ", git_sha), paste0("fit_end_week: ", horizon$full_fit_end_week), paste0("node_count: ", nrow(nodes)), paste0("weekly_prediction_count: ", length(weeks)), paste0("weekly_geotiff_count: ", length(weeks) * 3L), paste0("summary_geotiff_count: ", length(summary_specs)), paste0("crs: ", crs(mask)), paste0("resolution: ", paste(res(mask), collapse = " x ")), paste0("spot_checks_passed: ", all(spot_table$passed)), paste0("nowcast_start_week: ", nowcast_weeks[1L]), paste0("nowcast_end_week: ", tail(nowcast_weeks, 1L)), "layout_source: STRUCTURED_A3 cartographic specification v2"), file.path(out, "manifests/spatial_render_summary.txt"))
 cat(toJSON(list(status = "render_complete", weeks = length(weeks), weekly_geotiffs = length(weeks) * 3L, summary_geotiffs = length(summary_specs), nowcast_weeks = nowcast_weeks, grid_alignment = TRUE, probability_range_valid = TRUE, count_range_valid = TRUE, spot_checks_passed = all(spot_table$passed)), auto_unbox = TRUE, pretty = TRUE), "\n")

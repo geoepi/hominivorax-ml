@@ -7,7 +7,7 @@ import json
 import subprocess
 import sys
 
-from a3_entrypoint_common import common_parser, load_context, read_json_or_yaml, write_stage_json
+from a3_entrypoint_common import common_parser, load_context, write_stage_json
 
 
 def main() -> int:
@@ -23,22 +23,34 @@ def main() -> int:
         write_stage_json(ctx, "products_summary.json", payload)
         print(json.dumps(payload, indent=2))
         return 0
-    inputs = ctx.inputs
     mask = ctx.input_path("mask_path")
     if mask is None or not mask.exists():
         raise RuntimeError(f"canonical environment mask is missing: {mask}")
     renderer = ctx.repo_root / "analysis" / "structured_a3_fullfit" / "scripts" / "render_fullfit_spatial.R"
     boundary_root = ctx.input_path("boundary_root", required=False)
-    command = ["Rscript", "--vanilla", str(renderer), "--output-root", str(output), "--mask", str(mask)]
+    command = ["Rscript", "--vanilla", str(renderer), "--output-root", str(output), "--mask", str(mask), "--resume-after-fit"]
     if boundary_root is not None:
         command.extend(["--boundary-root", str(boundary_root)])
-    completed = subprocess.run(command, cwd=ctx.repo_root, text=True)
-    if completed.returncode != 0:
-        raise RuntimeError(f"spatial product renderer exited with status {completed.returncode}")
     qa_path = output / "manifests/geotiff_qa.csv"
-    if not qa_path.exists():
-        raise RuntimeError("STOP: spatial renderer did not produce GeoTIFF QA")
-    payload = {"status": "products_complete", "mode": ctx.mode, "run_id": ctx.run_id, "output_root": str(output), "geotiff_qa": str(qa_path)}
+    figure_root = output.with_name(f"{output.name}_cartography_v2")
+    cartography = [
+        "Rscript", "--vanilla", str(renderer.with_name("render_cartography.R")),
+        "--input-root", str(output), "--output-root", str(figure_root), "--before-finalize",
+    ]
+    if boundary_root is not None:
+        cartography.extend(["--boundary-root", str(boundary_root)])
+    if (figure_root / "figure_manifest.json").is_file():
+        cartography.append("--verify-existing")
+    elif not (output / "structured_a3_fullfit_output_manifest.csv").is_file():
+        subprocess.run(command, cwd=ctx.repo_root, check=True)
+        if not qa_path.exists():
+            raise RuntimeError("STOP: spatial renderer did not produce GeoTIFF QA")
+    subprocess.run(cartography, cwd=ctx.repo_root, check=True)
+    payload = {
+        "status": "products_complete", "mode": ctx.mode, "run_id": ctx.run_id,
+        "output_root": str(output), "geotiff_qa": str(qa_path),
+        "figure_manifest": str(figure_root / "figure_manifest.json"),
+    }
     write_stage_json(ctx, "products_summary.json", payload)
     print(json.dumps(payload, indent=2))
     return 0
