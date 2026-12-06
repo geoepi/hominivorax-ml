@@ -1,10 +1,8 @@
 """Aggregate the prespecified latency panel and render compact scientific figures."""
 import argparse
 from pathlib import Path
+import subprocess
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -12,7 +10,6 @@ from evaluate import PROXIES, ORIGINS, LABEL, N, p5a, read, require, verified
 
 CASES = [(name, age) for name in PROXIES for age in (1,2,3,4)] + [("REALIZED_ENV",0)]
 COHORTS = {"all": ORIGINS, "development": ORIGINS[:10], "assessment": ORIGINS[12:]}
-COLORS = dict(zip(PROXIES, ["#246f8f","#368b46","#975631","#7b5aa6","#bf3775"]))
 
 
 def metrics(frame):
@@ -127,8 +124,10 @@ def main(root):
     spatial=pd.concat([pd.read_csv(folder/"spatial_residuals.csv") for folder in paths.values()])
     env_summary=env.groupby(["proxy","age","horizon","extrapolation","predictor"],as_index=False)[
         ["bias","mae","rmse","mean_standardized_error","sd_proxy_standardized","sd_realized_standardized"]].mean()
-    results=root/"aggregate"
-    results.mkdir(exist_ok=False)
+    final=root/"aggregate"
+    require(not final.exists(), "Aggregate outputs already complete")
+    results=root/"aggregate.part"
+    results.mkdir(exist_ok=True)
     for name, data in (("performance.csv",table),("by_origin.csv",pd.DataFrame(origin_rows)),
                        ("paired.csv",comparison),("environment_error_by_origin.csv",env),("environment_error.csv",env_summary),
                        ("residual_spatial.csv",spatial)):
@@ -136,7 +135,10 @@ def main(root):
     p5a.write_json(results/"numerical_screen.json",{"evidence":LABEL,"rows":len(ORIGINS)*len(CASES)*N*3,
         "selection_pending_scientific_assessment":True,"operational_age_cap_assigned":False,
         "chronological_origin_cohorts":COHORTS,"screening":screening,"origin_manifests":provenance})
-    figures(results,table,comparison,env_summary)
+    repo = Path(__file__).resolve().parents[2]
+    render = Path(__file__).with_name("render_figures.R").resolve()
+    subprocess.run(["bash", "-lc", 'source hpc/env_r.sh && Rscript --vanilla "$1" "$2"',
+                    "render_figures", str(render), str(results.resolve())], cwd=repo, check=True)
     p5a.write_json(results/"artifact_hashes.json",{path.name:p5a.sha256_file(path) for path in sorted(results.iterdir())})
 
 
