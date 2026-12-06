@@ -83,7 +83,7 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
 
   columns <- c("week", "model_node_id", "raster_cell", "row", "column", "x", "y", "lon", "lat",
                names(A3_METRICS), "observed_count")
-  predictions <- as.data.table(arrow::read_parquet(file.path(input_root, archive_rel), col_select = columns))
+  predictions <- as.data.table(arrow::read_parquet(file.path(input_root, archive_rel), col_select = tidyselect::all_of(columns)))
   setorder(predictions, week, raster_cell)
   nodes <- predictions[week == latest[1], .(model_node_id, raster_cell, row, column, x, y, lon, lat)]
   node_columns <- names(nodes)
@@ -380,10 +380,14 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
   }
 
   figures <- rbindlist(index)
-  expected_files <- 2L * (nrow(interpretation) + length(A3_EXTENTS) *
-    (length(A3_METRICS) * (length(latest) + 2L) + length(latest) + 1L + !is.null(reference) + !is.null(probability_reference))) +
-    (length(A3_EXTENTS) + 1L) * length(A3_METRICS)
-  stopifnot(!anyDuplicated(figures$file), nrow(figures) == expected_files)
+  enhanced_views <- sum(!vapply(list(reference, probability_reference), is.null, logical(1)))
+  expected <- a3_figure_inventory(length(latest), enhanced_views, nrow(interpretation))
+  actual <- table(figures$type)
+  if (anyDuplicated(figures$file) || !setequal(names(actual), names(expected)) ||
+      any(as.integer(actual[names(expected)]) != expected)) {
+    stop("Figure inventory mismatch. Actual: ", paste(names(actual), actual, collapse = ", "),
+         ". Expected: ", paste(names(expected), expected, collapse = ", "))
+  }
   fwrite(figures, file.path(staging, "figure_manifest.csv"))
   fwrite(rbindlist(checks), file.path(staging, "grid_value_qa.csv"))
   if (!identical(identity(names(c(sources, master_identity))), c(sources, master_identity)) ||

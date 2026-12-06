@@ -42,4 +42,8 @@ stopifnot(
   isTRUE(all.equal(values, transformation$inverse(transformation$transform(values)))),
   length(gaps) == 4L, all(gaps > 0), diff(range(gaps)) < 1e-10
 )
-message("Cartographic style, extent, scale, geometry and layer checks passed")
+stopifnot(identical(
+  unname(a3_figure_inventory(6L, 2L, 8L)),
+  c(108L, 30L, 18L, 42L, 16L, 9L, 3L)
+))
+message("Cartographic style, extent, scale, geometry, layers and inventory checks passed")

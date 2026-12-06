@@ -26,7 +26,7 @@ a3_render_interpretation <- function(out_root, revised_root, model_sha, generate
       theme_minimal(base_size = 9) +
       theme(panel.grid.major.y = element_blank(), legend.position = "bottom", plot.caption = element_text(size = 7, hjust = 0))
     ggsave(file.path(revised_root, "coefficients", paste0(stem, ".png")), p, width = 11, height = 9, dpi = 300)
-    ggsave(file.path(revised_root, "coefficients", paste0(stem, ".pdf")), p, width = 11, height = 9, useDingbats = FALSE)
+    ggsave(file.path(revised_root, "coefficients", paste0(stem, ".pdf")), p, width = 11, height = 9, device = grDevices::cairo_pdf)
   }
 
   coefficients <- read_table(file.path(out_root, "model", "fullfit_a3_coefficients.csv"))
@@ -60,7 +60,7 @@ a3_render_interpretation <- function(out_root, revised_root, model_sha, generate
       theme_minimal(base_size = 9) +
       theme(panel.grid.major.y = element_blank(), legend.position = "bottom", plot.caption = element_text(size = 7, hjust = 0))
     ggsave(file.path(revised_root, "importance", paste0(stem, ".png")), p, width = 11, height = if (nrow(z) > 20) 11 else 9, dpi = 300)
-    ggsave(file.path(revised_root, "importance", paste0(stem, ".pdf")), p, width = 11, height = if (nrow(z) > 20) 11 else 9, useDingbats = FALSE)
+    ggsave(file.path(revised_root, "importance", paste0(stem, ".pdf")), p, width = 11, height = if (nrow(z) > 20) 11 else 9, device = grDevices::cairo_pdf)
   }
   plot_importance(importance, "STRUCTURED A3 permutation importance — full ranking", "Mean joint-NLL degradation across 10 fixed-model permutations", "predictive_importance_full")
   plot_importance(nonfront, "STRUCTURED A3 permutation importance — non-front predictors", "Dominant front-distance/time predictors omitted for scale only", "predictive_importance_nonfront")
@@ -90,7 +90,7 @@ a3_render_interpretation <- function(out_root, revised_root, model_sha, generate
       theme(panel.grid.minor = element_blank(), plot.caption = element_text(size = 7, hjust = 0))
     if (!is.null(y_limits)) p <- p + coord_cartesian(ylim = y_limits)
     ggsave(file.path(revised_root, "effects", paste0(stem, ".png")), p, width = 12, height = 11, dpi = 300)
-    ggsave(file.path(revised_root, "effects", paste0(stem, ".pdf")), p, width = 12, height = 11, useDingbats = FALSE)
+    ggsave(file.path(revised_root, "effects", paste0(stem, ".pdf")), p, width = 12, height = 11, device = grDevices::cairo_pdf)
   }
   plot_effect(effect_occurrence, "STRUCTURED A3 response curves — occurrence probability", "P(recorded detection)", "effect_response_occurrence", c(0, 1))
   plot_effect(effect_conditional, "STRUCTURED A3 response curves — conditional positive count", "E[count | recorded detection]", "effect_response_conditional_count")
@@ -108,7 +108,7 @@ a3_render_interpretation <- function(out_root, revised_root, model_sha, generate
     labs(title = "STRUCTURED A3 combined seasonal effect", subtitle = "week_sin and week_cos combined on the linear-predictor scale", x = "Epidemiological week", y = "Linear-predictor contribution", colour = NULL, caption = "Seasonality is shown as a combined model contribution, not as separate biological drivers.") +
     theme_minimal(base_size = 9) + theme(legend.position = "bottom", plot.caption = element_text(size = 7, hjust = 0))
   ggsave(file.path(revised_root, "seasonality", "seasonal_effect_revised.png"), season_plot, width = 11, height = 5.5, dpi = 300)
-  ggsave(file.path(revised_root, "seasonality", "seasonal_effect_revised.pdf"), season_plot, width = 11, height = 5.5, useDingbats = FALSE)
+  ggsave(file.path(revised_root, "seasonality", "seasonal_effect_revised.pdf"), season_plot, width = 11, height = 5.5, device = grDevices::cairo_pdf)
 
   figure_index <- data.table(
     figure = c("occurrence_coefficients_ranked_abs", "count_coefficients_ranked_abs", "predictive_importance_full", "predictive_importance_nonfront", "effect_response_occurrence", "effect_response_conditional_count", "effect_response_expected_count", "seasonal_effect_revised"),

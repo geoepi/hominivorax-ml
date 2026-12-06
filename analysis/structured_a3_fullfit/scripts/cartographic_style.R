@@ -139,3 +139,17 @@ a3_sha256 <- function(path) {
   }
   hash
 }
+
+a3_figure_inventory <- function(latest_weeks, enhanced_views, interpretation_count) {
+  extents <- length(A3_EXTENTS)
+  metrics <- length(A3_METRICS)
+  c(
+    weekly = 2L * extents * metrics * latest_weeks,
+    six_week = 2L * extents * (metrics + enhanced_views),
+    progression = 2L * extents * metrics,
+    observation_context = 2L * extents * (latest_weeks + 1L),
+    interpretation = 2L * interpretation_count,
+    animation = extents * metrics,
+    animation_fitted_period = metrics
+  )
+}
