@@ -15,6 +15,8 @@ from build_a3_front_features import _source_counts
 from run_task3a_v2_audit import causal_front_descriptors
 
 HORIZONS = (1, 2, 3)
+H0_TARGET_RELATIVE = "H0_TARGET_RELATIVE_V1"
+H1_LAST_AVAILABLE = "H1_LAST_AVAILABLE_HISTORY_V1"
 ENV_NAMES = fullfit.FEATURE_ORDER[:12]
 CALENDAR_PERIOD = 52.1775
 STATIC_NAMES = fullfit.FEATURE_ORDER[12:22]
@@ -82,28 +84,33 @@ def future_calendar(last_week, last_values, targets):
                             cos0 * np.cos(theta) - sin0 * np.sin(theta)))
 
 
-def future_history(fit, nodes, classified, cutoff, targets):
+def future_history(fit, nodes, classified, cutoff, targets, *, proxy=H0_TARGET_RELATIVE):
+    require(proxy in (H0_TARGET_RELATIVE, H1_LAST_AVAILABLE), "Unknown detection-history proxy")
     calendar_path = instances.verified(fit.data["history_weeks"], fit.manifest_path.parent, "fitted history calendar")
     history = pd.read_parquet(calendar_path, columns=["history_index", "iso_week"]).sort_values("history_index")
     start, end = instances.monday(history["iso_week"].iloc[0]), instances.monday(targets[-1])
     labels = [week(start + timedelta(weeks=i)) for i in range((end - start).days // 7 + 1)]
     require(history["iso_week"].tolist() == labels[:len(history)], "Fitted history calendar is discontinuous")
     require(cutoff in labels and cutoff < targets[0], "Invalid observation history boundary")
+    state_weeks = targets if proxy == H0_TARGET_RELATIVE else [week(instances.monday(cutoff) + timedelta(weeks=1))]
     usable = {label: i for i, label in enumerate(labels) if label <= cutoff}
     counts = _source_counts(classified, usable, NODE_COUNT)
     positives = [np.flatnonzero(row) for row in counts]
     positives.extend(np.empty(0, dtype=int) for _ in range(len(labels) - len(positives)))
     state = causal_front_descriptors(positives, nodes[["x", "y"]].to_numpy(float), nodes["lat"].to_numpy(float), labels)
-    frame = state[state["week"].isin(targets)].sort_values(["week", "node_id"])
-    require(np.array_equal(frame["node_id"].to_numpy(), np.tile(np.arange(NODE_COUNT), len(targets))),
+    frame = state[state["week"].isin(state_weeks)].sort_values(["week", "node_id"])
+    require(np.array_equal(frame["node_id"].to_numpy(), np.tile(np.arange(NODE_COUNT), len(state_weeks))),
             "Future history node order differs")
     front = instances.read(instances.source_path(fit, "front_feature_manifest"))["leakage_audit"]
     raw = frame[list(DISTANCES)].to_numpy(float)
     available = np.isfinite(raw)
     placeholders = np.array([front["distance_placeholder_km"], front["distance_placeholder_km"],
                              front["recency_placeholder_weeks"]])
-    return np.column_stack([np.log1p(np.where(available, raw, placeholders)), available]).reshape(
-        len(targets), NODE_COUNT, len(fullfit.HISTORY_FEATURES))
+    features = np.column_stack([np.log1p(np.where(available, raw, placeholders)), available]).reshape(
+        len(state_weeks), NODE_COUNT, len(fullfit.HISTORY_FEATURES))
+    if proxy == H0_TARGET_RELATIVE:
+        return features
+    return np.broadcast_to(features, (len(targets), NODE_COUNT, features.shape[-1]))
 
 
 def static_predictors(fit):

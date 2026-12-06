@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+repo=$1
+out=$2
+cd "$repo"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export STGNN_R_LIBS_USER=/project/disease_ecology/STGNN-r-lib:/home/john.humphreys/R/x86_64-pc-linux-gnu-library/4.4
+source hpc/env_r.sh
+python=/project/disease_ecology/STGNN-python-venv/bin/python
+export PYTHONPATH="$repo/scripts"
+"$python" -B -m unittest discover -s analysis/p6_production_hardening/scripts -p 'test_p6*py' -v
+"$python" -B analysis/structured_a3_persistent_history/stage_a.py "$out"
