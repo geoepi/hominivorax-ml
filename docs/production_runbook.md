@@ -38,8 +38,12 @@ week. Supply issue receipts through the registered production directory.
 Review `input_readiness.json` for the selected instance, E0 reference,
 required products, actual history cutoff, support and uncertainty provenance,
 and all three targets. A blocked issue keeps its selected model and produces
-no forecasts. Historical replay uses an explicitly separate configuration or
-receipt and output directory.
+no forecasts. The active E0 contract still requires the common T−1 week.
+Older complete holdings can inform a readiness diagnosis. The
+[environmental latency evidence](../analysis/structured_a3_environmental_latency/evidence.md)
+records the simulated proxy results and availability limitations.
+Historical replay uses an explicitly separate configuration or receipt and
+output directory.
 
 ## Normal inference run
 

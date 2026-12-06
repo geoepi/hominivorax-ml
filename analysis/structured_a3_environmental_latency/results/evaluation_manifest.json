@@ -1,0 +1,887 @@
+{
+  "evidence": "SIMULATED_ENVIRONMENTAL_LATENCY",
+  "prespecification_commit": "3fc36c0",
+  "worker_commit": "6f95aa14346ac6247fd576d2c1f4b72666a0fdf5",
+  "aggregation_commit": "02d1cdc",
+  "software": {
+    "python_runtime": "Atlas project STGNN-python-venv",
+    "R": "4.4.3 via hpc/env_r.sh"
+  },
+  "outcome_maturity_verified": false,
+  "historical_release_time_available_for_origins": false,
+  "evaluation_input_manifest_sha256": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+  "archived_P2_input_manifest_sha256": "e64af821b91fb81ae9691388b5f43ace8189bd78534e32eab41d6cc0e6da9e1a",
+  "archived_feature_cache_sha256": "d78419099aea40dee085650df5b958b1bd90e9b196f2017071c20f5563b6b66a",
+  "prespecification_sha256": "6eb4910cf2d6da59faf8c2ffe2236c7de7aaa1759e048d920df725bf10d2283c",
+  "source_hashes": {
+    "calendar_features": {
+      "archived_sha256": "eb15803292bedaa9c165c749e30094ba7019c515c05cfb02d1b0098d5e8af8c7",
+      "verified_current_sha256": "eb15803292bedaa9c165c749e30094ba7019c515c05cfb02d1b0098d5e8af8c7"
+    },
+    "dynamic_features": {
+      "archived_sha256": "d61ebbaa113c435f44d2cbf6910d33f20abe47890456ed67e28990598d5c0f13",
+      "verified_current_sha256": "d61ebbaa113c435f44d2cbf6910d33f20abe47890456ed67e28990598d5c0f13"
+    },
+    "front_features": {
+      "archived_sha256": "933b4beff394ea4cecbc82b8a07daccd6db520d8bae422f7ba825ac1867d5edd",
+      "verified_current_sha256": "933b4beff394ea4cecbc82b8a07daccd6db520d8bae422f7ba825ac1867d5edd"
+    },
+    "nodes": {
+      "archived_sha256": "942215b94236e7b01596c6681aaed4d9c54e07f9e7fcbd68313d6b7998d4050a",
+      "verified_current_sha256": "942215b94236e7b01596c6681aaed4d9c54e07f9e7fcbd68313d6b7998d4050a"
+    },
+    "production_manifest": {
+      "archived_sha256": "30422cc531d36f64632b013c0bbea016b8e15d4b7085979bce0f282a40379261",
+      "verified_current_sha256": "6c897d9a5114e6c15857004e5d60b4b95e3b337599e6a6fc0a5ed04e3b332259"
+    },
+    "road_night_features": {
+      "archived_sha256": "cb9c6275141cdad33f3563b1c4125d6f97afd7381325a71dcf20d5e1e76e26c6",
+      "verified_current_sha256": "cb9c6275141cdad33f3563b1c4125d6f97afd7381325a71dcf20d5e1e76e26c6"
+    },
+    "soil_features": {
+      "archived_sha256": "58fcd1314c91f4d792ee221e9d9b7d9d01676087ea953b81a602dc2345bfd4b9",
+      "verified_current_sha256": "58fcd1314c91f4d792ee221e9d9b7d9d01676087ea953b81a602dc2345bfd4b9"
+    },
+    "static_features": {
+      "archived_sha256": "c629df4b9658c11c3330d8b6ddbba1a64ce597df5c722554ea0560a2973e4f75",
+      "verified_current_sha256": "c629df4b9658c11c3330d8b6ddbba1a64ce597df5c722554ea0560a2973e4f75"
+    },
+    "targets_count": {
+      "archived_sha256": "9e10a2b72416a4c8703183dfc383ef228b5c66d08a9e59dd81864dbdfe676e1f",
+      "verified_current_sha256": "9e10a2b72416a4c8703183dfc383ef228b5c66d08a9e59dd81864dbdfe676e1f"
+    },
+    "weeks": {
+      "archived_sha256": "0e45a70250d596f5d4a81a8d7edd4cba1c22cf0f2ec0264cdb0a49bb86e64429",
+      "verified_current_sha256": "0e45a70250d596f5d4a81a8d7edd4cba1c22cf0f2ec0264cdb0a49bb86e64429"
+    }
+  },
+  "origin_manifests": [
+    {
+      "artifacts": {
+        "environment_errors.csv": "81ff56fa538cd984ab033aa59b00ca8f210358c07f2ef7d620d14aedcf54873e",
+        "predictions.parquet": "e96a810dea74e155a0106f38a448a9a93312ba61d8514dbde401f7a946fbf18e",
+        "spatial_residuals.csv": "40ba1db42031a6658134b0207776a29e154b36a2dd2444b7f99df7efc62b030a"
+      },
+      "fit_sha256": "f451415cbd776ce863d41327f423236bc4af4ca211d7741f226dd1abe94fcbe1",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W16",
+        "origin_week": "2026-W16",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W16",
+      "row_count": 632331,
+      "runtime_seconds": 338.9978301525116,
+      "targets": [
+        "2026-W17",
+        "2026-W18",
+        "2026-W19"
+      ],
+      "training_cutoff": "2026-W16",
+      "training_rows": 682516,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "257292071c97acde25417353643e506386c4c2a188a98ff840d8d5d5a3c01cf1",
+        "predictions.parquet": "b4d44c39030d6bcecf90474f539a9a675e5c765b5e53b963c894a9dd2a4c2863",
+        "spatial_residuals.csv": "22927c724d324ddbfaa4de5d8a0d6ea9428639d0049b7e34012e5c45008875f9"
+      },
+      "fit_sha256": "fc5419c2e596bef1e92260d9300cd7b9831443985ec2bc2fe00b584d0b1d5cd1",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W17",
+        "origin_week": "2026-W17",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W17",
+      "row_count": 632331,
+      "runtime_seconds": 415.09265518188477,
+      "targets": [
+        "2026-W18",
+        "2026-W19",
+        "2026-W20"
+      ],
+      "training_cutoff": "2026-W17",
+      "training_rows": 692553,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "c3fe7df2919cf7be70c78b57abbdfa0345902bd09c764c3b85d9d908545df6f8",
+        "predictions.parquet": "243e8cef1739a52d12bd49966592cbcb3754678dc81eb3e012392d782153b2b4",
+        "spatial_residuals.csv": "4a2cb744acf1f46fe25bde327d6c88d3dd6729e990392df813ec84a8631315b1"
+      },
+      "fit_sha256": "40600138b1f121b7042a43bf19016af50493caad56b07c74c9b1cee9f6f38b08",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W18",
+        "origin_week": "2026-W18",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W18",
+      "row_count": 632331,
+      "runtime_seconds": 397.9681005477905,
+      "targets": [
+        "2026-W19",
+        "2026-W20",
+        "2026-W21"
+      ],
+      "training_cutoff": "2026-W18",
+      "training_rows": 702590,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "edde0203e565d33f0fcf8813534cfef2bfdb495ce57aeb282951e8cd84f6cc4c",
+        "predictions.parquet": "5934b623031adac0d87c041b4df6c08e87d4bab7a4a4625d52d765995e9d615e",
+        "spatial_residuals.csv": "b6d0b8f45e6422c93b8121c127deb3bb89966b5ad1c3cf9dcaaa947a350421d9"
+      },
+      "fit_sha256": "78d6db2afcc0022a4b5b7b7d34972f1a48c6654311ef37fd004e850222146eb3",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W19",
+        "origin_week": "2026-W19",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W19",
+      "row_count": 632331,
+      "runtime_seconds": 390.7499761581421,
+      "targets": [
+        "2026-W20",
+        "2026-W21",
+        "2026-W22"
+      ],
+      "training_cutoff": "2026-W19",
+      "training_rows": 712627,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "03369e0037fc2edccdea2571eea794dd8ce7ed8f950e83f6346f6dfd674b542f",
+        "predictions.parquet": "52271340a4570a4037c773f6aa1ebdf3c1c531478eb0673fd5a8158fbd7dd7e9",
+        "spatial_residuals.csv": "d48096518650fa441ba83ff69ca4612d55a634e386d4e1f7494f5504c07217df"
+      },
+      "fit_sha256": "b01438c6ef71408d045155faa222016979921a527cd57195e0634ff679c04a95",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W20",
+        "origin_week": "2026-W20",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W20",
+      "row_count": 632331,
+      "runtime_seconds": 391.20165967941284,
+      "targets": [
+        "2026-W21",
+        "2026-W22",
+        "2026-W23"
+      ],
+      "training_cutoff": "2026-W20",
+      "training_rows": 722664,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "ba19f566557d497c743b51944ca36db3b1edc1db593ca2a27f6291cf76934e36",
+        "predictions.parquet": "914102f4635ec9f86b55c62670d000ddbdf38355d3a8f25e1847735954184ed6",
+        "spatial_residuals.csv": "5e27460462086daa60473c15225006be3d094c67ffb6db326601fbd1e6623300"
+      },
+      "fit_sha256": "a060eb99b35fbef8c8a6d49535f6a68d0a870d274518966e1acea3f703c72309",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W21",
+        "origin_week": "2026-W21",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W21",
+      "row_count": 632331,
+      "runtime_seconds": 398.6668972969055,
+      "targets": [
+        "2026-W22",
+        "2026-W23",
+        "2026-W24"
+      ],
+      "training_cutoff": "2026-W21",
+      "training_rows": 732701,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "4d3c509d4b7a7b236271a7fd9deb1c130524aeeaf5251ba40cafb60aeccd1ab9",
+        "predictions.parquet": "9aab9aa158be896da3c176331fa1d5617c85252f7ff135ea16d5cce18a2c3432",
+        "spatial_residuals.csv": "bfa5957a304ac031388228da23f335c0a172990f300d53f5e6333d021d30205e"
+      },
+      "fit_sha256": "31e9484d85e37946ead8ca5353cd7aac65f14fe8f9b233d1ff30558315f8aeda",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W22",
+        "origin_week": "2026-W22",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W22",
+      "row_count": 632331,
+      "runtime_seconds": 400.2830374240875,
+      "targets": [
+        "2026-W23",
+        "2026-W24",
+        "2026-W25"
+      ],
+      "training_cutoff": "2026-W22",
+      "training_rows": 742738,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "345e033a077077e00798b71241e7535b2ec2bf1c0f46198cce09034557afa20f",
+        "predictions.parquet": "7fe2f58f0aef98bcd5bb117093b00489afa928ade8a05fcb62ceb7ea5179c04b",
+        "spatial_residuals.csv": "730472b5bea6345674379561ef90bf6fe4686e021fa0eb69c7025d7d1bee5aba"
+      },
+      "fit_sha256": "e669fdc2dec15f57007f714e1e7e0d684349738b3ec73a4d4be0d947fb68e32f",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W23",
+        "origin_week": "2026-W23",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W23",
+      "row_count": 632331,
+      "runtime_seconds": 443.78524136543274,
+      "targets": [
+        "2026-W24",
+        "2026-W25",
+        "2026-W26"
+      ],
+      "training_cutoff": "2026-W23",
+      "training_rows": 752775,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "8d808bfef1e404d5a8aa5343734985c0bae7af12121d856dc0b50340b52c9057",
+        "predictions.parquet": "69b33a97b1867b8110a3f5f870a7ed46845561e3594a0ac73fa6468b67c1092c",
+        "spatial_residuals.csv": "504a3d146e07be90cac4ea5ce32a942f6b586ec536a98dcaea0594d638ab4fd7"
+      },
+      "fit_sha256": "a7646083685b7793b22009baa8fbc0868d1defec803ce18467cd7be237a94206",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W24",
+        "origin_week": "2026-W24",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W24",
+      "row_count": 632331,
+      "runtime_seconds": 407.199250459671,
+      "targets": [
+        "2026-W25",
+        "2026-W26",
+        "2026-W27"
+      ],
+      "training_cutoff": "2026-W24",
+      "training_rows": 762812,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "f93ad93dd14cd1afca47a1f5217e1cefa412a062fff653ce338533b79f2e58fb",
+        "predictions.parquet": "6e45c92b710969b43f21115b447400a1219a4d7d89eb123eb39687ac3c6fdd5b",
+        "spatial_residuals.csv": "6c2d4f670cb820ea381f764cab6b69e297f89cb191d100ac7cb23b0fa789b254"
+      },
+      "fit_sha256": "c416adfa5f032d156e97bf062c837bf67343ba0f43bb93b232f168f8cf6a2e2b",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W25",
+        "origin_week": "2026-W25",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W25",
+      "row_count": 632331,
+      "runtime_seconds": 375.6607232093811,
+      "targets": [
+        "2026-W26",
+        "2026-W27",
+        "2026-W28"
+      ],
+      "training_cutoff": "2026-W25",
+      "training_rows": 772849,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "be3d38582264d6a41e1bb97103e2540150c4c3ba18ea438682889f573044d205",
+        "predictions.parquet": "22084e87bc438dfd849ad4e211bf105c302fbd137f7242ae61f9ed89a0085ede",
+        "spatial_residuals.csv": "96da90bfc024ac8cdad7e9c0be45474f534d17c525ce4f1b727fe52b07e61132"
+      },
+      "fit_sha256": "0a63cddb898c4be5d089d95fb410c784da1871f08fea1f7eb92c8812831afb12",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W26",
+        "origin_week": "2026-W26",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W26",
+      "row_count": 632331,
+      "runtime_seconds": 247.14391231536865,
+      "targets": [
+        "2026-W27",
+        "2026-W28",
+        "2026-W29"
+      ],
+      "training_cutoff": "2026-W26",
+      "training_rows": 782886,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "2d44028b957248f3ef9c9165931edad69eaadf72f77d94438ec857060a2c3a0d",
+        "predictions.parquet": "fe989a7e8057af4e6af5dfe1a3fe0629d78db562fed74ac2499bef5b3cbcd0e3",
+        "spatial_residuals.csv": "aa991de0ece2fd4e331449cb2b12452663fb5bcd2444631abdaf614483815e35"
+      },
+      "fit_sha256": "c31e01484e4fbe8df75c0952f8f3a40f84dbce740d8ced1c0708d0e9796da902",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W27",
+        "origin_week": "2026-W27",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W27",
+      "row_count": 632331,
+      "runtime_seconds": 286.3969159126282,
+      "targets": [
+        "2026-W28",
+        "2026-W29",
+        "2026-W30"
+      ],
+      "training_cutoff": "2026-W27",
+      "training_rows": 792923,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "a4c026f61c94f1a2a2456907e325607a732bd2f477ee62de339a64cd19c07437",
+        "predictions.parquet": "fc6bb8fd94a4700f0fbace4fa3adf1405e46d45fd6422896ee1942828b47d50d",
+        "spatial_residuals.csv": "f2c68f41394a7558442baa95e281ae24b03651318e4c9c40a2bcd27576874546"
+      },
+      "fit_sha256": "82b3977818cd2ec8d55a0949bfd60bdc771ef007b546264d8bf6c0c71a7f5218",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W28",
+        "origin_week": "2026-W28",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W28",
+      "row_count": 632331,
+      "runtime_seconds": 260.12705063819885,
+      "targets": [
+        "2026-W29",
+        "2026-W30",
+        "2026-W31"
+      ],
+      "training_cutoff": "2026-W28",
+      "training_rows": 802960,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "2bc6b17f483df303e6885b22a6ca561d68c3ffedd8c70f8e53e9f9ad716b5761",
+        "predictions.parquet": "ded74ef9845feb71d1365209851fdfc10bf031bfdfb524efb2a99a0d22a557ca",
+        "spatial_residuals.csv": "c056b4bf4458e6cb6febaabf4f1e8a4c7afb4e3861653f2be3ac7a313d5f2cc5"
+      },
+      "fit_sha256": "a0bb9ec930c7ccb7a61aa45b834d17d75adeed04c4b233377e2e8fa22e788121",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W29",
+        "origin_week": "2026-W29",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W29",
+      "row_count": 632331,
+      "runtime_seconds": 186.23382663726807,
+      "targets": [
+        "2026-W30",
+        "2026-W31",
+        "2026-W32"
+      ],
+      "training_cutoff": "2026-W29",
+      "training_rows": 812997,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "3411d37454c5ebbd0f157b911efadb84c482f08ac3452615e49e2a340cd04d06",
+        "predictions.parquet": "0b6bdae53ca23c42c52ff438296291a656e411d1ff29780eafea93f326344a2f",
+        "spatial_residuals.csv": "6c99c1c337a56e3d8c0812cffd22812cadece91d7badc6a3599b1e23266b2606"
+      },
+      "fit_sha256": "4081088bfdee40f13f1acec448e3692dde594bcb6c6caa6a28b4f2ebb2355599",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W30",
+        "origin_week": "2026-W30",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W30",
+      "row_count": 632331,
+      "runtime_seconds": 250.48587489128113,
+      "targets": [
+        "2026-W31",
+        "2026-W32",
+        "2026-W33"
+      ],
+      "training_cutoff": "2026-W30",
+      "training_rows": 823034,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "9f5367d178b94ba1661dee9568418f257fbe9baad5916792f5139f84441d87dc",
+        "predictions.parquet": "6650f4a0b38ec4c0d96b59504621836821a0d957140b2187e06e02dbf9e5af24",
+        "spatial_residuals.csv": "0d3ccc356f731406b30bbc9d25a00047cf824237944081a05b6fa3d2f2d7cde2"
+      },
+      "fit_sha256": "17aeab791d0049dbd92008d45ee0bfaac5d6cd35b6893a474734934740bb34e8",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W31",
+        "origin_week": "2026-W31",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W31",
+      "row_count": 632331,
+      "runtime_seconds": 244.32305026054382,
+      "targets": [
+        "2026-W32",
+        "2026-W33",
+        "2026-W34"
+      ],
+      "training_cutoff": "2026-W31",
+      "training_rows": 833071,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "30c080873aacc3daa3026dfcd4472913280d1526ae2c9f6c780167edac2042db",
+        "predictions.parquet": "d755b0c3ddd1312af5ae4448886f14ca30be200488cc5670e8dbbd1a0a174714",
+        "spatial_residuals.csv": "ce4948dc160e52c2090fa8a1dd7c491d6fb965bc28f737db0ea6f8b9ea14197b"
+      },
+      "fit_sha256": "d81bf24a25612871739c893d8c8effa456731eaa85561450bb9b0d949fcfbc79",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W32",
+        "origin_week": "2026-W32",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W32",
+      "row_count": 632331,
+      "runtime_seconds": 237.18709540367126,
+      "targets": [
+        "2026-W33",
+        "2026-W34",
+        "2026-W35"
+      ],
+      "training_cutoff": "2026-W32",
+      "training_rows": 843108,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "c65738e0fa379804e2242a86264c0a395034eb9682ca27935c8424987965f660",
+        "predictions.parquet": "181111db11876a52223c09b50c82ef52a041dd3efd2a167e4e44a2729aa72c5a",
+        "spatial_residuals.csv": "da84076b6bfab3186d2f436aca390d265fc47fa6cb75292a84527b36a780a1a2"
+      },
+      "fit_sha256": "de548d4750a610215c9159ff8ff0525ddb20cc3530ea0d3f7292b18f0aadbb4a",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W33",
+        "origin_week": "2026-W33",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W33",
+      "row_count": 632331,
+      "runtime_seconds": 181.19577980041504,
+      "targets": [
+        "2026-W34",
+        "2026-W35",
+        "2026-W36"
+      ],
+      "training_cutoff": "2026-W33",
+      "training_rows": 853145,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "456ef1eb32c7953d3dd012b650fd051aefc11ff530dfdd79ecd0ed6c6f691d27",
+        "predictions.parquet": "1cb808bab8631a5d2e66969aa8f3646c07edf54051b8118514f58dd7a4429d40",
+        "spatial_residuals.csv": "ff4bd97988f4aa34a026cf1ca939a8afae3ccab74f00e016eec3c69b07d01082"
+      },
+      "fit_sha256": "07ec5b2e0b35cf30710242758da58333d9da9a0807fb659c78574629c0414a29",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W34",
+        "origin_week": "2026-W34",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W34",
+      "row_count": 632331,
+      "runtime_seconds": 236.7130582332611,
+      "targets": [
+        "2026-W35",
+        "2026-W36",
+        "2026-W37"
+      ],
+      "training_cutoff": "2026-W34",
+      "training_rows": 863182,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "c2e04ae25bd560b8bb9598b4cdbfb4c58c590c38bec4e1e8b03c0416a3ee8cc8",
+        "predictions.parquet": "8a87ae494968f2ec60d9d449dc19af5f482ec99934c96318b0395a19cebc5fca",
+        "spatial_residuals.csv": "a608ea7758b0b2b8b61b27bd7f24945aab2fed4a2758685b536587d7bdd93228"
+      },
+      "fit_sha256": "f027f29a7307aec48e8a5e1737b5b8326c12b36adb564d77a768010aa1928270",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W35",
+        "origin_week": "2026-W35",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W35",
+      "row_count": 632331,
+      "runtime_seconds": 250.0025327205658,
+      "targets": [
+        "2026-W36",
+        "2026-W37",
+        "2026-W38"
+      ],
+      "training_cutoff": "2026-W35",
+      "training_rows": 873219,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    },
+    {
+      "artifacts": {
+        "environment_errors.csv": "b9271866e998400884c24078613d9da2786e0383d477331cb9240365615deeb2",
+        "predictions.parquet": "bf56891732d6e3cb35b3733b73debd3aad109ebf6b1e44788e039f86fdd6dbb0",
+        "spatial_residuals.csv": "c3927a1fca518049c13ee3796289105f359316aa3a178bffcbfb75089c1aace8"
+      },
+      "fit_sha256": "0f0688a30d74c74b42236ab80e1946d1cd84b8c29631c78e1baf743f1981b3d7",
+      "history": {
+        "distance_placeholder_km": 5529.798445504082,
+        "history_constructor": "scripts/run_task3a_v2_audit.py::causal_front_descriptors",
+        "latest_history_cutoff": "2026-W36",
+        "origin_week": "2026-W36",
+        "post_origin_positive_sets_empty": true,
+        "recency_placeholder_weeks": 92.0
+      },
+      "input_identity": "d31b52e29fa026fa18b6de1423b734a86f236bf5d71f77fa194fe115e0c3816b",
+      "origin": "2026-W36",
+      "row_count": 632331,
+      "runtime_seconds": 232.147118806839,
+      "targets": [
+        "2026-W37",
+        "2026-W38",
+        "2026-W39"
+      ],
+      "training_cutoff": "2026-W36",
+      "training_rows": 883256,
+      "worker_sha256": "ee4f3cce73aca6e3e3fcccfe6c66bad106aefd0d79d083b8bba16ab215f2098d"
+    }
+  ],
+  "aggregate_checksums_on_atlas": {
+    "by_origin.csv": "fac1637c59e1760b556dbc34ed21828c34097e9be127776caeb4855db2c4c196",
+    "calibration_and_support.svg": "1c9ea5c93ddc6cf99ed5e9386792add0721918f4253de0d1ed9d8b83c8d6fee0",
+    "environment_error.csv": "e8afc19cf5cc0eed14b0c92f3714e75add8a49b8b3bfca9080fe439c31838728",
+    "environment_error_by_origin.csv": "729f470d754b1cd00a5cd11de99b6ca9f542922212e890404abde87d576f4f2c",
+    "extrapolation_environment_error.svg": "abd1ac2babf1b52695a7b2aaa780b7bc204a87246881b50cece10d1af856091c",
+    "frontier_loss.svg": "16a711f16d3421ceb1bd3a9536f13a4bd3736f46c90569ccfa5f5661404f2e36",
+    "loss_by_environmental_age.svg": "88af01919a7dad7fc84df61bf2c0f060ea396e13404a8589fba0d54b4cca3046",
+    "loss_by_forecast_horizon.svg": "d58892ce5198c6fa93876947e9196bebb5c6d382304419e48992f7f8805a38a3",
+    "numerical_screen.json": "4a3ea0c9c4dc7809dc7698479245ccd915bebf36451409017266ad4839413da8",
+    "paired.csv": "89ccda93b9ecc00098877e48ccab0bedbaddd66d807514c8eb33307b74e249fb",
+    "performance.csv": "a68c07ddc31e154f26d9e2a33ee643552e9dd97dee6755f34453470fed421510",
+    "proxy_age_horizon_heatmap.svg": "00b50d7e7b593b28f52dab3e2d912c50a61d26ce387cae6228491c4fda7ad3e2",
+    "residual_spatial.csv": "fc9f63d8c709e8aebd8ae26a33f16e414342347257d88edb2857ae08ccf0f3fb"
+  },
+  "published_aggregate_checksums": {
+    "results/performance.csv": "a68c07ddc31e154f26d9e2a33ee643552e9dd97dee6755f34453470fed421510",
+    "results/paired.csv": "89ccda93b9ecc00098877e48ccab0bedbaddd66d807514c8eb33307b74e249fb",
+    "results/environment_error.csv": "e8afc19cf5cc0eed14b0c92f3714e75add8a49b8b3bfca9080fe439c31838728",
+    "results/residual_spatial.csv": "fc9f63d8c709e8aebd8ae26a33f16e414342347257d88edb2857ae08ccf0f3fb",
+    "results/by_origin_summary.csv": "7fe646fec62310638c886a892b061986398a795dded3d8ca746095523fc4c6e8",
+    "figures/loss_by_environmental_age.svg": "88af01919a7dad7fc84df61bf2c0f060ea396e13404a8589fba0d54b4cca3046",
+    "figures/loss_by_forecast_horizon.svg": "d58892ce5198c6fa93876947e9196bebb5c6d382304419e48992f7f8805a38a3",
+    "figures/proxy_age_horizon_heatmap.svg": "00b50d7e7b593b28f52dab3e2d912c50a61d26ce387cae6228491c4fda7ad3e2",
+    "figures/calibration_and_support.svg": "1c9ea5c93ddc6cf99ed5e9386792add0721918f4253de0d1ed9d8b83c8d6fee0",
+    "figures/frontier_loss.svg": "16a711f16d3421ceb1bd3a9536f13a4bd3736f46c90569ccfa5f5661404f2e36",
+    "figures/extrapolation_environment_error.svg": "abd1ac2babf1b52695a7b2aaa780b7bc204a87246881b50cece10d1af856091c",
+    "results/numerical_screen.json": "105add6013c201707b4162accf9d1e0c350b1884b5462d39a90968b97fb027ec"
+  },
+  "slurm": [
+    {
+      "id": "21430066",
+      "name": "stgnn-latency-pilot",
+      "state": "COMPLETED",
+      "elapsed_seconds": "350",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430067",
+      "name": "stgnn-latency-input-audit",
+      "state": "COMPLETED",
+      "elapsed_seconds": "1067",
+      "cpus": "2",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_1",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "425",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_2",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "408",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_3",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "401",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_4",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "401",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_5",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "409",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_6",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "411",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_7",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "455",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_8",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "414",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_9",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "384",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_10",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "254",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_11",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "294",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_12",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "267",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_13",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "194",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_14",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "259",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_15",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "251",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_16",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "246",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_17",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "190",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_18",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "246",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_19",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "257",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430074_20",
+      "name": "envlag-panel",
+      "state": "COMPLETED",
+      "elapsed_seconds": "240",
+      "cpus": "8",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430078",
+      "name": "envlag-aggregate",
+      "state": "COMPLETED",
+      "elapsed_seconds": "417",
+      "cpus": "4",
+      "exit_code": "0:0"
+    },
+    {
+      "id": "21430096",
+      "name": "envlag-smoke",
+      "state": "FAILED",
+      "elapsed_seconds": "51",
+      "cpus": "2",
+      "exit_code": "1:0"
+    },
+    {
+      "id": "21430114",
+      "name": "envlag-smoke",
+      "state": "COMPLETED",
+      "elapsed_seconds": "52",
+      "cpus": "2",
+      "exit_code": "0:0"
+    }
+  ],
+  "slurm_elapsed_hours_sum": 2.317,
+  "predictions_count": 13278951,
+  "worker_completed_origins": 21,
+  "P7I_V4_legacy_parity_origins": 21,
+  "primary_model_refits": 0,
+  "environment_acquisition_jobs": 0,
+  "deployment_changes": 0,
+  "source_and_full_result_scope": "Raw source grids, row-level predictions and fitted coefficients are retained on Atlas. Checksums establish the worker input and output identities."
+}

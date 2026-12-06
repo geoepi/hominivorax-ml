@@ -42,7 +42,11 @@ immutable record under the release-controlled directory.
   identity, and evidence of availability by issue time. The runner checks
   geometry and canonical cell support. E0 copies that one legitimately
   available predictor state to all three horizons. The established E1
-  sensitivity uses the separate three-week T−3 to T−1 mean.
+  sensitivity uses the separate three-week T−3 to T−1 mean. Age beyond one
+  week remains outside the current operational contract. See the
+  [environmental latency evaluation](../../analysis/structured_a3_environmental_latency/evidence.md)
+  for the numerical results and the distinction between current holdings and
+  verified issue-time availability.
 - Under `observation_history`, record `cutoff_week`, `available_at_utc`,
   `canonical_nodes_sha256`, and a `classification` file record with path and
   hash. The classifier provides ISO weeks, assigned model node IDs and revised

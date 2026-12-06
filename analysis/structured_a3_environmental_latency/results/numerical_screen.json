@@ -1,0 +1,217 @@
+{
+  "chronological_origin_cohorts": {
+    "all": [
+      "2026-W16",
+      "2026-W17",
+      "2026-W18",
+      "2026-W19",
+      "2026-W20",
+      "2026-W21",
+      "2026-W22",
+      "2026-W23",
+      "2026-W24",
+      "2026-W25",
+      "2026-W26",
+      "2026-W27",
+      "2026-W28",
+      "2026-W29",
+      "2026-W30",
+      "2026-W31",
+      "2026-W32",
+      "2026-W33",
+      "2026-W34",
+      "2026-W35",
+      "2026-W36"
+    ],
+    "assessment": [
+      "2026-W28",
+      "2026-W29",
+      "2026-W30",
+      "2026-W31",
+      "2026-W32",
+      "2026-W33",
+      "2026-W34",
+      "2026-W35",
+      "2026-W36"
+    ],
+    "development": [
+      "2026-W16",
+      "2026-W17",
+      "2026-W18",
+      "2026-W19",
+      "2026-W20",
+      "2026-W21",
+      "2026-W22",
+      "2026-W23",
+      "2026-W24",
+      "2026-W25"
+    ]
+  },
+  "evidence": "SIMULATED_ENVIRONMENTAL_LATENCY",
+  "operational_age_cap_assigned": false,
+  "rows": 13278951,
+  "screening": [
+    {
+      "age": 1,
+      "all_horizons_both_references_pass": true,
+      "failed_bounds": [],
+      "proxy": "E0-DYNAMIC",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 2,
+      "all_horizons_both_references_pass": true,
+      "failed_bounds": [],
+      "proxy": "E0-DYNAMIC",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 3,
+      "all_horizons_both_references_pass": true,
+      "failed_bounds": [],
+      "proxy": "E0-DYNAMIC",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 4,
+      "all_horizons_both_references_pass": false,
+      "contiguous_numerical_age_cap": 3,
+      "failed_bounds": [
+        "extrapolative_share_increase"
+      ],
+      "proxy": "E0-DYNAMIC",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 1,
+      "all_horizons_both_references_pass": true,
+      "failed_bounds": [],
+      "proxy": "E1-DYNAMIC",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 2,
+      "all_horizons_both_references_pass": true,
+      "failed_bounds": [],
+      "proxy": "E1-DYNAMIC",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 3,
+      "all_horizons_both_references_pass": false,
+      "failed_bounds": [
+        "extrapolative_share_increase"
+      ],
+      "proxy": "E1-DYNAMIC",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 4,
+      "all_horizons_both_references_pass": false,
+      "contiguous_numerical_age_cap": 2,
+      "failed_bounds": [
+        "extrapolative_share_increase"
+      ],
+      "proxy": "E1-DYNAMIC",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 1,
+      "all_horizons_both_references_pass": true,
+      "failed_bounds": [],
+      "proxy": "E1W-A",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 2,
+      "all_horizons_both_references_pass": true,
+      "failed_bounds": [],
+      "proxy": "E1W-A",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 3,
+      "all_horizons_both_references_pass": false,
+      "failed_bounds": [
+        "extrapolative_share_increase"
+      ],
+      "proxy": "E1W-A",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 4,
+      "all_horizons_both_references_pass": false,
+      "contiguous_numerical_age_cap": 2,
+      "failed_bounds": [
+        "extrapolative_share_increase"
+      ],
+      "proxy": "E1W-A",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 1,
+      "all_horizons_both_references_pass": true,
+      "failed_bounds": [],
+      "proxy": "E1W-B",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 2,
+      "all_horizons_both_references_pass": true,
+      "failed_bounds": [],
+      "proxy": "E1W-B",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 3,
+      "all_horizons_both_references_pass": false,
+      "failed_bounds": [
+        "extrapolative_share_increase"
+      ],
+      "proxy": "E1W-B",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 4,
+      "all_horizons_both_references_pass": false,
+      "contiguous_numerical_age_cap": 2,
+      "failed_bounds": [
+        "extrapolative_share_increase"
+      ],
+      "proxy": "E1W-B",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 1,
+      "all_horizons_both_references_pass": true,
+      "failed_bounds": [],
+      "proxy": "E1W-C",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 2,
+      "all_horizons_both_references_pass": true,
+      "failed_bounds": [],
+      "proxy": "E1W-C",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 3,
+      "all_horizons_both_references_pass": true,
+      "failed_bounds": [],
+      "proxy": "E1W-C",
+      "tested_comparisons": 6
+    },
+    {
+      "age": 4,
+      "all_horizons_both_references_pass": false,
+      "contiguous_numerical_age_cap": 3,
+      "failed_bounds": [
+        "extrapolative_share_increase"
+      ],
+      "proxy": "E1W-C",
+      "tested_comparisons": 6
+    }
+  ],
+  "selection_pending_scientific_assessment": true
+}

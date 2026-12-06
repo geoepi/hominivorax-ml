@@ -1,0 +1,951 @@
+{
+  "products": {
+    "era5_mintemp": {
+      "current_2026_week_count": 46,
+      "surviving_product_creation_delay": {
+        "n": 46,
+        "min_days": 9.924398148148148,
+        "median_days": 80.37050925925926,
+        "max_days": 237.87038194444443
+      },
+      "daily_dates_by_recent_week": {
+        "2026-W46": [
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15"
+        ],
+        "2026-W47": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "2026-W48": [],
+        "2026-W49": []
+      },
+      "recent_weekly_status": {
+        "2026-W43": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-11T22:11:08+00:00",
+          "days_after_week_closed": 16.92439814814815,
+          "raster_sha256": "7774d312e5e4796e20450ccffc617ab29c3272e8eaa1375d1acc290378e2be8b",
+          "sidecar_sha256": "37e640470da648c03df34f4339d705f5071d51720c91a72cc063868cf39f50d0"
+        },
+        "2026-W44": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-11T22:11:08+00:00",
+          "days_after_week_closed": 9.924398148148148,
+          "raster_sha256": "d1d65dff69e4d9ae08c708353e0902f64feed819c56ac7cb4f8089089c2b30c7",
+          "sidecar_sha256": "cd2784b34cf50f8e99d3c1c2f4380a0c724415ef1e74ae74798aceac495995a6"
+        },
+        "2026-W45": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T16:55:00+00:00",
+          "days_after_week_closed": 25.70486111111111,
+          "raster_sha256": "55d9fa060709544624a72101a87ac0d1ff01592bbe4a185130eb78e5a2c77508",
+          "sidecar_sha256": "a8ee782eecdad5c956225a7a9c95b6bca5ec870700130fc8da18b981ea7e0c47"
+        },
+        "2026-W46": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T16:55:00+00:00",
+          "days_after_week_closed": 18.70486111111111,
+          "raster_sha256": "3b0c65655aac4d1a8a406468694d991abdc249cd9e1435b5ecf0433b47e28621",
+          "sidecar_sha256": "d2e70ef0334fb0712805833878d3d13f14f812d1af8287c321a6c8375c273a36"
+        }
+      },
+      "recent_daily_output_units": [
+        "degrees C"
+      ],
+      "weekly_statistic": "minimum"
+    },
+    "era5_soilmoist": {
+      "current_2026_week_count": 46,
+      "surviving_product_creation_delay": {
+        "n": 46,
+        "min_days": 9.925092592592593,
+        "median_days": 80.3704861111111,
+        "max_days": 237.87033564814814
+      },
+      "daily_dates_by_recent_week": {
+        "2026-W46": [
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15"
+        ],
+        "2026-W47": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "2026-W48": [],
+        "2026-W49": []
+      },
+      "recent_weekly_status": {
+        "2026-W43": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-11T22:12:07+00:00",
+          "days_after_week_closed": 16.92508101851852,
+          "raster_sha256": "b66d70c70beb0903ccdbe009d9e173179ee7040ca1390ecd7ff6051e66659190",
+          "sidecar_sha256": "7cbb99107a67d9227f0b19dd97d5336593de526b8f61f44e57020590c6b716be"
+        },
+        "2026-W44": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-11T22:12:08+00:00",
+          "days_after_week_closed": 9.925092592592593,
+          "raster_sha256": "3f0e1b23494ee6d9de56af63c50e2bf696892d3f85b3b9752e95d3e1c29485fd",
+          "sidecar_sha256": "7555e7e7ccccb645017e4fe8fe920f7d1754410918927301f8934fcb40c8c893"
+        },
+        "2026-W45": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T16:54:34+00:00",
+          "days_after_week_closed": 25.704560185185183,
+          "raster_sha256": "3c45e16a867f1ad17b853d8d51f74368d53105ab52d0688bc1dd49a419268b24",
+          "sidecar_sha256": "9eece43c9e7ec3efebc6f636d403ca7b44ed0e4538d7317e0bcb7830e57fb51a"
+        },
+        "2026-W46": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T16:54:34+00:00",
+          "days_after_week_closed": 18.704560185185183,
+          "raster_sha256": "dbda6de84111b7ddbdebbefdb5489d4b1be440ed7f3eab63b6299eda33358bed",
+          "sidecar_sha256": "42f21f640aae61349349c2597f6e46697259144c7a55f4f2ed1e11feaeed915e"
+        }
+      },
+      "recent_daily_output_units": [
+        "m3 m-3"
+      ],
+      "weekly_statistic": "mean"
+    },
+    "era5_lai_low": {
+      "current_2026_week_count": 46,
+      "surviving_product_creation_delay": {
+        "n": 46,
+        "min_days": 9.924930555555555,
+        "median_days": 80.37003472222223,
+        "max_days": 237.8698726851852
+      },
+      "daily_dates_by_recent_week": {
+        "2026-W46": [
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15"
+        ],
+        "2026-W47": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "2026-W48": [],
+        "2026-W49": []
+      },
+      "recent_weekly_status": {
+        "2026-W43": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-11T22:11:54+00:00",
+          "days_after_week_closed": 16.924930555555555,
+          "raster_sha256": "c97c8cd6d37343e0ba974c5215fb753e340bef6125afae2fe3233e1e0ce2cc1c",
+          "sidecar_sha256": "d172932728bf2a11b639e748c9dcb849d85ee190d15ebfb49ce79efc49e986e1"
+        },
+        "2026-W44": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-11T22:11:54+00:00",
+          "days_after_week_closed": 9.924930555555555,
+          "raster_sha256": "d81cefd5bb3fc8af4690974960232d414f25cb302a0ec72bb570f52c88dfb650",
+          "sidecar_sha256": "86aae123b7348c990a42b81f792e4f51c016559538956cfbd93051b97c320a0d"
+        },
+        "2026-W45": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T16:55:10+00:00",
+          "days_after_week_closed": 25.704976851851853,
+          "raster_sha256": "2cdd5370c1a4a8072fa533d72dd3a964745842a77aa39437da7d5f4dcae277a7",
+          "sidecar_sha256": "0bfc5fb9ff4fa7223453c6575e9aeff0ba808e90feb4f0cfc4ef20bf315d3b5c"
+        },
+        "2026-W46": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T16:55:11+00:00",
+          "days_after_week_closed": 18.704988425925926,
+          "raster_sha256": "ddf51ba2905203209529b01b91d727f52843e242ab8a2f06379d5c494962cc3e",
+          "sidecar_sha256": "cfb0edd9a92efef8c6c24f962aee6097b1c6572f04fb123219420592efb18576"
+        }
+      },
+      "recent_daily_output_units": [
+        "m2 m-2"
+      ],
+      "weekly_statistic": "mean"
+    },
+    "agera5_relhum_min": {
+      "current_2026_week_count": 46,
+      "surviving_product_creation_delay": {
+        "n": 46,
+        "min_days": 9.923449074074075,
+        "median_days": 80.421875,
+        "max_days": 237.92177083333334
+      },
+      "daily_dates_by_recent_week": {
+        "2026-W46": [
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15"
+        ],
+        "2026-W47": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "2026-W48": [],
+        "2026-W49": []
+      },
+      "recent_weekly_status": {
+        "2026-W43": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-11T22:09:45+00:00",
+          "days_after_week_closed": 16.9234375,
+          "raster_sha256": "8e78a1a904eee9cd055f2f65bb32ca733b799aa4f31f9802b6ec4d630d8fd728",
+          "sidecar_sha256": "60000914919d1e71e467f25b320f2317456ec5860805a480ee42d9f2474a721b"
+        },
+        "2026-W44": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-11T22:09:46+00:00",
+          "days_after_week_closed": 9.923449074074075,
+          "raster_sha256": "f6e1b0c206853ef743f8e7ed75982872d61347c4eb636305c3659fe0a4d68e86",
+          "sidecar_sha256": "0d8631c629f4de09f522885eea26f50aee5f30388219e32441e0d8890098e40f"
+        },
+        "2026-W45": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T16:48:25+00:00",
+          "days_after_week_closed": 25.70028935185185,
+          "raster_sha256": "ec7bc6cf8aabbd06327e6ffd4c998b3656c2a744a61d7a141b32b5e066fff5ea",
+          "sidecar_sha256": "01b6e15176b388364ddf6ebbace6fa4ac850c1885279e5d373595b91aa939525"
+        },
+        "2026-W46": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T16:48:25+00:00",
+          "days_after_week_closed": 18.70028935185185,
+          "raster_sha256": "31e028a02589d40c317abafa4d9cc235c62efedd38cdd91cb2b5ad5986c03b7e",
+          "sidecar_sha256": "c97119ff0d74779ca447a1de6baa120605cbbe4d7498aa72bc24806ee1085a1b"
+        }
+      },
+      "recent_daily_output_units": [
+        "percent"
+      ],
+      "weekly_statistic": "mean"
+    },
+    "era5land_tmean": {
+      "current_2026_week_count": 46,
+      "surviving_product_creation_delay": {
+        "n": 46,
+        "min_days": 10.075092592592593,
+        "median_days": 78.45280671296297,
+        "max_days": 235.95268518518517
+      },
+      "daily_dates_by_recent_week": {
+        "2026-W46": [
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15"
+        ],
+        "2026-W47": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "2026-W48": [],
+        "2026-W49": []
+      },
+      "recent_weekly_status": {
+        "2026-W43": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T01:48:07+00:00",
+          "days_after_week_closed": 17.075081018518517,
+          "raster_sha256": "048c4796e39382ea4461b59f7a2f98397e794fdf629856bc75a9b62a6241dc95",
+          "sidecar_sha256": "e75882268895bca8a1288518520dfa0edcc6d78871e5cf1b6e0eb07717b56f32"
+        },
+        "2026-W44": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T01:48:08+00:00",
+          "days_after_week_closed": 10.075092592592593,
+          "raster_sha256": "5b813fabb61cda714490ffe66969aa1efb6a14b19eb070e4ed22a1d6e3eeb3a7",
+          "sidecar_sha256": "fc462e804e9804f61a19b922d7e92207174beee160d786728ef2d1792563e1de"
+        },
+        "2026-W45": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T17:49:29+00:00",
+          "days_after_week_closed": 25.74269675925926,
+          "raster_sha256": "2327a49e0d9950810ed182fa59ee2fec844cf0c6e1da1568309814e8e0cac03a",
+          "sidecar_sha256": "9607547be5f46e630841c85a44af088741d04f3781ce8b98b2feb51bf5294b72"
+        },
+        "2026-W46": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T17:49:30+00:00",
+          "days_after_week_closed": 18.742708333333333,
+          "raster_sha256": "0ff50a114aaf2a46ccc64348c216ec90297e45fd804fc4cf29c13acd6e518f2b",
+          "sidecar_sha256": "3cb0c281df331bc0d1fd793169d937ef7306f75b52bc729d4535aeff87d4aa03"
+        }
+      },
+      "recent_daily_output_units": [
+        "degrees C"
+      ],
+      "weekly_statistic": "mean"
+    },
+    "era5land_soiltemp_l1_mean": {
+      "current_2026_week_count": 46,
+      "surviving_product_creation_delay": {
+        "n": 46,
+        "min_days": 10.077847222222223,
+        "median_days": 78.45634837962963,
+        "max_days": 235.95622685185185
+      },
+      "daily_dates_by_recent_week": {
+        "2026-W46": [
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15"
+        ],
+        "2026-W47": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "2026-W48": [],
+        "2026-W49": []
+      },
+      "recent_weekly_status": {
+        "2026-W43": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T01:52:06+00:00",
+          "days_after_week_closed": 17.07784722222222,
+          "raster_sha256": "dc7dee5c6c2cb761c2fed5e1635bbbb6d298b85e09d35bad2324f4d1e30bf073",
+          "sidecar_sha256": "ea6c0178540592e5e39c2ccce51c8616a52eda73b4a6f2564e11287cb34f1933"
+        },
+        "2026-W44": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T01:52:06+00:00",
+          "days_after_week_closed": 10.077847222222223,
+          "raster_sha256": "09535734ddc6e345d5ac7b6c8b22d018b74c47c01917d351e9940c3770b95869",
+          "sidecar_sha256": "fd2418217f70945e137cdaa6633ac0fdd50d1e647408bcd199f5a1c906e1b89f"
+        },
+        "2026-W45": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T17:53:43+00:00",
+          "days_after_week_closed": 25.745636574074073,
+          "raster_sha256": "a4e65b9f940c2c5a1b9da4036038117ac511eae6d2a46c4988686f9cd94c6e34",
+          "sidecar_sha256": "91aa7afe65a64cb79c67b21a1db8de9bcfbd0f1d027cb42a5487b5099f9bcb7c"
+        },
+        "2026-W46": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T17:53:43+00:00",
+          "days_after_week_closed": 18.745636574074073,
+          "raster_sha256": "ac57e7182b5a90ad07dd1e7ee12de9852675dbd153f8eff2d066827ad2f1ccba",
+          "sidecar_sha256": "c88ea08f7486fb05c7eb460d4147b20c46e3f48d208d9148ab23915f8cd9a0ee"
+        }
+      },
+      "recent_daily_output_units": [
+        "degrees C"
+      ],
+      "weekly_statistic": "mean"
+    },
+    "era5land_soiltemp_l2_mean": {
+      "current_2026_week_count": 46,
+      "surviving_product_creation_delay": {
+        "n": 46,
+        "min_days": 10.080601851851851,
+        "median_days": 78.45989583333333,
+        "max_days": 235.95978009259258
+      },
+      "daily_dates_by_recent_week": {
+        "2026-W46": [
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15"
+        ],
+        "2026-W47": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "2026-W48": [],
+        "2026-W49": []
+      },
+      "recent_weekly_status": {
+        "2026-W43": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T01:56:04+00:00",
+          "days_after_week_closed": 17.080601851851853,
+          "raster_sha256": "17999f1b7945207b56f4f36c8818c98338e6d1463238691969b22a334a406f07",
+          "sidecar_sha256": "27d4e8132a0c8de671c96e564a6e4fb959fafde52a60ea7385f33e2e9ed7e0d2"
+        },
+        "2026-W44": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T01:56:04+00:00",
+          "days_after_week_closed": 10.080601851851851,
+          "raster_sha256": "4cf2b59274b5b211ce94c251c19d8488fb89789a3784f2bf58c8f3d05547673e",
+          "sidecar_sha256": "713bc640f013ad1f9dcd86fd06c739cb21cc91c86b5ae6bc768b45af1ca1b2b1"
+        },
+        "2026-W45": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T17:57:57+00:00",
+          "days_after_week_closed": 25.74857638888889,
+          "raster_sha256": "c621b3c34d26769202b98f723bc8dbb80dfbb3182c495b1d451c1878664e3d28",
+          "sidecar_sha256": "60cac7223cd436284c94db57bd8f6413dafdb077471ecd78994b47bbc8db5b7e"
+        },
+        "2026-W46": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T17:57:57+00:00",
+          "days_after_week_closed": 18.74857638888889,
+          "raster_sha256": "0116fa550c9c19f6ce072714c8392c08c8ea6e08be50414804e06ee8f3f5878b",
+          "sidecar_sha256": "827426ca580f5feaa967443f2f6a4f1955720f2762bc44772853ed05a93fbd58"
+        }
+      },
+      "recent_daily_output_units": [
+        "degrees C"
+      ],
+      "weekly_statistic": "mean"
+    },
+    "era5land_soilwater_l1_mean": {
+      "current_2026_week_count": 46,
+      "surviving_product_creation_delay": {
+        "n": 46,
+        "min_days": 10.08337962962963,
+        "median_days": 78.46342013888889,
+        "max_days": 235.9632986111111
+      },
+      "daily_dates_by_recent_week": {
+        "2026-W46": [
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15"
+        ],
+        "2026-W47": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "2026-W48": [],
+        "2026-W49": []
+      },
+      "recent_weekly_status": {
+        "2026-W43": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T02:00:03+00:00",
+          "days_after_week_closed": 17.083368055555557,
+          "raster_sha256": "22fbd0f2a2236dcbd5f7c6a2db82a9c54c0f153c86821f5ab462033ffcaf1a4b",
+          "sidecar_sha256": "86986e8e74bc016897ca985a2eb193476c0095ae032fa49a6c45faa15e96b1ab"
+        },
+        "2026-W44": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T02:00:04+00:00",
+          "days_after_week_closed": 10.08337962962963,
+          "raster_sha256": "057f77cca2e4ef8a7e714582b0cdc26a3ccade3b9f6eeced62b1158cacd0737b",
+          "sidecar_sha256": "be7288f4945c614993a7aecc54aa814cb85148ff1ba41c4fe9a60614fedb14cb"
+        },
+        "2026-W45": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T18:02:08+00:00",
+          "days_after_week_closed": 25.75148148148148,
+          "raster_sha256": "8beda240568476ff3c36754585dbd2e8707d027e524c42c1d34929f71d0efb2d",
+          "sidecar_sha256": "434cdca8a4f88e7e6a17b24f4d4c0a5db1524b366d9ddb147fdd0b286bcbea1e"
+        },
+        "2026-W46": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T18:02:08+00:00",
+          "days_after_week_closed": 18.75148148148148,
+          "raster_sha256": "2bfc6e55bd0acb923f5177b5e2eceaa920ec4c747d3dafca9cba8396f0ec27f2",
+          "sidecar_sha256": "37a62c5d0836093ee4bca30bcc39d69ae780621d05c91348918be8b30e24b29b"
+        }
+      },
+      "recent_daily_output_units": [
+        "m3 m-3"
+      ],
+      "weekly_statistic": "mean"
+    },
+    "era5land_soilwater_l2_mean": {
+      "current_2026_week_count": 46,
+      "surviving_product_creation_delay": {
+        "n": 46,
+        "min_days": 10.086157407407407,
+        "median_days": 78.4669849537037,
+        "max_days": 235.96686342592594
+      },
+      "daily_dates_by_recent_week": {
+        "2026-W46": [
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15"
+        ],
+        "2026-W47": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "2026-W48": [],
+        "2026-W49": []
+      },
+      "recent_weekly_status": {
+        "2026-W43": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T02:04:03+00:00",
+          "days_after_week_closed": 17.086145833333333,
+          "raster_sha256": "01a1b76d959e05ef7835964d2c4ebbeb1f6deeeabfa586c3017e9b4170c3a722",
+          "sidecar_sha256": "e4ecd853f1d28e252b6482df03604da2a05cf42646e4189deb9fd902424eeb3d"
+        },
+        "2026-W44": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T02:04:04+00:00",
+          "days_after_week_closed": 10.086157407407407,
+          "raster_sha256": "020ef3fccf0f43c03ead8f73f3d68643ef0efd1f50c4f06be256ece4b23380f4",
+          "sidecar_sha256": "c0414dc230586d1b562689c69d37c0fbb4940d2eea12cc1749b74257f9c24480"
+        },
+        "2026-W45": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T18:06:16+00:00",
+          "days_after_week_closed": 25.75435185185185,
+          "raster_sha256": "6ae6adb4303efb7bc8a660024183620400644672e2644aaf3daf025dcf26eba7",
+          "sidecar_sha256": "008e65d125f34e9c63976eeced7e46371a507adc7d79e1f4ddb8f03952504825"
+        },
+        "2026-W46": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T18:06:16+00:00",
+          "days_after_week_closed": 18.75435185185185,
+          "raster_sha256": "12cf8be2ad4d9a273a86a45157b1974252cb7e912ee8899c0df11702ae382e2e",
+          "sidecar_sha256": "38eeccd4005011fab2b72e39203dc736b6f296d2fe5d9fd61e062ebf298cab95"
+        }
+      },
+      "recent_daily_output_units": [
+        "m3 m-3"
+      ],
+      "weekly_statistic": "mean"
+    },
+    "era5land_surface_pressure_mean": {
+      "current_2026_week_count": 46,
+      "surviving_product_creation_delay": {
+        "n": 46,
+        "min_days": 10.089050925925926,
+        "median_days": 78.47067708333333,
+        "max_days": 235.97056712962964
+      },
+      "daily_dates_by_recent_week": {
+        "2026-W46": [
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15"
+        ],
+        "2026-W47": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "2026-W48": [],
+        "2026-W49": []
+      },
+      "recent_weekly_status": {
+        "2026-W43": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T02:08:14+00:00",
+          "days_after_week_closed": 17.089050925925925,
+          "raster_sha256": "05e77f901aae0ada3db899507efa9c46d5c4a24fa10fb813b68493e7cce8f9f6",
+          "sidecar_sha256": "0ce8bb4f79688401fa1f22ef1433aa64a519469c1dfc7ee711997482b4017713"
+        },
+        "2026-W44": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T02:08:14+00:00",
+          "days_after_week_closed": 10.089050925925926,
+          "raster_sha256": "be1cb86204e37830023cae54d0e4c59384e0e0d54d4fd4f981c4975c1fdf69cc",
+          "sidecar_sha256": "2a7c5eea0299694282d4fbeab2fa7a7441dc4bd40ff4d3c7a97fbb09a895827e"
+        },
+        "2026-W45": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T18:10:33+00:00",
+          "days_after_week_closed": 25.757326388888888,
+          "raster_sha256": "90d677796fe3eab7aef483ce08e89bac69e0cd9d7c270b00108810b51b463344",
+          "sidecar_sha256": "bf643aff7e4bec0e2da1e7a7a8bb9be895a167ef3fe9cfc1b9bbbba8c42c1763"
+        },
+        "2026-W46": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T18:10:34+00:00",
+          "days_after_week_closed": 18.757337962962964,
+          "raster_sha256": "86c04022d21ef2c07876a9f6786c65ed7a9d25c436184a8eaa66ae6e6680fd48",
+          "sidecar_sha256": "3fa7a8d8bf9a3179a25270a9cce80f12f91cb4e335ec66cdaff4e68d06534f08"
+        }
+      },
+      "recent_daily_output_units": [
+        "kPa"
+      ],
+      "weekly_statistic": "mean"
+    },
+    "era5land_lai_high_mean": {
+      "current_2026_week_count": 46,
+      "surviving_product_creation_delay": {
+        "n": 46,
+        "min_days": 10.092326388888889,
+        "median_days": 78.47418981481482,
+        "max_days": 235.97407407407408
+      },
+      "daily_dates_by_recent_week": {
+        "2026-W46": [
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15"
+        ],
+        "2026-W47": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "2026-W48": [],
+        "2026-W49": []
+      },
+      "recent_weekly_status": {
+        "2026-W43": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T02:12:56+00:00",
+          "days_after_week_closed": 17.092314814814817,
+          "raster_sha256": "da9cea98fc829270f88b19e583810c4046ba3603581bce5870044da1fbc2b23d",
+          "sidecar_sha256": "33a9ae666394be9ba734c5b88fe391920dfa126b0b79b7680b1eb1aa4dfa292b"
+        },
+        "2026-W44": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T02:12:57+00:00",
+          "days_after_week_closed": 10.092326388888889,
+          "raster_sha256": "406355299a4e364aca62bf152a08726f53bc9b8438aa90a207fe6b2bdcd636ad",
+          "sidecar_sha256": "4512c6933071ca64eaaa935d81d7458113814552e03d22bf6e7130b6097ebefa"
+        },
+        "2026-W45": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T18:14:55+00:00",
+          "days_after_week_closed": 25.760358796296295,
+          "raster_sha256": "5fca7817c79f64b2411d24f8fd53ab26ec6e11cb2a3848ff6c713acaa3e74daa",
+          "sidecar_sha256": "edeb595ae8f56f4f84447ee1684f8db25fc3b59f952071da4aee49ec1a1ff7e6"
+        },
+        "2026-W46": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T18:14:56+00:00",
+          "days_after_week_closed": 18.76037037037037,
+          "raster_sha256": "74b8e5b5e34fd0dcf52e3172f1cda7d8a4def408d6e539ff76e3e1efdd00b9ee",
+          "sidecar_sha256": "81a65152deebbf3b9777785ac59e8fe0c5cbf278b6e9e73df798bbfb4a1ecc87"
+        }
+      },
+      "recent_daily_output_units": [
+        "m2 m-2"
+      ],
+      "weekly_statistic": "mean"
+    },
+    "era5land_lai_low_mean": {
+      "current_2026_week_count": 46,
+      "surviving_product_creation_delay": {
+        "n": 46,
+        "min_days": 10.095567129629629,
+        "median_days": 78.4777199074074,
+        "max_days": 235.97760416666668
+      },
+      "daily_dates_by_recent_week": {
+        "2026-W46": [
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15"
+        ],
+        "2026-W47": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "2026-W48": [],
+        "2026-W49": []
+      },
+      "recent_weekly_status": {
+        "2026-W43": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T02:17:36+00:00",
+          "days_after_week_closed": 17.095555555555556,
+          "raster_sha256": "8607e354009ed002d24723e6a903d9e2a498c460a3e701fb849dac449a73e21f",
+          "sidecar_sha256": "e78ba8ef3c841d986f26962d6cc13332be6b72a4c8b3d2daaa99c84e4fafd740"
+        },
+        "2026-W44": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-11-12T02:17:37+00:00",
+          "days_after_week_closed": 10.095567129629629,
+          "raster_sha256": "6389c8bf2facd7e2238752b37b443eff485f6a0b48b3369a50cc9f83979b904e",
+          "sidecar_sha256": "d3579b7d3ffbe4126ce6a854d193950f72b4beadc31d4d8369b2d7fd00bbf921"
+        },
+        "2026-W45": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T18:19:18+00:00",
+          "days_after_week_closed": 25.763402777777777,
+          "raster_sha256": "01bdc033b85793cf4c9aa83e1fde063c59d87a38cd74d38f29ca041cc329f2d5",
+          "sidecar_sha256": "315f4d35033107450c3b7bfc1fc1b5e16f8418e009f86193e88f0e48f789adae"
+        },
+        "2026-W46": {
+          "currently_complete": true,
+          "weekly_sidecar_created_utc": "2026-12-04T18:19:18+00:00",
+          "days_after_week_closed": 18.763402777777777,
+          "raster_sha256": "0449d13792bc375ad0ae44402a2a5b1de7358c4d4301dc859be4e963caa15a48",
+          "sidecar_sha256": "341498991d0b33a18dadcbf15960fa40902edcf41fc63d17a0aebda734e1151f"
+        }
+      },
+      "recent_daily_output_units": [
+        "m2 m-2"
+      ],
+      "weekly_statistic": "mean"
+    }
+  },
+  "current_common_week_count_2026": 46,
+  "latest_current_common_week": "2026-W46",
+  "latest_current_common_creation": "2026-12-04T18:19:18+00:00",
+  "surviving_common_product_creation_delay": {
+    "n": 46,
+    "min_days": 10.095567129629629,
+    "median_days": 80.421875,
+    "max_days": 237.92177083333334
+  },
+  "surviving_common_creation_delay_weeks": {
+    "2026-W01": 237.922,
+    "2026-W02": 230.922,
+    "2026-W03": 223.922,
+    "2026-W04": 216.922,
+    "2026-W05": 209.922,
+    "2026-W06": 202.922,
+    "2026-W07": 195.922,
+    "2026-W08": 188.922,
+    "2026-W09": 181.922,
+    "2026-W10": 174.922,
+    "2026-W11": 167.922,
+    "2026-W12": 160.922,
+    "2026-W13": 153.922,
+    "2026-W14": 146.922,
+    "2026-W15": 139.922,
+    "2026-W16": 132.922,
+    "2026-W17": 125.922,
+    "2026-W18": 118.922,
+    "2026-W19": 111.922,
+    "2026-W20": 104.922,
+    "2026-W21": 97.922,
+    "2026-W22": 90.922,
+    "2026-W23": 83.922,
+    "2026-W24": 76.922,
+    "2026-W25": 69.922,
+    "2026-W26": 62.922,
+    "2026-W27": 55.922,
+    "2026-W28": 48.922,
+    "2026-W29": 42.778,
+    "2026-W30": 35.778,
+    "2026-W31": 73.716,
+    "2026-W32": 66.716,
+    "2026-W33": 59.716,
+    "2026-W34": 52.716,
+    "2026-W35": 45.716,
+    "2026-W36": 38.716,
+    "2026-W37": 31.716,
+    "2026-W38": 24.716,
+    "2026-W39": 17.716,
+    "2026-W40": 38.096,
+    "2026-W41": 31.096,
+    "2026-W42": 24.096,
+    "2026-W43": 17.096,
+    "2026-W44": 10.096,
+    "2026-W45": 25.763,
+    "2026-W46": 18.763
+  },
+  "portfolio_runs": [
+    {
+      "manifest_sha256": "c1c2c5d6c8cc45de6197aa54606422caae604f8c118883fe1db8793afecb899b",
+      "run_id": "20260831T181051Z_portfolio",
+      "started_at": "2026-08-31 18:10:52 UTC",
+      "completed_at": "2026-08-31 19:04:49 UTC",
+      "status": "success",
+      "requested_through": "2026-07-26",
+      "effective_requested_end": "2026-07-26",
+      "common_daily_end": "2026-07-26",
+      "incremental_work_start": "2026-07-26",
+      "incremental_work_end": "2026-07-26",
+      "incremental_complete_iso_week_count": 0,
+      "cumulative_complete_iso_week_count": 238
+    },
+    {
+      "manifest_sha256": "50ca8f949ab15223651c75d09b82b7e17e0adfd2249b2ec16723e202b9631d75",
+      "run_id": "20261015T163459Z_portfolio",
+      "started_at": "2026-10-15 16:35:00 UTC",
+      "completed_at": "2026-10-15 17:39:06 UTC",
+      "status": "success",
+      "requested_through": "latest-common",
+      "effective_requested_end": "2026-10-01",
+      "common_daily_end": "2026-10-01",
+      "incremental_work_start": "2026-10-01",
+      "incremental_work_end": "2026-10-01",
+      "incremental_complete_iso_week_count": 0,
+      "cumulative_complete_iso_week_count": 247
+    },
+    {
+      "manifest_sha256": "5e58675c13bd73d0c24d75e3c42522654d55ab1e05a40357799d4e7ee004f320",
+      "run_id": "20261112T013707Z_portfolio",
+      "started_at": "2026-11-12 01:37:08 UTC",
+      "completed_at": "2026-11-12 02:48:23 UTC",
+      "status": "success",
+      "requested_through": "2026-11-03",
+      "effective_requested_end": "2026-11-03",
+      "common_daily_end": "2026-11-03",
+      "incremental_work_start": "2026-11-03",
+      "incremental_work_end": "2026-11-03",
+      "incremental_complete_iso_week_count": 0,
+      "cumulative_complete_iso_week_count": 252
+    },
+    {
+      "manifest_sha256": "f05554802b28c5d9747e22b5833ca86994f6119bbaab155d00e025071e85b781",
+      "run_id": "20261204T164058Z_portfolio",
+      "started_at": "2026-12-04 16:40:59 UTC",
+      "completed_at": "2026-12-04 16:56:26 UTC",
+      "status": "cancelled",
+      "requested_through": "2026-11-21",
+      "effective_requested_end": "2026-11-21",
+      "common_daily_end": "2026-11-21",
+      "incremental_work_start": "2026-11-04",
+      "incremental_work_end": "2026-11-21",
+      "incremental_complete_iso_week_count": 1,
+      "cumulative_complete_iso_week_count": 254
+    },
+    {
+      "manifest_sha256": "1146847bb3b68695a5e1c9c8b9f1e7bf6ca2554acb5ce6b855faa61c3bc3aa06",
+      "run_id": "20261204T170024Z_portfolio",
+      "started_at": "2026-12-04 17:00:25 UTC",
+      "completed_at": "2026-12-04 18:54:31 UTC",
+      "status": "success",
+      "requested_through": "2026-11-21",
+      "effective_requested_end": "2026-11-21",
+      "common_daily_end": "2026-11-21",
+      "incremental_work_start": "2026-11-04",
+      "incremental_work_end": "2026-11-21",
+      "incremental_complete_iso_week_count": 1,
+      "cumulative_complete_iso_week_count": 254
+    }
+  ],
+  "provider_or_acquisition_timestamp_fields_found": {},
+  "recent_portfolio_scheduler_records": [
+    "21422109|cds_soil|COMPLETED|00:13:34",
+    "21422110|cds_mint|COMPLETED|00:13:59",
+    "21422111|cds_lai_low|COMPLETED|00:14:07",
+    "21422112|cds_relhum_min|COMPLETED|00:07:24",
+    "21422113|cds_era5land_daily_mean_full|FAILED|00:00:31",
+    "21422114|cds_portfolio_era5_mintemp_2026_aggregate|CANCELLED|00:00:00",
+    "21422115|cds_portfolio_era5_soilmoist_2026_aggregate|CANCELLED|00:00:00",
+    "21422116|cds_portfolio_era5_lai_low_2026_aggregate|CANCELLED|00:00:00",
+    "21422117|cds_portfolio_agera5_relhum_min_2026_aggregate|CANCELLED|00:00:00",
+    "21422118|cds_portfolio_era5land_2026_aggregate|CANCELLED|00:00:00",
+    "21422119|cds_portfolio_validate|CANCELLED|00:00:00",
+    "21422142|cds_soil|COMPLETED|00:05:38",
+    "21422143|cds_mint|COMPLETED|00:05:23",
+    "21422144|cds_lai_low|COMPLETED|00:05:40",
+    "21422146|cds_relhum_min|COMPLETED|00:05:34",
+    "21422147|cds_era5land_daily_mean_full|COMPLETED|00:43:41",
+    "21422148|cds_portfolio_era5_mintemp_2026_aggregate|COMPLETED|00:04:13",
+    "21422149|cds_portfolio_era5_soilmoist_2026_aggregate|COMPLETED|00:04:14",
+    "21422150|cds_portfolio_era5_lai_low_2026_aggregate|COMPLETED|00:04:01",
+    "21422151|cds_portfolio_agera5_relhum_min_2026_aggregate|COMPLETED|00:04:04",
+    "21422152|cds_portfolio_era5land_2026_aggregate|COMPLETED|00:34:58",
+    "21422153|cds_portfolio_validate|COMPLETED|00:35:09"
+  ],
+  "retained_production_receipts": [],
+  "diagnostic_issues": {
+    "2026-W49": {
+      "physical_common_week": "2026-W46",
+      "hypothetical_age": 3,
+      "hypothetical_extrapolations": [
+        4,
+        5,
+        6
+      ],
+      "has_production_issue_receipt": false
+    },
+    "2026-W50": {
+      "physical_common_week": "2026-W46",
+      "hypothetical_age": 4,
+      "hypothetical_extrapolations": [
+        5,
+        6,
+        7
+      ],
+      "has_production_issue_receipt": false
+    }
+  },
+  "production_selector_sha256": "bcaa0493d446d73ac774970f3545dd177e351b29619412e597f6c66887f20c4d",
+  "provenance_note": "Lag from end of observation week to latest surviving sidecar creation. Reprocessing/backfill can change it. No file mtime is used. Run records describe local stages; they do not establish first provider release or hash-bound as-issued eligibility."
+}

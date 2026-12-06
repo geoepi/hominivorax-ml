@@ -1,0 +1,109 @@
+{
+  "time_basis": "TZ=UTC for sacct client; array and batch records excluded",
+  "run": "20261204T170024Z_portfolio",
+  "endpoint_policy": "explicit",
+  "requested_end": "2026-11-21",
+  "portfolio_started_at": "2026-12-04 17:00:25 UTC",
+  "portfolio_completed_at": "2026-12-04 18:54:31 UTC",
+  "scheduler_records": [
+    {
+      "stage": "source",
+      "product_group": "era5_soilmoist__2026",
+      "job_id": "21422142",
+      "start": "2026-12-04T17:00:28",
+      "end": "2026-12-04T17:06:06",
+      "state": "COMPLETED",
+      "elapsed": "00:05:38"
+    },
+    {
+      "stage": "source",
+      "product_group": "era5_mintemp__2026",
+      "job_id": "21422143",
+      "start": "2026-12-04T17:00:30",
+      "end": "2026-12-04T17:05:53",
+      "state": "COMPLETED",
+      "elapsed": "00:05:23"
+    },
+    {
+      "stage": "source",
+      "product_group": "era5_lai_low__2026",
+      "job_id": "21422144",
+      "start": "2026-12-04T17:00:30",
+      "end": "2026-12-04T17:06:10",
+      "state": "COMPLETED",
+      "elapsed": "00:05:40"
+    },
+    {
+      "stage": "source",
+      "product_group": "agera5_relhum_min__2026",
+      "job_id": "21422146",
+      "start": "2026-12-04T17:00:33",
+      "end": "2026-12-04T17:06:07",
+      "state": "COMPLETED",
+      "elapsed": "00:05:34"
+    },
+    {
+      "stage": "source",
+      "product_group": "era5land_daily_mean_utc06__2026",
+      "job_id": "21422147",
+      "start": "2026-12-04T17:00:38",
+      "end": "2026-12-04T17:44:19",
+      "state": "COMPLETED",
+      "elapsed": "00:43:41"
+    },
+    {
+      "stage": "weekly",
+      "product_group": "era5_mintemp__2026",
+      "job_id": "21422148",
+      "start": "2026-12-04T17:44:21",
+      "end": "2026-12-04T17:48:34",
+      "state": "COMPLETED",
+      "elapsed": "00:04:13"
+    },
+    {
+      "stage": "weekly",
+      "product_group": "era5_soilmoist__2026",
+      "job_id": "21422149",
+      "start": "2026-12-04T17:44:21",
+      "end": "2026-12-04T17:48:35",
+      "state": "COMPLETED",
+      "elapsed": "00:04:14"
+    },
+    {
+      "stage": "weekly",
+      "product_group": "era5_lai_low__2026",
+      "job_id": "21422150",
+      "start": "2026-12-04T17:44:21",
+      "end": "2026-12-04T17:48:22",
+      "state": "COMPLETED",
+      "elapsed": "00:04:01"
+    },
+    {
+      "stage": "weekly",
+      "product_group": "agera5_relhum_min__2026",
+      "job_id": "21422151",
+      "start": "2026-12-04T17:44:21",
+      "end": "2026-12-04T17:48:25",
+      "state": "COMPLETED",
+      "elapsed": "00:04:04"
+    },
+    {
+      "stage": "weekly",
+      "product_group": "era5land_daily_mean_utc06__2026",
+      "job_id": "21422152",
+      "start": "2026-12-04T17:44:21",
+      "end": "2026-12-04T18:19:19",
+      "state": "COMPLETED",
+      "elapsed": "00:34:58"
+    },
+    {
+      "stage": "validation",
+      "product_group": "portfolio",
+      "job_id": "21422153",
+      "start": "2026-12-04T18:19:23",
+      "end": "2026-12-04T18:54:32",
+      "state": "COMPLETED",
+      "elapsed": "00:35:09"
+    }
+  ]
+}
