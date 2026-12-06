@@ -66,7 +66,7 @@ def main(root):
         else:
             require(keys.equals(paired_keys),"Unpaired scenario records")
         for (origin,h), group in f.groupby(["origin","horizon"],sort=True):
-            origin_rows.extend(summary_rows(group,{"origin":origin,"proxy":proxy,"age":age,"horizon":h},False))
+            origin_rows.extend(summary_rows(group,{"origin":origin,"proxy":proxy,"age":age,"horizon":h},True))
         for cohort, origins in COHORTS.items():
             for h in (1,2,3):
                 group=f[f["origin"].isin(origins) & f["horizon"].eq(h)]
