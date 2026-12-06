@@ -139,73 +139,8 @@ def main(root):
     render = Path(__file__).with_name("render_figures.R").resolve()
     subprocess.run(["bash", "-lc", 'source hpc/env_r.sh && Rscript --vanilla "$1" "$2"',
                     "render_figures", str(render), str(results.resolve())], cwd=repo, check=True)
-    p5a.write_json(results/"artifact_hashes.json",{path.name:p5a.sha256_file(path) for path in sorted(results.iterdir())})
-
-
-def figures(out,table,paired,env):
-    def save(fig,name):
-        fig.tight_layout()
-        fig.savefig(out/f"{name}.svg",metadata={"Date":None})
-        plt.close(fig)
-
-    assessed=table[(table["cohort"]=="assessment") & (table["proxy"]!="REALIZED_ENV")]
-    whole=assessed[assessed["stratum_type"]=="all"]
-    fig,axes=plt.subplots(1,3,figsize=(11,3.5),sharey=True)
-    for h,ax in zip((1,2,3),axes):
-        for proxy,color in COLORS.items():
-            x=whole[(whole["horizon"]==h)&(whole["proxy"]==proxy)].sort_values("age")
-            ax.plot(x["age"],x["joint_nll"],"o-",color=color,label=proxy)
-        ax.set(title=f"Horizon {h}",xlabel="Environmental age (weeks)",xticks=[1,2,3,4])
-    axes[0].set_ylabel("Joint hurdle NLL")
-    axes[-1].legend(fontsize=7)
-    save(fig,"loss_by_environmental_age")
-    fig,axes=plt.subplots(1,4,figsize=(13,3.7),sharey=True)
-    for age,ax in zip((1,2,3,4),axes):
-        for proxy,color in COLORS.items():
-            x=whole[(whole["age"]==age)&(whole["proxy"]==proxy)].sort_values("horizon")
-            ax.plot(x["horizon"],x["joint_nll"],"o-",color=color,label=proxy)
-        ax.set(title=f"Age {age} weeks",xlabel="Forecast horizon (weeks)",xticks=[1,2,3])
-    axes[0].set_ylabel("Joint hurdle NLL")
-    axes[-1].legend(fontsize=7)
-    save(fig,"loss_by_forecast_horizon")
-    change=paired[(paired["cohort"]=="assessment")&(paired["reference"]=="E0-DYNAMIC")]
-    pivot=change.pivot(index="proxy",columns=["age","horizon"],values="joint_nll_estimate")
-    fig,ax=plt.subplots(figsize=(10,3.3))
-    limit=max(abs(pivot.to_numpy()).max(),.001)
-    im=ax.imshow(pivot,aspect="auto",cmap="RdBu_r",vmin=-limit,vmax=limit)
-    ax.set(xticks=np.arange(len(pivot.columns)),xticklabels=[f"d{d} h{h}" for d,h in pivot.columns],
-           yticks=np.arange(len(pivot.index)),yticklabels=pivot.index,title="Paired mean joint NLL change from legacy E0")
-    fig.colorbar(im,ax=ax)
-    save(fig,"proxy_age_horizon_heatmap")
-    fig,axes=plt.subplots(1,2,figsize=(9,3.7))
-    for proxy,color in COLORS.items():
-        x=whole[(whole["horizon"]==3)&(whole["proxy"]==proxy)].sort_values("age")
-        for ax,field,label in zip(axes,["calibration_intercept","extrapolative_share"],
-                                 ["Calibration intercept","Extrapolative share"]):
-            ax.plot(x["age"],x[field],"o-",color=color,label=proxy)
-            ax.set(xlabel="Environmental age at h = 3",ylabel=label,xticks=[1,2,3,4])
-    axes[-1].legend(fontsize=7)
-    save(fig,"calibration_and_support")
-    fig,axes=plt.subplots(1,3,figsize=(11,3.7),sharey=True)
-    frontier=assessed[(assessed["stratum_type"]=="frontier")&(assessed["stratum"]=="False")]
-    for h,ax in zip((1,2,3),axes):
-        for proxy,color in COLORS.items():
-            x=frontier[(frontier["horizon"]==h)&(frontier["proxy"]==proxy)].sort_values("age")
-            ax.plot(x["age"],x["joint_nll"],"o-",color=color,label=proxy)
-        ax.set(title=f"Horizon {h}",xlabel="Environmental age (weeks)",xticks=[1,2,3,4])
-    axes[0].set_ylabel("Previously unoccupied cells, joint NLL")
-    axes[-1].legend(fontsize=7)
-    save(fig,"frontier_loss")
-    names=list(env["predictor"].unique())
-    fig,axes=plt.subplots(3,4,figsize=(13,8))
-    for name,ax in zip(names,axes.flat):
-        for proxy,color in COLORS.items():
-            x=env[(env["predictor"]==name)&(env["proxy"]==proxy)].groupby("extrapolation")["rmse"].mean()
-            ax.plot(x.index,x.values,"o-",lw=1,ms=2,color=color,label=proxy)
-        ax.set(title=name,xticks=range(2,8),xlabel="Extrapolation (weeks)",ylabel="RMSE in predictor units")
-        ax.title.set_fontsize(9)
-    axes.flat[-1].legend(fontsize=6)
-    save(fig,"extrapolation_environment_error")
+    p5a.write_json(results/"artifact_hashes.json",{path.name:p5a.sha256_file(path) for path in sorted(results.iterdir()) if path.name != "artifact_hashes.json"})
+    results.rename(final)
 
 
 if __name__=="__main__":
