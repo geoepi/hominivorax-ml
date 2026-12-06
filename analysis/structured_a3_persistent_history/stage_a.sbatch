@@ -10,3 +10,6 @@ python=/project/disease_ecology/STGNN-python-venv/bin/python
 export PYTHONPATH="$repo/scripts"
 "$python" -B -m unittest discover -s analysis/p6_production_hardening/scripts -p 'test_p6*py' -v
 "$python" -B analysis/structured_a3_persistent_history/stage_a.py "$out"
+
+Rscript analysis/structured_a3_persistent_history/render_stage_a.R "$out" \
+    analysis/p7c_figure_refinement/results/boundaries/study_states_wgs84.csv "$out/figures"

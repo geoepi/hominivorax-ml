@@ -199,6 +199,23 @@ def historical_context(out, classified, fit, nodes, mask):
     return record(historical)
 
 
+def legacy_replay():
+    base = ATLAS / "operational/structured-a3-2026w46"
+    config_path = base / "p6-replay.json"
+    config, _ = shadow.production.load_config(config_path)
+    shadow.production.verify_referenced_hashes(config)
+    fit = shadow.production.resolve_fitted(SimpleNamespace(config=config_path), config)
+    inputs = config["issue_inputs"]
+    readiness, bundle = p6.prepare(fit, "2026-W47", inputs["receipts_root"], inputs["environmental_root"], True)
+    require(bundle is not None, f"Legacy regression fixture failed: {readiness['blockers']}")
+    new, _ = p6.predict(fit, readiness, bundle)
+    old_path = base / "w47-replay/predictions.parquet"
+    old = pd.read_parquet(old_path)
+    require(len(new) == len(old) == 30111, "Legacy fixture has wrong row count")
+    pd.testing.assert_frame_equal(new, old[new.columns], check_exact=True)
+    return {"classification": "HISTORICAL_REPLAY_COMPATIBILITY", "rows": len(new),
+            "exact_prediction_parity": True, "reference": record(old_path)}
+
 def execute(out):
     before = frozen_identities()
     manifest = read(RUN / "shadow_manifest.json")
@@ -300,7 +317,7 @@ def execute(out):
         "elapsed_registration_lead_hours": {target: hours(reg_time, target) for target in targets},
         "exact_registered_predictor_sha256": report["predictor_sha256"],
         "registered_forecast_max_absolute_errors": errors, "predictive_rows_per_scenario": len(baseline),
-        "historical_fitted_identity": historical, "focal_contract": record(REGION), "p4_thresholds": bounds,
+        "legacy_replay": legacy_replay(), "historical_fitted_identity": historical, "focal_contract": record(REGION), "p4_thresholds": bounds,
         "targets": targets, "scenarios": scenarios,
     }
     (out / "stage-a.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
