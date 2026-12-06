@@ -17,7 +17,7 @@ stopifnot(
   identical(a3_extent_cells(nodes, A3_EXTENTS$US_MEXICO_BORDER_CORRIDOR$bbox), 1:3),
   identical(a3_extent_cells(nodes, A3_EXTENTS$MEXICO_TEXAS_BORDER_CORRIDOR$bbox), 2:3)
 )
-raster <- terra::rast(nrow = 2, ncol = 2, xmin = -107, xmax = -105, ymin = 30, ymax = 32, crs = "EPSG:4326")
+raster <- terra::rast(nrow = 2, ncol = 2, xmin = -107, xmax = -105, ymin = 30, ymax = 32, crs = "EPSG:3857")
 geometry <- a3_cell_geometry(raster, c(1L, 4L))
 stopifnot(isTRUE(all.equal(unname(sf::st_coordinates(sf::st_centroid(geometry))), terra::xyFromCell(raster, c(1L, 4L)))))
 frame <- sf::st_sf(week = rep(c("2026-W45", "2026-W46"), each = 2),
@@ -36,4 +36,3 @@ transformation <- a3_fill_scale("Count", 4, 0.01)$trans
 values <- c(0, 0.01, 0.1, 1, 4)
 stopifnot(isTRUE(all.equal(values, transformation$inverse(transformation$transform(values)))))
 message("Cartographic style, extent, scale, geometry and layer checks passed")
-

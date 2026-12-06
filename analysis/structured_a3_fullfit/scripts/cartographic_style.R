@@ -124,4 +124,3 @@ a3_sha256 <- function(path) {
   }
   hash
 }
-

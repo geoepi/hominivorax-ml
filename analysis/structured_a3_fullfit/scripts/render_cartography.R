@@ -198,7 +198,7 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
       rel <- paste0(stem, ".", format)
       dest <- file.path(staging, rel)
       dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
-      device <- if (format == "pdf") grDevices::cairo_pdf else grDevices::png
+      device <- if (format == "pdf") grDevices::cairo_pdf else "png"
       ggplot2::ggsave(dest, plot, device = device, width = size[1], height = size[2], dpi = 200, bg = "white")
       record(rel, type, view, metric, ws, upper, transform, inputs, size)
     }
@@ -255,7 +255,7 @@ render_cartography <- function(input_root, output_root, boundary_root, require_m
             if (kind == "weekly") {
               frame_path <- file.path(animation_frames, sprintf("frame_%02d.png", match(ws, latest)))
               ggplot2::ggsave(frame_path, plot, width = size[1], height = size[2], dpi = 96,
-                              type = "cairo", bg = "white")
+                              bg = "white")
             }
           }
         }
@@ -352,4 +352,3 @@ render_cartography(
   option("--input-root"), option("--output-root"), option("--boundary-root", A3_BOUNDARY_ROOT),
   require_master = !("--before-finalize" %in% args)
 )
-
