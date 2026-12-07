@@ -1,0 +1,30 @@
+{
+  "policy_provenance": "LATEST_AUTHENTICATED_HISTORY_SUPPORTED",
+  "policy_shadow": "HISTORY_PROXY_EVIDENCE_INSUFFICIENT",
+  "H1": "H1_PERSISTENT_HISTORY_NOT_SUPPORTED",
+  "H2": "H2_NOT_SUPPORTED",
+  "H3-A": "H3_NOT_SUPPORTED",
+  "H3-B": "H3_NOT_SUPPORTED",
+  "H3-C": "H3_NOT_SUPPORTED",
+  "development_locked_h3": "H3-C",
+  "prespecified_cells_passing": {
+    "H0": 2,
+    "H1": 0,
+    "H2": 0,
+    "H3-A": 0,
+    "H3-B": 4,
+    "H3-C": 0
+  },
+  "qualified_shadow_envelope": [],
+  "earlier_fit_cells_passing": 0,
+  "assessment_blocks_per_horizon": 9,
+  "archived_origins": 21,
+  "main_prediction_rows": 25293240,
+  "earlier_fit_prediction_rows": 2167992,
+  "archived_comparison": "DEVELOPMENT_INFORMED_ARCHIVED_COMPARISON",
+  "archive_latency": "SIMULATED_OBSERVATION_HISTORY_LATENCY",
+  "w50_target_outcomes_used": false,
+  "original_w50_unchanged": true,
+  "production_unchanged": true,
+  "manifest_sha256": "ff07840488a82b94a63bafefbc0c121d3937673f09809038002e860db9f9ad53"
+}
