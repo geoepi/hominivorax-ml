@@ -1,0 +1,125 @@
+{
+  "classification": "SIMULATED_OBSERVATION_HISTORY_LATENCY",
+  "validated_origin_count": 21,
+  "scored_rows": 8431080,
+  "worker_wall_seconds_sum": 13275.99649865739,
+  "archived_aggregate": {
+    "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/archive-stage-b-v1/evaluation-manifest.json",
+    "sha256": "9fb68a44a53f0f433913921d87c5155f38f6966993a5ee492a8099b54ae3c9ae"
+  },
+  "study_inputs": {
+    "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/archive-stage-b-v1/inputs.json",
+    "sha256": "62a4b61eddc1fab0cee61206b0c6722fa0a714c5b038a1f751e56cdd965a63f5"
+  },
+  "analysis_tables": {
+    "screen": 20,
+    "metrics": 420,
+    "paired": 280
+  },
+  "preparation": "21431292",
+  "origins": "21431293",
+  "aggregation": "21431305",
+  "atlas_aggregate_figures": [
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/archive-stage-b-v1/figures/01-joint-nll-vs-age.png",
+      "sha256": "304a4e92e092b93eccee7b6166f3237fcd6c709df4d8f8c403cca8ab330044b2"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/archive-stage-b-v1/figures/02a-calibration-vs-age.png",
+      "sha256": "79d76b57b46dac33c87c5f40e33bf786847472ad61dfd5208002fb730fa469e3"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/archive-stage-b-v1/figures/02b-expected-error-vs-age.png",
+      "sha256": "aff4828e30369db9cdff4d0b6516254af5dacc98555c174bb67dd2eae7d058c5"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/archive-stage-b-v1/figures/03-paired-loss-by-horizon.png",
+      "sha256": "545e1980456e748c0417e65b2a2dedf4b04bed5cb224ce80a76b1cdc2ecd3892"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/archive-stage-b-v1/figures/04-support-by-age.png",
+      "sha256": "ca67d6ccfed155a17285099a55666241c8926c63d6a1d4dfae1402dbc3192830"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/archive-stage-b-v1/figures/05-frontier-brier.png",
+      "sha256": "36df83602ae38b60f0ae2c03b7d904e84a660d62f32c5ea84a7390a4d236c424"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/archive-stage-b-v1/figures/06-dual-latency-loss.png",
+      "sha256": "85e3e37aaa775804a0c09372a0b14532f85dc8ad5d0cbb0ffcc9c82129be1b2f"
+    }
+  ],
+  "verified_production_release_sha": "a5f1312b60b3c07347255a84193b504c2c3fa5f1",
+  "protected": {
+    "W46 fit": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_refresh_2026w46_20261203/fullfit_products/model/fullfit_a3_model.json",
+      "sha256": "6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8"
+    },
+    "selector": {
+      "path": "/project/disease_ecology/STGNN-production-config/atlas-production.yaml",
+      "sha256": "bcaa0493d446d73ac774970f3545dd177e351b29619412e597f6c66887f20c4d"
+    },
+    "P6 config": {
+      "path": "/project/disease_ecology/STGNN-output/operational/structured-a3-2026w46/p6.json",
+      "sha256": "5e8928dcd629a31e89285f253313e7d76ae5afd35b54c87fc0cfbb6e1409ca2b"
+    },
+    "deployment manifest": {
+      "path": "/project/disease_ecology/STGNN-output/operational/structured-a3-2026w46/deployment_manifest.yaml",
+      "sha256": "c6f821cd858ac516c78259209353e6a5f02fa8324e4c526235d50a2d45871343"
+    },
+    "rollback selector": {
+      "path": "/project/disease_ecology/STGNN-production-config/rollback/structured-a3-before-w46/selector.yaml",
+      "sha256": "f51038b5fe553f1281418d7ed2c9f1060ca8fe32957708c80bbc7332b89b1e3d"
+    },
+    "rollback deployment manifest": {
+      "path": "/project/disease_ecology/STGNN-production-config/rollback/structured-a3-before-w46/deployment_manifest.yaml",
+      "sha256": "0eb09ffe304a929edb0f4d0018b8a0a9eac661fe1b93f95f54be12af10f8a46d"
+    },
+    "w16_model": {
+      "path": "/project/disease_ecology/STGNN/analysis/structured_a3_evaluation/results/final_a3_model.json",
+      "sha256": "8a6a0a32a1a1e56f810b6aa1eafec5207dc3ac8d45cdf2270999f9721f080d1e"
+    },
+    "w16_manifest": {
+      "path": "/project/disease_ecology/STGNN/analysis/structured_a3_evaluation/results/frozen_a3_evaluation_manifest.json",
+      "sha256": "9d7bc7b9ce41263064104aa933e75771b2b918ed853e4e34145db83c3a2c8f61"
+    },
+    "w29_model": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_fullfit/model/fullfit_a3_model.json",
+      "sha256": "1cb694f4323ac2d05d973b5631539bd4e3a95ed3ffe3a7405a9e35c6b377092e"
+    },
+    "w44_model": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_refresh_2026w44/fullfit_products/model/fullfit_a3_model.json",
+      "sha256": "b1a66a65efbb9a65f6a4c966044d2f87576ee7e6a1d1a294c0fb1855f684f53b"
+    },
+    "w44_csv_manifest": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_refresh_2026w44/fullfit_products/structured_a3_fullfit_output_manifest.csv",
+      "sha256": "52205515e55e42de2ede04259913aac5bb2093fe8b7a5ff98fd41fc4824e73d7"
+    }
+  },
+  "aggregate_products": [
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/aggregate-review-v1/archived-origin-inventory.json",
+      "sha256": "882559f8659e7e60dc610141d43dedff2c6aabf1465d520511a15a4e98526853"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/aggregate-review-v1/assessment-metrics.csv",
+      "sha256": "c3523280ff11859b6af93687b4f70e640a8644b73a2a31b1896ab0553a428a0f"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/aggregate-review-v1/assessment-paired.csv",
+      "sha256": "e5a9f6eb468feac29af00abec5f5e0e2b831efed6bbefc3fccd75aa420eb8a12"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/aggregate-review-v1/assessment-screen.csv",
+      "sha256": "a908529381b007447b2199d1aba99b41dfca169d9f5b0ddc841201adb82e6d24"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/aggregate-review-v1/assessment-spatial-moran.csv",
+      "sha256": "1d93f198396484dc6e54381993ffde886044bb3f28e931c99512d3f4ffa94f26"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/aggregate-review-v1/slurm-completion.csv",
+      "sha256": "9465b22321be8e08f92d1461be0355420f48f4d4029a163c86dfa2c76ab1837b"
+    }
+  ]
+}
