@@ -1,0 +1,21 @@
+{
+  "stage_a": "H1_DIAGNOSTIC_MECHANISM_SUPPORTED",
+  "stage_b": "H1_PERSISTENT_HISTORY_NOT_SUPPORTED",
+  "evidence_classification": "SIMULATED_OBSERVATION_HISTORY_LATENCY",
+  "formal_assessment_origins": 9,
+  "complete_archived_origins": 21,
+  "scored_node_horizon_rows": 8431080,
+  "assessment_cells_passed": 0,
+  "assessment_cells_total": 20,
+  "assessment_failure_counts": {
+    "calibration_intercept": 20,
+    "expected_count_mae": 18,
+    "conditional_count_mae": 18,
+    "joint_nll_upper_bound": 0
+  },
+  "eligible_h1_shadow_cells": [],
+  "h1_shadow_eligible": false,
+  "w50_outcomes_examined": false,
+  "changed_production_model_or_proxy": false,
+  "review_manifest_sha256": "72c6e4b980a83340cbff2bc872d36b2cd832ebe369a3114983e7f4877dc157ae"
+}

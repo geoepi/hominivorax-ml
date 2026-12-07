@@ -1,0 +1,30 @@
+{
+  "stage_a_disposition": "H1_DIAGNOSTIC_MECHANISM_SUPPORTED",
+  "classification": "W50_DEVELOPMENT_INFORMED_HISTORY_SENSITIVITY",
+  "stage_a_artifact_manifest": {
+    "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/w50-stage-a-v2/artifact-manifest.json",
+    "sha256": "45c3ef6a5920c85d9a4a5fc54524bca38e7405945133758f2a48de355e31bac1"
+  },
+  "stage_a_validation": {
+    "path": "/project/disease_ecology/STGNN-output/structured_a3_persistent_history/w50-stage-a-v2/stage-a.json",
+    "sha256": "52ebae63789013dda6e14ef53dd4070170f4b6979ff17c9f90972e861c962c9e"
+  },
+  "jobs": {
+    "scenarios": 21431273,
+    "validation": 21431284,
+    "figures": 21431289
+  },
+  "registered_rows_compared": 20074,
+  "legacy_rows_exact": 30111,
+  "sensitivity_cases": 8,
+  "target_weeks": [
+    "2026-W51",
+    "2026-W52"
+  ],
+  "target_outcomes_used": false,
+  "extrapolative_share_reduction_percentage_points": [
+    80.124,
+    72.701
+  ],
+  "sae_review": "Both locked support gates met at both horizons; all-six-column signed contribution audit and focal spatial variation confirmed. Exact replay parity and figure verification complete. Proceed to archived simulation only."
+}
