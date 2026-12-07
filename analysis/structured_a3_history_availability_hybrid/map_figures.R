@@ -58,10 +58,13 @@ for (region in c("MEXICO_TEXAS_BORDER_CORRIDOR","US_MEXICO_BORDER_CORRIDOR")) {
          paste0(prefix,"-expected-count-differences"))
 }
 totals <- read.csv(file.path(study,"regional-totals.csv"))
+totals$region <- factor(totals$region, levels = c("MEXICO_TEXAS_BORDER_CORRIDOR","US_MEXICO_BORDER_CORRIDOR"),
+                        labels = c("Mexico–Texas corridor","U.S.–Mexico corridor"))
 output(ggplot(totals, aes(cutoff, expected_detections, group = strategy, colour = strategy)) +
          geom_line(linewidth = .65) + geom_point(size = 2) +
          facet_grid(region ~ target_week, scales = "free_y") +
-         a3_map_theme() + labs(x = "Observation cutoff", y = "Expected recorded detections",
+         a3_map_theme() + theme(axis.title = element_text(size = 10)) +
+         labs(x = "Observation cutoff", y = "Expected recorded detections", colour = "Strategy",
           title = "Regional expected detections under alternative detection histories",
           subtitle = qualifier, caption = "W49 is a partial source week."),"regional-totals")
 contrib <- subset(read.csv(file.path(stage,"w50-comparison.csv")), region == "border corridor")
