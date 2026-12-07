@@ -1,0 +1,190 @@
+{
+  "source": {
+    "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-v1/stage-a.json",
+    "sha256": "1d8c50a237063cbe3aa58810cae3cb6235b86c2b62fc8756b300f589c5ec306d"
+  },
+  "classification": "W50_DEVELOPMENT_INFORMED_HISTORY_SENSITIVITY",
+  "availability": {
+    "classification_available_at_utc": "2026-12-06T17:23:47.047423Z",
+    "coverage_status": "SOURCE_SNAPSHOT_ONLY_REPORTING_COVERAGE_UNCERTIFIED",
+    "duplicate_disposition": "ACCEPTED_EXACT_DUPLICATE_CORRECTION",
+    "input_policy": "LATEST_AUTHENTICATED_RECORDED_HISTORY_V1",
+    "latest_calendar_week_elapsed_through_last_record": "2026-W48",
+    "latest_observation_date": "2026-12-03",
+    "latest_observed_week": "2026-W49",
+    "latest_verified_reporting_complete_week": null,
+    "partial_observed_calendar_week": true,
+    "reporting_limitations": "Provisional accepted W46 causal cutoff. Later recorded detections are excluded; calendar weeks are not certified reporting-complete.",
+    "source_available_at_utc": "2026-12-05T20:57:51.685609+00:00"
+  },
+  "interventions": {
+    "H2": "DIAGNOSTIC_SEMANTICS_VERIFIED",
+    "H3-A": "DIAGNOSTIC_LINK_SEMANTICS_VERIFIED_RESEARCH_ONLY",
+    "H3-B": "DIAGNOSTIC_LINK_SEMANTICS_VERIFIED_RESEARCH_ONLY",
+    "H3-C": "DIAGNOSTIC_LINK_SEMANTICS_VERIFIED_RESEARCH_ONLY",
+    "latest_history_H0": "DIAGNOSTIC_HISTORY_WINDOW_RECOVERED"
+  },
+  "protected": [
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_shadow_forecasts/v1/runs/prospective/2026-W50/20261206T212527866867Z/shadow_forecast.parquet",
+      "sha256": "bc7e30fee5cf6d0ee35cb427ae62d35c7e23dbc5bc138aaf620e78d051e0ffbe"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_shadow_forecasts/v1/runs/prospective/2026-W50/20261206T212527866867Z/shadow_manifest.json",
+      "sha256": "a6062e92f851fab2768368422f182474d7517d5940a46835def97274ad867e1d"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_shadow_forecasts/v1/registry/prospective/2026-W50/registered.json",
+      "sha256": "9801d626de0c926d19d66920f542291bc6feddf883fe02d94a5487056198d588"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_shadow_forecasts/v1/receipts/history/2026W50-w46.json",
+      "sha256": "a47dc280054684a18da67a017db882ccb0b360f10ade922b1be4332a28973b62"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-production-config/atlas-production.yaml",
+      "sha256": "bcaa0493d446d73ac774970f3545dd177e351b29619412e597f6c66887f20c4d"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/source/analysis/p7c_figure_refinement/results/boundaries/study_states_wgs84.csv",
+      "sha256": "0b790b82fb7373fec51d9dc6a1a41658ff52dc8ed0852e323085120b8f5542f9"
+    }
+  ],
+  "model": {
+    "code_git_sha": "bc73d6944788b4e181ee5c8b1166805a466ab0b7",
+    "config_sha256": "5e8928dcd629a31e89285f253313e7d76ae5afd35b54c87fc0cfbb6e1409ca2b",
+    "instance_manifest_sha256": "cb47793c154abc20594745f143aa3b5448c40287d6e4d85b2ddb29c22df1917f",
+    "model_id": "STRUCTURED_A3_2026W46",
+    "model_sha256": "6ab6ddcfa626185673c9aa09a374948c1f7c58628f04432238f39db7dc578fe8",
+    "model_training_end": "2026-W46",
+    "selector_sha256": "bcaa0493d446d73ac774970f3545dd177e351b29619412e597f6c66887f20c4d",
+    "support_sha256": "75aae4501bcd0274ace0c1fc2c93bc96477ca6c4b9aef52f9d7d5bfdd72e4ec0"
+  },
+  "clock": {
+    "nominal_issue_timestamp_utc": "2026-12-07T00:00:00Z",
+    "forecast_generation_started_at_utc": "2026-12-06T21:25:27.866867Z",
+    "input_information_cutoff_utc": "2026-12-06T21:25:27.866867Z",
+    "registered_at_utc": "2026-12-06T21:28:10.727163Z",
+    "environment_available_at_utc": "2026-12-06T18:26:03.625648Z",
+    "input_commitment": {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_shadow_forecasts/v1/registry/prospective/2026-W50/commitments/20261206T212511380237Z.json",
+      "sha256": "9b78e07dc3387c76417319522b7b04c7228889d84fd81e011628f336689bbd17"
+    },
+    "target_week_starts_utc": {
+      "2026-W51": "2026-12-14T00:00:00Z",
+      "2026-W52": "2026-12-21T00:00:00Z"
+    }
+  },
+  "registered_rows_verified": 20074,
+  "legacy_replay": {
+    "classification": "HISTORICAL_REPLAY_COMPATIBILITY",
+    "exact_prediction_parity": true,
+    "reference": {
+      "path": "/project/disease_ecology/STGNN-output/operational/structured-a3-2026w46/w47-replay/predictions.parquet",
+      "sha256": "7c1ae188ccb3490a1c39d67579d5b7458e3184fa1427a04ad8dc57e405468141"
+    },
+    "rows": 30111
+  },
+  "w51_w52_outcomes_accessed": false,
+  "figures": [
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-cartography-v2/figures/history-contributions.png",
+      "sha256": "512ac26ad249425cdf8bd16c83d18b9f44e517b99fcb08ff5d3d4410cad6177c"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-cartography-v2/figures/mexico-texas-2026-W51-expected_count.png",
+      "sha256": "4a899738a4c6671f7ffa9792f779870198ebedf7cedf71148c9880d9137022f7"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-cartography-v2/figures/mexico-texas-2026-W51-p_occurrence.png",
+      "sha256": "f829221970b4d65057dd8f2332cd15a54d14bf3d1432392d9bbacc2b114487fb"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-cartography-v2/figures/mexico-texas-2026-W52-expected_count.png",
+      "sha256": "f041a0eaacb1d4611fc3e6f2ff12e39a250ec3d85597442a2d96686628c44adc"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-cartography-v2/figures/mexico-texas-2026-W52-p_occurrence.png",
+      "sha256": "07b6e6e660c3b36fe878abc97a41241e22aeea88f6cd210eb95f4329dab9a252"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-cartography-v2/figures/mexico-texas-expected-count-differences.png",
+      "sha256": "b29e247df2a9ec5be96db3bd33a513c34e045429b2a1771cd1bf828e2de1d25f"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-cartography-v2/figures/regional-totals.png",
+      "sha256": "5a7019c5877d797e2dbf9f7991924baa244979ce8f1e6ee603432a7dc9356e85"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-cartography-v2/figures/us-mexico-2026-W51-expected_count.png",
+      "sha256": "24b7e089a939000c309acd00eca18c6860177e34f7246ee807f5f44d1f4229de"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-cartography-v2/figures/us-mexico-2026-W51-p_occurrence.png",
+      "sha256": "6fc01516b7c939ed669769a9b285165a7fd67550b5cb6c339f52b0ce16b2da8b"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-cartography-v2/figures/us-mexico-2026-W52-expected_count.png",
+      "sha256": "04d4e96f9bd62f2976a1bc7cff300d304bb46d11b5a481676ae9854c9c5a1823"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-cartography-v2/figures/us-mexico-2026-W52-p_occurrence.png",
+      "sha256": "9b8bd7efce39f58a379eae1255616cd09080ef06509d2000d458716fd8e51ee8"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-cartography-v2/figures/us-mexico-expected-count-differences.png",
+      "sha256": "db5ceca62cc12f3fbeab86d572963d8182a02318d76456a7be44586534615b24"
+    }
+  ],
+  "extents": {
+    "MEXICO_TEXAS_BORDER_CORRIDOR": {
+      "bbox": [
+        -107.5,
+        -96,
+        24,
+        33
+      ],
+      "cells": 1689
+    },
+    "US_MEXICO_BORDER_CORRIDOR": {
+      "bbox": [
+        -118,
+        -96,
+        24,
+        35
+      ],
+      "cells": 3232
+    }
+  },
+  "aggregate_products": [
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-aggregate-v1/w50-comparison.csv",
+      "sha256": "53059be27d6614815472db68e10e315a8c5757023ba40ce374220f21f5b9e2c2"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-aggregate-v1/w50-window-overlap.csv",
+      "sha256": "45a709b321852b08abd8b9d0519f8a4ae60ce4e8999fe63fb5a18820d6c0d86c"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-aggregate-v1/w50-h3-endpoint-support.csv",
+      "sha256": "84bcc132eba1c568f0ed79bb622d8a85f9c2841fbc97cb4f86d33543e19eb1ab"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-aggregate-v1/historical-focal-reference.csv",
+      "sha256": "033bd17e5fcbc0477342447f59aaa4854ee08ef97d052153c2290c76b810c04b"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-aggregate-v1/w50-range-violations.csv",
+      "sha256": "ced7a398e4616bcdfae0f27c9f1638faf69720165d4a15dd26ced1c6ef783b7c"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-aggregate-v1/regional-totals.csv",
+      "sha256": "2d7d10e7baafdfe77098cce3dbff792100e86f23d74a44505ee906960b9e68b8"
+    },
+    {
+      "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/w50-aggregate-v1/figure-manifest.csv",
+      "sha256": "f40ea355b0093ce939d68ef94b32886f59aab673911ccb1d3454fb438385ccf7"
+    }
+  ],
+  "scale_bar_warning": "WGS84 distances vary across the broad map frames."
+}

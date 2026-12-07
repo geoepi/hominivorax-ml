@@ -36,3 +36,24 @@ H3 schedule. The gates authorized the locked archived comparison. Figure
 preparation uses the restored canonical footprints and six-stop W44
 palette. Both the Mexico–Texas and expanded U.S.–Mexico border extents are
 reported, with no observation-point overlays.
+
+## Cartography and timing
+
+The Mexico–Texas frame uses WGS84 bounds −107.5 to −96° longitude and
+24 to 33° latitude and retains exactly 1,689 cells. The expanded
+U.S.–Mexico frame uses −118 to −96° longitude and 24 to 35° latitude
+and includes 3,232 cells. Each frame uses the native raster footprints
+and an identical scale for each metric across strategies and target
+weeks. The expanded W46 H0 focal totals were 13.70 and 13.25 expected
+detections for W51 and W52. With partial W49 the figures were 191.98
+and 143.11. The WGS84 scale bars are approximate across the broad
+frames. The plotted H3-B scenario illustrates the four-week half-life
+and was chosen for display before archived assessment.
+
+The immutable registration records input commitment at
+2026-12-06 21:25:11 UTC, forecast generation at 21:25:27 UTC and
+registration at 21:28:10 UTC. The nominal issue was December 7 00:00 UTC.
+The future targets began December 14 and 21 at 00:00 UTC. The diagnostic
+retained the original information cutoff. See the
+[W50 evidence manifest](results/w50/w50-evidence-manifest.json) and the
+[regional totals](results/w50/regional-totals.csv).

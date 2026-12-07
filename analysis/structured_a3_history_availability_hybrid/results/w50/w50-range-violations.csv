@@ -1,0 +1,1153 @@
+strategy,cutoff,horizon,target_week,region,cells,feature,outside_fitted_range
+H0,2026-W46,1,2026-W51,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,1,2026-W51,domain,10037,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,1,2026-W51,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,1,2026-W51,domain,10037,any_prior_positive_available,0.0
+H0,2026-W46,1,2026-W51,domain,10037,prev4_positive_available,1.0
+H0,2026-W46,1,2026-W51,domain,10037,detection_within_50km_ever_available,0.0
+H0,2026-W46,1,2026-W51,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,1,2026-W51,Mexico,3124,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,1,2026-W51,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,1,2026-W51,Mexico,3124,any_prior_positive_available,0.0
+H0,2026-W46,1,2026-W51,Mexico,3124,prev4_positive_available,1.0
+H0,2026-W46,1,2026-W51,Mexico,3124,detection_within_50km_ever_available,0.0
+H0,2026-W46,1,2026-W51,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,1,2026-W51,United States,6913,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,1,2026-W51,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,1,2026-W51,United States,6913,any_prior_positive_available,0.0
+H0,2026-W46,1,2026-W51,United States,6913,prev4_positive_available,1.0
+H0,2026-W46,1,2026-W51,United States,6913,detection_within_50km_ever_available,0.0
+H0,2026-W46,1,2026-W51,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,1,2026-W51,Texas,1096,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,1,2026-W51,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,1,2026-W51,Texas,1096,any_prior_positive_available,0.0
+H0,2026-W46,1,2026-W51,Texas,1096,prev4_positive_available,1.0
+H0,2026-W46,1,2026-W51,Texas,1096,detection_within_50km_ever_available,0.0
+H0,2026-W46,1,2026-W51,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,1,2026-W51,border corridor,1689,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,1,2026-W51,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,1,2026-W51,border corridor,1689,any_prior_positive_available,0.0
+H0,2026-W46,1,2026-W51,border corridor,1689,prev4_positive_available,1.0
+H0,2026-W46,1,2026-W51,border corridor,1689,detection_within_50km_ever_available,0.0
+H0,2026-W46,1,2026-W51,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,1,2026-W51,previously occupied,2166,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,1,2026-W51,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,1,2026-W51,previously occupied,2166,any_prior_positive_available,0.0
+H0,2026-W46,1,2026-W51,previously occupied,2166,prev4_positive_available,1.0
+H0,2026-W46,1,2026-W51,previously occupied,2166,detection_within_50km_ever_available,0.0
+H0,2026-W46,1,2026-W51,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,1,2026-W51,previously unoccupied,7871,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,1,2026-W51,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,1,2026-W51,previously unoccupied,7871,any_prior_positive_available,0.0
+H0,2026-W46,1,2026-W51,previously unoccupied,7871,prev4_positive_available,1.0
+H0,2026-W46,1,2026-W51,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H0,2026-W46,1,2026-W51,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,1,2026-W51,frontier,1510,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,1,2026-W51,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,1,2026-W51,frontier,1510,any_prior_positive_available,0.0
+H0,2026-W46,1,2026-W51,frontier,1510,prev4_positive_available,1.0
+H0,2026-W46,1,2026-W51,frontier,1510,detection_within_50km_ever_available,0.0
+H0,2026-W46,2,2026-W52,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,2,2026-W52,domain,10037,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,2,2026-W52,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,2,2026-W52,domain,10037,any_prior_positive_available,0.0
+H0,2026-W46,2,2026-W52,domain,10037,prev4_positive_available,1.0
+H0,2026-W46,2,2026-W52,domain,10037,detection_within_50km_ever_available,0.0
+H0,2026-W46,2,2026-W52,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,2,2026-W52,Mexico,3124,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,2,2026-W52,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,2,2026-W52,Mexico,3124,any_prior_positive_available,0.0
+H0,2026-W46,2,2026-W52,Mexico,3124,prev4_positive_available,1.0
+H0,2026-W46,2,2026-W52,Mexico,3124,detection_within_50km_ever_available,0.0
+H0,2026-W46,2,2026-W52,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,2,2026-W52,United States,6913,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,2,2026-W52,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,2,2026-W52,United States,6913,any_prior_positive_available,0.0
+H0,2026-W46,2,2026-W52,United States,6913,prev4_positive_available,1.0
+H0,2026-W46,2,2026-W52,United States,6913,detection_within_50km_ever_available,0.0
+H0,2026-W46,2,2026-W52,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,2,2026-W52,Texas,1096,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,2,2026-W52,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,2,2026-W52,Texas,1096,any_prior_positive_available,0.0
+H0,2026-W46,2,2026-W52,Texas,1096,prev4_positive_available,1.0
+H0,2026-W46,2,2026-W52,Texas,1096,detection_within_50km_ever_available,0.0
+H0,2026-W46,2,2026-W52,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,2,2026-W52,border corridor,1689,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,2,2026-W52,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,2,2026-W52,border corridor,1689,any_prior_positive_available,0.0
+H0,2026-W46,2,2026-W52,border corridor,1689,prev4_positive_available,1.0
+H0,2026-W46,2,2026-W52,border corridor,1689,detection_within_50km_ever_available,0.0
+H0,2026-W46,2,2026-W52,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,2,2026-W52,previously occupied,2166,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,2,2026-W52,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,2,2026-W52,previously occupied,2166,any_prior_positive_available,0.0
+H0,2026-W46,2,2026-W52,previously occupied,2166,prev4_positive_available,1.0
+H0,2026-W46,2,2026-W52,previously occupied,2166,detection_within_50km_ever_available,0.0
+H0,2026-W46,2,2026-W52,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,2,2026-W52,previously unoccupied,7871,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,2,2026-W52,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,2,2026-W52,previously unoccupied,7871,any_prior_positive_available,0.0
+H0,2026-W46,2,2026-W52,previously unoccupied,7871,prev4_positive_available,1.0
+H0,2026-W46,2,2026-W52,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H0,2026-W46,2,2026-W52,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W46,2,2026-W52,frontier,1510,distance_to_prev4_positive_log1p,1.0
+H0,2026-W46,2,2026-W52,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W46,2,2026-W52,frontier,1510,any_prior_positive_available,0.0
+H0,2026-W46,2,2026-W52,frontier,1510,prev4_positive_available,1.0
+H0,2026-W46,2,2026-W52,frontier,1510,detection_within_50km_ever_available,0.0
+H1,2026-W46,1,2026-W51,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,domain,10037,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,1,2026-W51,domain,10037,any_prior_positive_available,0.0
+H1,2026-W46,1,2026-W51,domain,10037,prev4_positive_available,0.0
+H1,2026-W46,1,2026-W51,domain,10037,detection_within_50km_ever_available,0.0
+H1,2026-W46,1,2026-W51,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,1,2026-W51,Mexico,3124,any_prior_positive_available,0.0
+H1,2026-W46,1,2026-W51,Mexico,3124,prev4_positive_available,0.0
+H1,2026-W46,1,2026-W51,Mexico,3124,detection_within_50km_ever_available,0.0
+H1,2026-W46,1,2026-W51,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,United States,6913,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,1,2026-W51,United States,6913,any_prior_positive_available,0.0
+H1,2026-W46,1,2026-W51,United States,6913,prev4_positive_available,0.0
+H1,2026-W46,1,2026-W51,United States,6913,detection_within_50km_ever_available,0.0
+H1,2026-W46,1,2026-W51,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,1,2026-W51,Texas,1096,any_prior_positive_available,0.0
+H1,2026-W46,1,2026-W51,Texas,1096,prev4_positive_available,0.0
+H1,2026-W46,1,2026-W51,Texas,1096,detection_within_50km_ever_available,0.0
+H1,2026-W46,1,2026-W51,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,1,2026-W51,border corridor,1689,any_prior_positive_available,0.0
+H1,2026-W46,1,2026-W51,border corridor,1689,prev4_positive_available,0.0
+H1,2026-W46,1,2026-W51,border corridor,1689,detection_within_50km_ever_available,0.0
+H1,2026-W46,1,2026-W51,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,1,2026-W51,previously occupied,2166,any_prior_positive_available,0.0
+H1,2026-W46,1,2026-W51,previously occupied,2166,prev4_positive_available,0.0
+H1,2026-W46,1,2026-W51,previously occupied,2166,detection_within_50km_ever_available,0.0
+H1,2026-W46,1,2026-W51,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,1,2026-W51,previously unoccupied,7871,any_prior_positive_available,0.0
+H1,2026-W46,1,2026-W51,previously unoccupied,7871,prev4_positive_available,0.0
+H1,2026-W46,1,2026-W51,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H1,2026-W46,1,2026-W51,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,1,2026-W51,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,1,2026-W51,frontier,1510,any_prior_positive_available,0.0
+H1,2026-W46,1,2026-W51,frontier,1510,prev4_positive_available,0.0
+H1,2026-W46,1,2026-W51,frontier,1510,detection_within_50km_ever_available,0.0
+H1,2026-W46,2,2026-W52,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,domain,10037,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,2,2026-W52,domain,10037,any_prior_positive_available,0.0
+H1,2026-W46,2,2026-W52,domain,10037,prev4_positive_available,0.0
+H1,2026-W46,2,2026-W52,domain,10037,detection_within_50km_ever_available,0.0
+H1,2026-W46,2,2026-W52,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,2,2026-W52,Mexico,3124,any_prior_positive_available,0.0
+H1,2026-W46,2,2026-W52,Mexico,3124,prev4_positive_available,0.0
+H1,2026-W46,2,2026-W52,Mexico,3124,detection_within_50km_ever_available,0.0
+H1,2026-W46,2,2026-W52,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,United States,6913,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,2,2026-W52,United States,6913,any_prior_positive_available,0.0
+H1,2026-W46,2,2026-W52,United States,6913,prev4_positive_available,0.0
+H1,2026-W46,2,2026-W52,United States,6913,detection_within_50km_ever_available,0.0
+H1,2026-W46,2,2026-W52,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,2,2026-W52,Texas,1096,any_prior_positive_available,0.0
+H1,2026-W46,2,2026-W52,Texas,1096,prev4_positive_available,0.0
+H1,2026-W46,2,2026-W52,Texas,1096,detection_within_50km_ever_available,0.0
+H1,2026-W46,2,2026-W52,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,2,2026-W52,border corridor,1689,any_prior_positive_available,0.0
+H1,2026-W46,2,2026-W52,border corridor,1689,prev4_positive_available,0.0
+H1,2026-W46,2,2026-W52,border corridor,1689,detection_within_50km_ever_available,0.0
+H1,2026-W46,2,2026-W52,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,2,2026-W52,previously occupied,2166,any_prior_positive_available,0.0
+H1,2026-W46,2,2026-W52,previously occupied,2166,prev4_positive_available,0.0
+H1,2026-W46,2,2026-W52,previously occupied,2166,detection_within_50km_ever_available,0.0
+H1,2026-W46,2,2026-W52,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,2,2026-W52,previously unoccupied,7871,any_prior_positive_available,0.0
+H1,2026-W46,2,2026-W52,previously unoccupied,7871,prev4_positive_available,0.0
+H1,2026-W46,2,2026-W52,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H1,2026-W46,2,2026-W52,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H1,2026-W46,2,2026-W52,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W46,2,2026-W52,frontier,1510,any_prior_positive_available,0.0
+H1,2026-W46,2,2026-W52,frontier,1510,prev4_positive_available,0.0
+H1,2026-W46,2,2026-W52,frontier,1510,detection_within_50km_ever_available,0.0
+H2,2026-W46,1,2026-W51,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,domain,10037,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,1,2026-W51,domain,10037,any_prior_positive_available,0.0
+H2,2026-W46,1,2026-W51,domain,10037,prev4_positive_available,0.0
+H2,2026-W46,1,2026-W51,domain,10037,detection_within_50km_ever_available,0.0
+H2,2026-W46,1,2026-W51,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,1,2026-W51,Mexico,3124,any_prior_positive_available,0.0
+H2,2026-W46,1,2026-W51,Mexico,3124,prev4_positive_available,0.0
+H2,2026-W46,1,2026-W51,Mexico,3124,detection_within_50km_ever_available,0.0
+H2,2026-W46,1,2026-W51,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,United States,6913,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,1,2026-W51,United States,6913,any_prior_positive_available,0.0
+H2,2026-W46,1,2026-W51,United States,6913,prev4_positive_available,0.0
+H2,2026-W46,1,2026-W51,United States,6913,detection_within_50km_ever_available,0.0
+H2,2026-W46,1,2026-W51,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,1,2026-W51,Texas,1096,any_prior_positive_available,0.0
+H2,2026-W46,1,2026-W51,Texas,1096,prev4_positive_available,0.0
+H2,2026-W46,1,2026-W51,Texas,1096,detection_within_50km_ever_available,0.0
+H2,2026-W46,1,2026-W51,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,1,2026-W51,border corridor,1689,any_prior_positive_available,0.0
+H2,2026-W46,1,2026-W51,border corridor,1689,prev4_positive_available,0.0
+H2,2026-W46,1,2026-W51,border corridor,1689,detection_within_50km_ever_available,0.0
+H2,2026-W46,1,2026-W51,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,1,2026-W51,previously occupied,2166,any_prior_positive_available,0.0
+H2,2026-W46,1,2026-W51,previously occupied,2166,prev4_positive_available,0.0
+H2,2026-W46,1,2026-W51,previously occupied,2166,detection_within_50km_ever_available,0.0
+H2,2026-W46,1,2026-W51,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,1,2026-W51,previously unoccupied,7871,any_prior_positive_available,0.0
+H2,2026-W46,1,2026-W51,previously unoccupied,7871,prev4_positive_available,0.0
+H2,2026-W46,1,2026-W51,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H2,2026-W46,1,2026-W51,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,1,2026-W51,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,1,2026-W51,frontier,1510,any_prior_positive_available,0.0
+H2,2026-W46,1,2026-W51,frontier,1510,prev4_positive_available,0.0
+H2,2026-W46,1,2026-W51,frontier,1510,detection_within_50km_ever_available,0.0
+H2,2026-W46,2,2026-W52,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,domain,10037,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,2,2026-W52,domain,10037,any_prior_positive_available,0.0
+H2,2026-W46,2,2026-W52,domain,10037,prev4_positive_available,0.0
+H2,2026-W46,2,2026-W52,domain,10037,detection_within_50km_ever_available,0.0
+H2,2026-W46,2,2026-W52,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,2,2026-W52,Mexico,3124,any_prior_positive_available,0.0
+H2,2026-W46,2,2026-W52,Mexico,3124,prev4_positive_available,0.0
+H2,2026-W46,2,2026-W52,Mexico,3124,detection_within_50km_ever_available,0.0
+H2,2026-W46,2,2026-W52,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,United States,6913,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,2,2026-W52,United States,6913,any_prior_positive_available,0.0
+H2,2026-W46,2,2026-W52,United States,6913,prev4_positive_available,0.0
+H2,2026-W46,2,2026-W52,United States,6913,detection_within_50km_ever_available,0.0
+H2,2026-W46,2,2026-W52,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,2,2026-W52,Texas,1096,any_prior_positive_available,0.0
+H2,2026-W46,2,2026-W52,Texas,1096,prev4_positive_available,0.0
+H2,2026-W46,2,2026-W52,Texas,1096,detection_within_50km_ever_available,0.0
+H2,2026-W46,2,2026-W52,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,2,2026-W52,border corridor,1689,any_prior_positive_available,0.0
+H2,2026-W46,2,2026-W52,border corridor,1689,prev4_positive_available,0.0
+H2,2026-W46,2,2026-W52,border corridor,1689,detection_within_50km_ever_available,0.0
+H2,2026-W46,2,2026-W52,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,2,2026-W52,previously occupied,2166,any_prior_positive_available,0.0
+H2,2026-W46,2,2026-W52,previously occupied,2166,prev4_positive_available,0.0
+H2,2026-W46,2,2026-W52,previously occupied,2166,detection_within_50km_ever_available,0.0
+H2,2026-W46,2,2026-W52,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,2,2026-W52,previously unoccupied,7871,any_prior_positive_available,0.0
+H2,2026-W46,2,2026-W52,previously unoccupied,7871,prev4_positive_available,0.0
+H2,2026-W46,2,2026-W52,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H2,2026-W46,2,2026-W52,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H2,2026-W46,2,2026-W52,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W46,2,2026-W52,frontier,1510,any_prior_positive_available,0.0
+H2,2026-W46,2,2026-W52,frontier,1510,prev4_positive_available,0.0
+H2,2026-W46,2,2026-W52,frontier,1510,detection_within_50km_ever_available,0.0
+H0,2026-W47,1,2026-W51,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,domain,10037,distance_to_prev4_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,1,2026-W51,domain,10037,any_prior_positive_available,0.0
+H0,2026-W47,1,2026-W51,domain,10037,prev4_positive_available,0.0
+H0,2026-W47,1,2026-W51,domain,10037,detection_within_50km_ever_available,0.0
+H0,2026-W47,1,2026-W51,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,1,2026-W51,Mexico,3124,any_prior_positive_available,0.0
+H0,2026-W47,1,2026-W51,Mexico,3124,prev4_positive_available,0.0
+H0,2026-W47,1,2026-W51,Mexico,3124,detection_within_50km_ever_available,0.0
+H0,2026-W47,1,2026-W51,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,United States,6913,distance_to_prev4_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,1,2026-W51,United States,6913,any_prior_positive_available,0.0
+H0,2026-W47,1,2026-W51,United States,6913,prev4_positive_available,0.0
+H0,2026-W47,1,2026-W51,United States,6913,detection_within_50km_ever_available,0.0
+H0,2026-W47,1,2026-W51,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,1,2026-W51,Texas,1096,any_prior_positive_available,0.0
+H0,2026-W47,1,2026-W51,Texas,1096,prev4_positive_available,0.0
+H0,2026-W47,1,2026-W51,Texas,1096,detection_within_50km_ever_available,0.0
+H0,2026-W47,1,2026-W51,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,1,2026-W51,border corridor,1689,any_prior_positive_available,0.0
+H0,2026-W47,1,2026-W51,border corridor,1689,prev4_positive_available,0.0
+H0,2026-W47,1,2026-W51,border corridor,1689,detection_within_50km_ever_available,0.0
+H0,2026-W47,1,2026-W51,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,1,2026-W51,previously occupied,2166,any_prior_positive_available,0.0
+H0,2026-W47,1,2026-W51,previously occupied,2166,prev4_positive_available,0.0
+H0,2026-W47,1,2026-W51,previously occupied,2166,detection_within_50km_ever_available,0.0
+H0,2026-W47,1,2026-W51,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,1,2026-W51,previously unoccupied,7871,any_prior_positive_available,0.0
+H0,2026-W47,1,2026-W51,previously unoccupied,7871,prev4_positive_available,0.0
+H0,2026-W47,1,2026-W51,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H0,2026-W47,1,2026-W51,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H0,2026-W47,1,2026-W51,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,1,2026-W51,frontier,1510,any_prior_positive_available,0.0
+H0,2026-W47,1,2026-W51,frontier,1510,prev4_positive_available,0.0
+H0,2026-W47,1,2026-W51,frontier,1510,detection_within_50km_ever_available,0.0
+H0,2026-W47,2,2026-W52,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,2,2026-W52,domain,10037,distance_to_prev4_positive_log1p,1.0
+H0,2026-W47,2,2026-W52,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,2,2026-W52,domain,10037,any_prior_positive_available,0.0
+H0,2026-W47,2,2026-W52,domain,10037,prev4_positive_available,1.0
+H0,2026-W47,2,2026-W52,domain,10037,detection_within_50km_ever_available,0.0
+H0,2026-W47,2,2026-W52,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,2,2026-W52,Mexico,3124,distance_to_prev4_positive_log1p,1.0
+H0,2026-W47,2,2026-W52,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,2,2026-W52,Mexico,3124,any_prior_positive_available,0.0
+H0,2026-W47,2,2026-W52,Mexico,3124,prev4_positive_available,1.0
+H0,2026-W47,2,2026-W52,Mexico,3124,detection_within_50km_ever_available,0.0
+H0,2026-W47,2,2026-W52,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,2,2026-W52,United States,6913,distance_to_prev4_positive_log1p,1.0
+H0,2026-W47,2,2026-W52,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,2,2026-W52,United States,6913,any_prior_positive_available,0.0
+H0,2026-W47,2,2026-W52,United States,6913,prev4_positive_available,1.0
+H0,2026-W47,2,2026-W52,United States,6913,detection_within_50km_ever_available,0.0
+H0,2026-W47,2,2026-W52,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,2,2026-W52,Texas,1096,distance_to_prev4_positive_log1p,1.0
+H0,2026-W47,2,2026-W52,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,2,2026-W52,Texas,1096,any_prior_positive_available,0.0
+H0,2026-W47,2,2026-W52,Texas,1096,prev4_positive_available,1.0
+H0,2026-W47,2,2026-W52,Texas,1096,detection_within_50km_ever_available,0.0
+H0,2026-W47,2,2026-W52,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,2,2026-W52,border corridor,1689,distance_to_prev4_positive_log1p,1.0
+H0,2026-W47,2,2026-W52,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,2,2026-W52,border corridor,1689,any_prior_positive_available,0.0
+H0,2026-W47,2,2026-W52,border corridor,1689,prev4_positive_available,1.0
+H0,2026-W47,2,2026-W52,border corridor,1689,detection_within_50km_ever_available,0.0
+H0,2026-W47,2,2026-W52,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,2,2026-W52,previously occupied,2166,distance_to_prev4_positive_log1p,1.0
+H0,2026-W47,2,2026-W52,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,2,2026-W52,previously occupied,2166,any_prior_positive_available,0.0
+H0,2026-W47,2,2026-W52,previously occupied,2166,prev4_positive_available,1.0
+H0,2026-W47,2,2026-W52,previously occupied,2166,detection_within_50km_ever_available,0.0
+H0,2026-W47,2,2026-W52,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,2,2026-W52,previously unoccupied,7871,distance_to_prev4_positive_log1p,1.0
+H0,2026-W47,2,2026-W52,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,2,2026-W52,previously unoccupied,7871,any_prior_positive_available,0.0
+H0,2026-W47,2,2026-W52,previously unoccupied,7871,prev4_positive_available,1.0
+H0,2026-W47,2,2026-W52,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H0,2026-W47,2,2026-W52,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W47,2,2026-W52,frontier,1510,distance_to_prev4_positive_log1p,1.0
+H0,2026-W47,2,2026-W52,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W47,2,2026-W52,frontier,1510,any_prior_positive_available,0.0
+H0,2026-W47,2,2026-W52,frontier,1510,prev4_positive_available,1.0
+H0,2026-W47,2,2026-W52,frontier,1510,detection_within_50km_ever_available,0.0
+H1,2026-W47,1,2026-W51,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,domain,10037,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,1,2026-W51,domain,10037,any_prior_positive_available,0.0
+H1,2026-W47,1,2026-W51,domain,10037,prev4_positive_available,0.0
+H1,2026-W47,1,2026-W51,domain,10037,detection_within_50km_ever_available,0.0
+H1,2026-W47,1,2026-W51,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,1,2026-W51,Mexico,3124,any_prior_positive_available,0.0
+H1,2026-W47,1,2026-W51,Mexico,3124,prev4_positive_available,0.0
+H1,2026-W47,1,2026-W51,Mexico,3124,detection_within_50km_ever_available,0.0
+H1,2026-W47,1,2026-W51,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,United States,6913,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,1,2026-W51,United States,6913,any_prior_positive_available,0.0
+H1,2026-W47,1,2026-W51,United States,6913,prev4_positive_available,0.0
+H1,2026-W47,1,2026-W51,United States,6913,detection_within_50km_ever_available,0.0
+H1,2026-W47,1,2026-W51,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,1,2026-W51,Texas,1096,any_prior_positive_available,0.0
+H1,2026-W47,1,2026-W51,Texas,1096,prev4_positive_available,0.0
+H1,2026-W47,1,2026-W51,Texas,1096,detection_within_50km_ever_available,0.0
+H1,2026-W47,1,2026-W51,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,1,2026-W51,border corridor,1689,any_prior_positive_available,0.0
+H1,2026-W47,1,2026-W51,border corridor,1689,prev4_positive_available,0.0
+H1,2026-W47,1,2026-W51,border corridor,1689,detection_within_50km_ever_available,0.0
+H1,2026-W47,1,2026-W51,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,1,2026-W51,previously occupied,2166,any_prior_positive_available,0.0
+H1,2026-W47,1,2026-W51,previously occupied,2166,prev4_positive_available,0.0
+H1,2026-W47,1,2026-W51,previously occupied,2166,detection_within_50km_ever_available,0.0
+H1,2026-W47,1,2026-W51,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,1,2026-W51,previously unoccupied,7871,any_prior_positive_available,0.0
+H1,2026-W47,1,2026-W51,previously unoccupied,7871,prev4_positive_available,0.0
+H1,2026-W47,1,2026-W51,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H1,2026-W47,1,2026-W51,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,1,2026-W51,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,1,2026-W51,frontier,1510,any_prior_positive_available,0.0
+H1,2026-W47,1,2026-W51,frontier,1510,prev4_positive_available,0.0
+H1,2026-W47,1,2026-W51,frontier,1510,detection_within_50km_ever_available,0.0
+H1,2026-W47,2,2026-W52,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,domain,10037,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,2,2026-W52,domain,10037,any_prior_positive_available,0.0
+H1,2026-W47,2,2026-W52,domain,10037,prev4_positive_available,0.0
+H1,2026-W47,2,2026-W52,domain,10037,detection_within_50km_ever_available,0.0
+H1,2026-W47,2,2026-W52,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,2,2026-W52,Mexico,3124,any_prior_positive_available,0.0
+H1,2026-W47,2,2026-W52,Mexico,3124,prev4_positive_available,0.0
+H1,2026-W47,2,2026-W52,Mexico,3124,detection_within_50km_ever_available,0.0
+H1,2026-W47,2,2026-W52,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,United States,6913,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,2,2026-W52,United States,6913,any_prior_positive_available,0.0
+H1,2026-W47,2,2026-W52,United States,6913,prev4_positive_available,0.0
+H1,2026-W47,2,2026-W52,United States,6913,detection_within_50km_ever_available,0.0
+H1,2026-W47,2,2026-W52,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,2,2026-W52,Texas,1096,any_prior_positive_available,0.0
+H1,2026-W47,2,2026-W52,Texas,1096,prev4_positive_available,0.0
+H1,2026-W47,2,2026-W52,Texas,1096,detection_within_50km_ever_available,0.0
+H1,2026-W47,2,2026-W52,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,2,2026-W52,border corridor,1689,any_prior_positive_available,0.0
+H1,2026-W47,2,2026-W52,border corridor,1689,prev4_positive_available,0.0
+H1,2026-W47,2,2026-W52,border corridor,1689,detection_within_50km_ever_available,0.0
+H1,2026-W47,2,2026-W52,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,2,2026-W52,previously occupied,2166,any_prior_positive_available,0.0
+H1,2026-W47,2,2026-W52,previously occupied,2166,prev4_positive_available,0.0
+H1,2026-W47,2,2026-W52,previously occupied,2166,detection_within_50km_ever_available,0.0
+H1,2026-W47,2,2026-W52,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,2,2026-W52,previously unoccupied,7871,any_prior_positive_available,0.0
+H1,2026-W47,2,2026-W52,previously unoccupied,7871,prev4_positive_available,0.0
+H1,2026-W47,2,2026-W52,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H1,2026-W47,2,2026-W52,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H1,2026-W47,2,2026-W52,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W47,2,2026-W52,frontier,1510,any_prior_positive_available,0.0
+H1,2026-W47,2,2026-W52,frontier,1510,prev4_positive_available,0.0
+H1,2026-W47,2,2026-W52,frontier,1510,detection_within_50km_ever_available,0.0
+H2,2026-W47,1,2026-W51,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,domain,10037,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,1,2026-W51,domain,10037,any_prior_positive_available,0.0
+H2,2026-W47,1,2026-W51,domain,10037,prev4_positive_available,0.0
+H2,2026-W47,1,2026-W51,domain,10037,detection_within_50km_ever_available,0.0
+H2,2026-W47,1,2026-W51,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,1,2026-W51,Mexico,3124,any_prior_positive_available,0.0
+H2,2026-W47,1,2026-W51,Mexico,3124,prev4_positive_available,0.0
+H2,2026-W47,1,2026-W51,Mexico,3124,detection_within_50km_ever_available,0.0
+H2,2026-W47,1,2026-W51,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,United States,6913,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,1,2026-W51,United States,6913,any_prior_positive_available,0.0
+H2,2026-W47,1,2026-W51,United States,6913,prev4_positive_available,0.0
+H2,2026-W47,1,2026-W51,United States,6913,detection_within_50km_ever_available,0.0
+H2,2026-W47,1,2026-W51,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,1,2026-W51,Texas,1096,any_prior_positive_available,0.0
+H2,2026-W47,1,2026-W51,Texas,1096,prev4_positive_available,0.0
+H2,2026-W47,1,2026-W51,Texas,1096,detection_within_50km_ever_available,0.0
+H2,2026-W47,1,2026-W51,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,1,2026-W51,border corridor,1689,any_prior_positive_available,0.0
+H2,2026-W47,1,2026-W51,border corridor,1689,prev4_positive_available,0.0
+H2,2026-W47,1,2026-W51,border corridor,1689,detection_within_50km_ever_available,0.0
+H2,2026-W47,1,2026-W51,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,1,2026-W51,previously occupied,2166,any_prior_positive_available,0.0
+H2,2026-W47,1,2026-W51,previously occupied,2166,prev4_positive_available,0.0
+H2,2026-W47,1,2026-W51,previously occupied,2166,detection_within_50km_ever_available,0.0
+H2,2026-W47,1,2026-W51,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,1,2026-W51,previously unoccupied,7871,any_prior_positive_available,0.0
+H2,2026-W47,1,2026-W51,previously unoccupied,7871,prev4_positive_available,0.0
+H2,2026-W47,1,2026-W51,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H2,2026-W47,1,2026-W51,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,1,2026-W51,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,1,2026-W51,frontier,1510,any_prior_positive_available,0.0
+H2,2026-W47,1,2026-W51,frontier,1510,prev4_positive_available,0.0
+H2,2026-W47,1,2026-W51,frontier,1510,detection_within_50km_ever_available,0.0
+H2,2026-W47,2,2026-W52,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,domain,10037,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,2,2026-W52,domain,10037,any_prior_positive_available,0.0
+H2,2026-W47,2,2026-W52,domain,10037,prev4_positive_available,0.0
+H2,2026-W47,2,2026-W52,domain,10037,detection_within_50km_ever_available,0.0
+H2,2026-W47,2,2026-W52,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,2,2026-W52,Mexico,3124,any_prior_positive_available,0.0
+H2,2026-W47,2,2026-W52,Mexico,3124,prev4_positive_available,0.0
+H2,2026-W47,2,2026-W52,Mexico,3124,detection_within_50km_ever_available,0.0
+H2,2026-W47,2,2026-W52,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,United States,6913,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,2,2026-W52,United States,6913,any_prior_positive_available,0.0
+H2,2026-W47,2,2026-W52,United States,6913,prev4_positive_available,0.0
+H2,2026-W47,2,2026-W52,United States,6913,detection_within_50km_ever_available,0.0
+H2,2026-W47,2,2026-W52,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,2,2026-W52,Texas,1096,any_prior_positive_available,0.0
+H2,2026-W47,2,2026-W52,Texas,1096,prev4_positive_available,0.0
+H2,2026-W47,2,2026-W52,Texas,1096,detection_within_50km_ever_available,0.0
+H2,2026-W47,2,2026-W52,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,2,2026-W52,border corridor,1689,any_prior_positive_available,0.0
+H2,2026-W47,2,2026-W52,border corridor,1689,prev4_positive_available,0.0
+H2,2026-W47,2,2026-W52,border corridor,1689,detection_within_50km_ever_available,0.0
+H2,2026-W47,2,2026-W52,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,2,2026-W52,previously occupied,2166,any_prior_positive_available,0.0
+H2,2026-W47,2,2026-W52,previously occupied,2166,prev4_positive_available,0.0
+H2,2026-W47,2,2026-W52,previously occupied,2166,detection_within_50km_ever_available,0.0
+H2,2026-W47,2,2026-W52,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,2,2026-W52,previously unoccupied,7871,any_prior_positive_available,0.0
+H2,2026-W47,2,2026-W52,previously unoccupied,7871,prev4_positive_available,0.0
+H2,2026-W47,2,2026-W52,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H2,2026-W47,2,2026-W52,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H2,2026-W47,2,2026-W52,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W47,2,2026-W52,frontier,1510,any_prior_positive_available,0.0
+H2,2026-W47,2,2026-W52,frontier,1510,prev4_positive_available,0.0
+H2,2026-W47,2,2026-W52,frontier,1510,detection_within_50km_ever_available,0.0
+H0,2026-W48,1,2026-W51,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,domain,10037,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,1,2026-W51,domain,10037,any_prior_positive_available,0.0
+H0,2026-W48,1,2026-W51,domain,10037,prev4_positive_available,0.0
+H0,2026-W48,1,2026-W51,domain,10037,detection_within_50km_ever_available,0.0
+H0,2026-W48,1,2026-W51,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,1,2026-W51,Mexico,3124,any_prior_positive_available,0.0
+H0,2026-W48,1,2026-W51,Mexico,3124,prev4_positive_available,0.0
+H0,2026-W48,1,2026-W51,Mexico,3124,detection_within_50km_ever_available,0.0
+H0,2026-W48,1,2026-W51,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,United States,6913,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,1,2026-W51,United States,6913,any_prior_positive_available,0.0
+H0,2026-W48,1,2026-W51,United States,6913,prev4_positive_available,0.0
+H0,2026-W48,1,2026-W51,United States,6913,detection_within_50km_ever_available,0.0
+H0,2026-W48,1,2026-W51,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,1,2026-W51,Texas,1096,any_prior_positive_available,0.0
+H0,2026-W48,1,2026-W51,Texas,1096,prev4_positive_available,0.0
+H0,2026-W48,1,2026-W51,Texas,1096,detection_within_50km_ever_available,0.0
+H0,2026-W48,1,2026-W51,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,1,2026-W51,border corridor,1689,any_prior_positive_available,0.0
+H0,2026-W48,1,2026-W51,border corridor,1689,prev4_positive_available,0.0
+H0,2026-W48,1,2026-W51,border corridor,1689,detection_within_50km_ever_available,0.0
+H0,2026-W48,1,2026-W51,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,1,2026-W51,previously occupied,2166,any_prior_positive_available,0.0
+H0,2026-W48,1,2026-W51,previously occupied,2166,prev4_positive_available,0.0
+H0,2026-W48,1,2026-W51,previously occupied,2166,detection_within_50km_ever_available,0.0
+H0,2026-W48,1,2026-W51,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,1,2026-W51,previously unoccupied,7871,any_prior_positive_available,0.0
+H0,2026-W48,1,2026-W51,previously unoccupied,7871,prev4_positive_available,0.0
+H0,2026-W48,1,2026-W51,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H0,2026-W48,1,2026-W51,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,1,2026-W51,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,1,2026-W51,frontier,1510,any_prior_positive_available,0.0
+H0,2026-W48,1,2026-W51,frontier,1510,prev4_positive_available,0.0
+H0,2026-W48,1,2026-W51,frontier,1510,detection_within_50km_ever_available,0.0
+H0,2026-W48,2,2026-W52,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,domain,10037,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,2,2026-W52,domain,10037,any_prior_positive_available,0.0
+H0,2026-W48,2,2026-W52,domain,10037,prev4_positive_available,0.0
+H0,2026-W48,2,2026-W52,domain,10037,detection_within_50km_ever_available,0.0
+H0,2026-W48,2,2026-W52,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,2,2026-W52,Mexico,3124,any_prior_positive_available,0.0
+H0,2026-W48,2,2026-W52,Mexico,3124,prev4_positive_available,0.0
+H0,2026-W48,2,2026-W52,Mexico,3124,detection_within_50km_ever_available,0.0
+H0,2026-W48,2,2026-W52,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,United States,6913,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,2,2026-W52,United States,6913,any_prior_positive_available,0.0
+H0,2026-W48,2,2026-W52,United States,6913,prev4_positive_available,0.0
+H0,2026-W48,2,2026-W52,United States,6913,detection_within_50km_ever_available,0.0
+H0,2026-W48,2,2026-W52,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,2,2026-W52,Texas,1096,any_prior_positive_available,0.0
+H0,2026-W48,2,2026-W52,Texas,1096,prev4_positive_available,0.0
+H0,2026-W48,2,2026-W52,Texas,1096,detection_within_50km_ever_available,0.0
+H0,2026-W48,2,2026-W52,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,2,2026-W52,border corridor,1689,any_prior_positive_available,0.0
+H0,2026-W48,2,2026-W52,border corridor,1689,prev4_positive_available,0.0
+H0,2026-W48,2,2026-W52,border corridor,1689,detection_within_50km_ever_available,0.0
+H0,2026-W48,2,2026-W52,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,2,2026-W52,previously occupied,2166,any_prior_positive_available,0.0
+H0,2026-W48,2,2026-W52,previously occupied,2166,prev4_positive_available,0.0
+H0,2026-W48,2,2026-W52,previously occupied,2166,detection_within_50km_ever_available,0.0
+H0,2026-W48,2,2026-W52,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,2,2026-W52,previously unoccupied,7871,any_prior_positive_available,0.0
+H0,2026-W48,2,2026-W52,previously unoccupied,7871,prev4_positive_available,0.0
+H0,2026-W48,2,2026-W52,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H0,2026-W48,2,2026-W52,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H0,2026-W48,2,2026-W52,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W48,2,2026-W52,frontier,1510,any_prior_positive_available,0.0
+H0,2026-W48,2,2026-W52,frontier,1510,prev4_positive_available,0.0
+H0,2026-W48,2,2026-W52,frontier,1510,detection_within_50km_ever_available,0.0
+H1,2026-W48,1,2026-W51,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,domain,10037,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,1,2026-W51,domain,10037,any_prior_positive_available,0.0
+H1,2026-W48,1,2026-W51,domain,10037,prev4_positive_available,0.0
+H1,2026-W48,1,2026-W51,domain,10037,detection_within_50km_ever_available,0.0
+H1,2026-W48,1,2026-W51,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,1,2026-W51,Mexico,3124,any_prior_positive_available,0.0
+H1,2026-W48,1,2026-W51,Mexico,3124,prev4_positive_available,0.0
+H1,2026-W48,1,2026-W51,Mexico,3124,detection_within_50km_ever_available,0.0
+H1,2026-W48,1,2026-W51,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,United States,6913,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,1,2026-W51,United States,6913,any_prior_positive_available,0.0
+H1,2026-W48,1,2026-W51,United States,6913,prev4_positive_available,0.0
+H1,2026-W48,1,2026-W51,United States,6913,detection_within_50km_ever_available,0.0
+H1,2026-W48,1,2026-W51,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,1,2026-W51,Texas,1096,any_prior_positive_available,0.0
+H1,2026-W48,1,2026-W51,Texas,1096,prev4_positive_available,0.0
+H1,2026-W48,1,2026-W51,Texas,1096,detection_within_50km_ever_available,0.0
+H1,2026-W48,1,2026-W51,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,1,2026-W51,border corridor,1689,any_prior_positive_available,0.0
+H1,2026-W48,1,2026-W51,border corridor,1689,prev4_positive_available,0.0
+H1,2026-W48,1,2026-W51,border corridor,1689,detection_within_50km_ever_available,0.0
+H1,2026-W48,1,2026-W51,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,1,2026-W51,previously occupied,2166,any_prior_positive_available,0.0
+H1,2026-W48,1,2026-W51,previously occupied,2166,prev4_positive_available,0.0
+H1,2026-W48,1,2026-W51,previously occupied,2166,detection_within_50km_ever_available,0.0
+H1,2026-W48,1,2026-W51,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,1,2026-W51,previously unoccupied,7871,any_prior_positive_available,0.0
+H1,2026-W48,1,2026-W51,previously unoccupied,7871,prev4_positive_available,0.0
+H1,2026-W48,1,2026-W51,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H1,2026-W48,1,2026-W51,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,1,2026-W51,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,1,2026-W51,frontier,1510,any_prior_positive_available,0.0
+H1,2026-W48,1,2026-W51,frontier,1510,prev4_positive_available,0.0
+H1,2026-W48,1,2026-W51,frontier,1510,detection_within_50km_ever_available,0.0
+H1,2026-W48,2,2026-W52,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,domain,10037,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,2,2026-W52,domain,10037,any_prior_positive_available,0.0
+H1,2026-W48,2,2026-W52,domain,10037,prev4_positive_available,0.0
+H1,2026-W48,2,2026-W52,domain,10037,detection_within_50km_ever_available,0.0
+H1,2026-W48,2,2026-W52,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,2,2026-W52,Mexico,3124,any_prior_positive_available,0.0
+H1,2026-W48,2,2026-W52,Mexico,3124,prev4_positive_available,0.0
+H1,2026-W48,2,2026-W52,Mexico,3124,detection_within_50km_ever_available,0.0
+H1,2026-W48,2,2026-W52,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,United States,6913,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,2,2026-W52,United States,6913,any_prior_positive_available,0.0
+H1,2026-W48,2,2026-W52,United States,6913,prev4_positive_available,0.0
+H1,2026-W48,2,2026-W52,United States,6913,detection_within_50km_ever_available,0.0
+H1,2026-W48,2,2026-W52,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,2,2026-W52,Texas,1096,any_prior_positive_available,0.0
+H1,2026-W48,2,2026-W52,Texas,1096,prev4_positive_available,0.0
+H1,2026-W48,2,2026-W52,Texas,1096,detection_within_50km_ever_available,0.0
+H1,2026-W48,2,2026-W52,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,2,2026-W52,border corridor,1689,any_prior_positive_available,0.0
+H1,2026-W48,2,2026-W52,border corridor,1689,prev4_positive_available,0.0
+H1,2026-W48,2,2026-W52,border corridor,1689,detection_within_50km_ever_available,0.0
+H1,2026-W48,2,2026-W52,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,2,2026-W52,previously occupied,2166,any_prior_positive_available,0.0
+H1,2026-W48,2,2026-W52,previously occupied,2166,prev4_positive_available,0.0
+H1,2026-W48,2,2026-W52,previously occupied,2166,detection_within_50km_ever_available,0.0
+H1,2026-W48,2,2026-W52,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,2,2026-W52,previously unoccupied,7871,any_prior_positive_available,0.0
+H1,2026-W48,2,2026-W52,previously unoccupied,7871,prev4_positive_available,0.0
+H1,2026-W48,2,2026-W52,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H1,2026-W48,2,2026-W52,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H1,2026-W48,2,2026-W52,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W48,2,2026-W52,frontier,1510,any_prior_positive_available,0.0
+H1,2026-W48,2,2026-W52,frontier,1510,prev4_positive_available,0.0
+H1,2026-W48,2,2026-W52,frontier,1510,detection_within_50km_ever_available,0.0
+H2,2026-W48,1,2026-W51,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,domain,10037,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,1,2026-W51,domain,10037,any_prior_positive_available,0.0
+H2,2026-W48,1,2026-W51,domain,10037,prev4_positive_available,0.0
+H2,2026-W48,1,2026-W51,domain,10037,detection_within_50km_ever_available,0.0
+H2,2026-W48,1,2026-W51,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,1,2026-W51,Mexico,3124,any_prior_positive_available,0.0
+H2,2026-W48,1,2026-W51,Mexico,3124,prev4_positive_available,0.0
+H2,2026-W48,1,2026-W51,Mexico,3124,detection_within_50km_ever_available,0.0
+H2,2026-W48,1,2026-W51,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,United States,6913,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,1,2026-W51,United States,6913,any_prior_positive_available,0.0
+H2,2026-W48,1,2026-W51,United States,6913,prev4_positive_available,0.0
+H2,2026-W48,1,2026-W51,United States,6913,detection_within_50km_ever_available,0.0
+H2,2026-W48,1,2026-W51,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,1,2026-W51,Texas,1096,any_prior_positive_available,0.0
+H2,2026-W48,1,2026-W51,Texas,1096,prev4_positive_available,0.0
+H2,2026-W48,1,2026-W51,Texas,1096,detection_within_50km_ever_available,0.0
+H2,2026-W48,1,2026-W51,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,1,2026-W51,border corridor,1689,any_prior_positive_available,0.0
+H2,2026-W48,1,2026-W51,border corridor,1689,prev4_positive_available,0.0
+H2,2026-W48,1,2026-W51,border corridor,1689,detection_within_50km_ever_available,0.0
+H2,2026-W48,1,2026-W51,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,1,2026-W51,previously occupied,2166,any_prior_positive_available,0.0
+H2,2026-W48,1,2026-W51,previously occupied,2166,prev4_positive_available,0.0
+H2,2026-W48,1,2026-W51,previously occupied,2166,detection_within_50km_ever_available,0.0
+H2,2026-W48,1,2026-W51,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,1,2026-W51,previously unoccupied,7871,any_prior_positive_available,0.0
+H2,2026-W48,1,2026-W51,previously unoccupied,7871,prev4_positive_available,0.0
+H2,2026-W48,1,2026-W51,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H2,2026-W48,1,2026-W51,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,1,2026-W51,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,1,2026-W51,frontier,1510,any_prior_positive_available,0.0
+H2,2026-W48,1,2026-W51,frontier,1510,prev4_positive_available,0.0
+H2,2026-W48,1,2026-W51,frontier,1510,detection_within_50km_ever_available,0.0
+H2,2026-W48,2,2026-W52,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,domain,10037,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,2,2026-W52,domain,10037,any_prior_positive_available,0.0
+H2,2026-W48,2,2026-W52,domain,10037,prev4_positive_available,0.0
+H2,2026-W48,2,2026-W52,domain,10037,detection_within_50km_ever_available,0.0
+H2,2026-W48,2,2026-W52,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,2,2026-W52,Mexico,3124,any_prior_positive_available,0.0
+H2,2026-W48,2,2026-W52,Mexico,3124,prev4_positive_available,0.0
+H2,2026-W48,2,2026-W52,Mexico,3124,detection_within_50km_ever_available,0.0
+H2,2026-W48,2,2026-W52,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,United States,6913,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,2,2026-W52,United States,6913,any_prior_positive_available,0.0
+H2,2026-W48,2,2026-W52,United States,6913,prev4_positive_available,0.0
+H2,2026-W48,2,2026-W52,United States,6913,detection_within_50km_ever_available,0.0
+H2,2026-W48,2,2026-W52,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,2,2026-W52,Texas,1096,any_prior_positive_available,0.0
+H2,2026-W48,2,2026-W52,Texas,1096,prev4_positive_available,0.0
+H2,2026-W48,2,2026-W52,Texas,1096,detection_within_50km_ever_available,0.0
+H2,2026-W48,2,2026-W52,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,2,2026-W52,border corridor,1689,any_prior_positive_available,0.0
+H2,2026-W48,2,2026-W52,border corridor,1689,prev4_positive_available,0.0
+H2,2026-W48,2,2026-W52,border corridor,1689,detection_within_50km_ever_available,0.0
+H2,2026-W48,2,2026-W52,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,2,2026-W52,previously occupied,2166,any_prior_positive_available,0.0
+H2,2026-W48,2,2026-W52,previously occupied,2166,prev4_positive_available,0.0
+H2,2026-W48,2,2026-W52,previously occupied,2166,detection_within_50km_ever_available,0.0
+H2,2026-W48,2,2026-W52,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,2,2026-W52,previously unoccupied,7871,any_prior_positive_available,0.0
+H2,2026-W48,2,2026-W52,previously unoccupied,7871,prev4_positive_available,0.0
+H2,2026-W48,2,2026-W52,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H2,2026-W48,2,2026-W52,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H2,2026-W48,2,2026-W52,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W48,2,2026-W52,frontier,1510,any_prior_positive_available,0.0
+H2,2026-W48,2,2026-W52,frontier,1510,prev4_positive_available,0.0
+H2,2026-W48,2,2026-W52,frontier,1510,detection_within_50km_ever_available,0.0
+H0,2026-W49,1,2026-W51,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,domain,10037,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,1,2026-W51,domain,10037,any_prior_positive_available,0.0
+H0,2026-W49,1,2026-W51,domain,10037,prev4_positive_available,0.0
+H0,2026-W49,1,2026-W51,domain,10037,detection_within_50km_ever_available,0.0
+H0,2026-W49,1,2026-W51,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,1,2026-W51,Mexico,3124,any_prior_positive_available,0.0
+H0,2026-W49,1,2026-W51,Mexico,3124,prev4_positive_available,0.0
+H0,2026-W49,1,2026-W51,Mexico,3124,detection_within_50km_ever_available,0.0
+H0,2026-W49,1,2026-W51,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,United States,6913,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,1,2026-W51,United States,6913,any_prior_positive_available,0.0
+H0,2026-W49,1,2026-W51,United States,6913,prev4_positive_available,0.0
+H0,2026-W49,1,2026-W51,United States,6913,detection_within_50km_ever_available,0.0
+H0,2026-W49,1,2026-W51,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,1,2026-W51,Texas,1096,any_prior_positive_available,0.0
+H0,2026-W49,1,2026-W51,Texas,1096,prev4_positive_available,0.0
+H0,2026-W49,1,2026-W51,Texas,1096,detection_within_50km_ever_available,0.0
+H0,2026-W49,1,2026-W51,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,1,2026-W51,border corridor,1689,any_prior_positive_available,0.0
+H0,2026-W49,1,2026-W51,border corridor,1689,prev4_positive_available,0.0
+H0,2026-W49,1,2026-W51,border corridor,1689,detection_within_50km_ever_available,0.0
+H0,2026-W49,1,2026-W51,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,1,2026-W51,previously occupied,2166,any_prior_positive_available,0.0
+H0,2026-W49,1,2026-W51,previously occupied,2166,prev4_positive_available,0.0
+H0,2026-W49,1,2026-W51,previously occupied,2166,detection_within_50km_ever_available,0.0
+H0,2026-W49,1,2026-W51,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,1,2026-W51,previously unoccupied,7871,any_prior_positive_available,0.0
+H0,2026-W49,1,2026-W51,previously unoccupied,7871,prev4_positive_available,0.0
+H0,2026-W49,1,2026-W51,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H0,2026-W49,1,2026-W51,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,1,2026-W51,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,1,2026-W51,frontier,1510,any_prior_positive_available,0.0
+H0,2026-W49,1,2026-W51,frontier,1510,prev4_positive_available,0.0
+H0,2026-W49,1,2026-W51,frontier,1510,detection_within_50km_ever_available,0.0
+H0,2026-W49,2,2026-W52,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,domain,10037,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,2,2026-W52,domain,10037,any_prior_positive_available,0.0
+H0,2026-W49,2,2026-W52,domain,10037,prev4_positive_available,0.0
+H0,2026-W49,2,2026-W52,domain,10037,detection_within_50km_ever_available,0.0
+H0,2026-W49,2,2026-W52,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,2,2026-W52,Mexico,3124,any_prior_positive_available,0.0
+H0,2026-W49,2,2026-W52,Mexico,3124,prev4_positive_available,0.0
+H0,2026-W49,2,2026-W52,Mexico,3124,detection_within_50km_ever_available,0.0
+H0,2026-W49,2,2026-W52,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,United States,6913,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,2,2026-W52,United States,6913,any_prior_positive_available,0.0
+H0,2026-W49,2,2026-W52,United States,6913,prev4_positive_available,0.0
+H0,2026-W49,2,2026-W52,United States,6913,detection_within_50km_ever_available,0.0
+H0,2026-W49,2,2026-W52,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,2,2026-W52,Texas,1096,any_prior_positive_available,0.0
+H0,2026-W49,2,2026-W52,Texas,1096,prev4_positive_available,0.0
+H0,2026-W49,2,2026-W52,Texas,1096,detection_within_50km_ever_available,0.0
+H0,2026-W49,2,2026-W52,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,2,2026-W52,border corridor,1689,any_prior_positive_available,0.0
+H0,2026-W49,2,2026-W52,border corridor,1689,prev4_positive_available,0.0
+H0,2026-W49,2,2026-W52,border corridor,1689,detection_within_50km_ever_available,0.0
+H0,2026-W49,2,2026-W52,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,2,2026-W52,previously occupied,2166,any_prior_positive_available,0.0
+H0,2026-W49,2,2026-W52,previously occupied,2166,prev4_positive_available,0.0
+H0,2026-W49,2,2026-W52,previously occupied,2166,detection_within_50km_ever_available,0.0
+H0,2026-W49,2,2026-W52,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,2,2026-W52,previously unoccupied,7871,any_prior_positive_available,0.0
+H0,2026-W49,2,2026-W52,previously unoccupied,7871,prev4_positive_available,0.0
+H0,2026-W49,2,2026-W52,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H0,2026-W49,2,2026-W52,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H0,2026-W49,2,2026-W52,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H0,2026-W49,2,2026-W52,frontier,1510,any_prior_positive_available,0.0
+H0,2026-W49,2,2026-W52,frontier,1510,prev4_positive_available,0.0
+H0,2026-W49,2,2026-W52,frontier,1510,detection_within_50km_ever_available,0.0
+H1,2026-W49,1,2026-W51,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,domain,10037,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,1,2026-W51,domain,10037,any_prior_positive_available,0.0
+H1,2026-W49,1,2026-W51,domain,10037,prev4_positive_available,0.0
+H1,2026-W49,1,2026-W51,domain,10037,detection_within_50km_ever_available,0.0
+H1,2026-W49,1,2026-W51,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,1,2026-W51,Mexico,3124,any_prior_positive_available,0.0
+H1,2026-W49,1,2026-W51,Mexico,3124,prev4_positive_available,0.0
+H1,2026-W49,1,2026-W51,Mexico,3124,detection_within_50km_ever_available,0.0
+H1,2026-W49,1,2026-W51,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,United States,6913,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,1,2026-W51,United States,6913,any_prior_positive_available,0.0
+H1,2026-W49,1,2026-W51,United States,6913,prev4_positive_available,0.0
+H1,2026-W49,1,2026-W51,United States,6913,detection_within_50km_ever_available,0.0
+H1,2026-W49,1,2026-W51,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,1,2026-W51,Texas,1096,any_prior_positive_available,0.0
+H1,2026-W49,1,2026-W51,Texas,1096,prev4_positive_available,0.0
+H1,2026-W49,1,2026-W51,Texas,1096,detection_within_50km_ever_available,0.0
+H1,2026-W49,1,2026-W51,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,1,2026-W51,border corridor,1689,any_prior_positive_available,0.0
+H1,2026-W49,1,2026-W51,border corridor,1689,prev4_positive_available,0.0
+H1,2026-W49,1,2026-W51,border corridor,1689,detection_within_50km_ever_available,0.0
+H1,2026-W49,1,2026-W51,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,1,2026-W51,previously occupied,2166,any_prior_positive_available,0.0
+H1,2026-W49,1,2026-W51,previously occupied,2166,prev4_positive_available,0.0
+H1,2026-W49,1,2026-W51,previously occupied,2166,detection_within_50km_ever_available,0.0
+H1,2026-W49,1,2026-W51,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,1,2026-W51,previously unoccupied,7871,any_prior_positive_available,0.0
+H1,2026-W49,1,2026-W51,previously unoccupied,7871,prev4_positive_available,0.0
+H1,2026-W49,1,2026-W51,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H1,2026-W49,1,2026-W51,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,1,2026-W51,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,1,2026-W51,frontier,1510,any_prior_positive_available,0.0
+H1,2026-W49,1,2026-W51,frontier,1510,prev4_positive_available,0.0
+H1,2026-W49,1,2026-W51,frontier,1510,detection_within_50km_ever_available,0.0
+H1,2026-W49,2,2026-W52,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,domain,10037,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,2,2026-W52,domain,10037,any_prior_positive_available,0.0
+H1,2026-W49,2,2026-W52,domain,10037,prev4_positive_available,0.0
+H1,2026-W49,2,2026-W52,domain,10037,detection_within_50km_ever_available,0.0
+H1,2026-W49,2,2026-W52,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,2,2026-W52,Mexico,3124,any_prior_positive_available,0.0
+H1,2026-W49,2,2026-W52,Mexico,3124,prev4_positive_available,0.0
+H1,2026-W49,2,2026-W52,Mexico,3124,detection_within_50km_ever_available,0.0
+H1,2026-W49,2,2026-W52,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,United States,6913,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,2,2026-W52,United States,6913,any_prior_positive_available,0.0
+H1,2026-W49,2,2026-W52,United States,6913,prev4_positive_available,0.0
+H1,2026-W49,2,2026-W52,United States,6913,detection_within_50km_ever_available,0.0
+H1,2026-W49,2,2026-W52,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,2,2026-W52,Texas,1096,any_prior_positive_available,0.0
+H1,2026-W49,2,2026-W52,Texas,1096,prev4_positive_available,0.0
+H1,2026-W49,2,2026-W52,Texas,1096,detection_within_50km_ever_available,0.0
+H1,2026-W49,2,2026-W52,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,2,2026-W52,border corridor,1689,any_prior_positive_available,0.0
+H1,2026-W49,2,2026-W52,border corridor,1689,prev4_positive_available,0.0
+H1,2026-W49,2,2026-W52,border corridor,1689,detection_within_50km_ever_available,0.0
+H1,2026-W49,2,2026-W52,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,2,2026-W52,previously occupied,2166,any_prior_positive_available,0.0
+H1,2026-W49,2,2026-W52,previously occupied,2166,prev4_positive_available,0.0
+H1,2026-W49,2,2026-W52,previously occupied,2166,detection_within_50km_ever_available,0.0
+H1,2026-W49,2,2026-W52,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,2,2026-W52,previously unoccupied,7871,any_prior_positive_available,0.0
+H1,2026-W49,2,2026-W52,previously unoccupied,7871,prev4_positive_available,0.0
+H1,2026-W49,2,2026-W52,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H1,2026-W49,2,2026-W52,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H1,2026-W49,2,2026-W52,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H1,2026-W49,2,2026-W52,frontier,1510,any_prior_positive_available,0.0
+H1,2026-W49,2,2026-W52,frontier,1510,prev4_positive_available,0.0
+H1,2026-W49,2,2026-W52,frontier,1510,detection_within_50km_ever_available,0.0
+H2,2026-W49,1,2026-W51,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,domain,10037,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,1,2026-W51,domain,10037,any_prior_positive_available,0.0
+H2,2026-W49,1,2026-W51,domain,10037,prev4_positive_available,0.0
+H2,2026-W49,1,2026-W51,domain,10037,detection_within_50km_ever_available,0.0
+H2,2026-W49,1,2026-W51,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,1,2026-W51,Mexico,3124,any_prior_positive_available,0.0
+H2,2026-W49,1,2026-W51,Mexico,3124,prev4_positive_available,0.0
+H2,2026-W49,1,2026-W51,Mexico,3124,detection_within_50km_ever_available,0.0
+H2,2026-W49,1,2026-W51,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,United States,6913,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,1,2026-W51,United States,6913,any_prior_positive_available,0.0
+H2,2026-W49,1,2026-W51,United States,6913,prev4_positive_available,0.0
+H2,2026-W49,1,2026-W51,United States,6913,detection_within_50km_ever_available,0.0
+H2,2026-W49,1,2026-W51,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,1,2026-W51,Texas,1096,any_prior_positive_available,0.0
+H2,2026-W49,1,2026-W51,Texas,1096,prev4_positive_available,0.0
+H2,2026-W49,1,2026-W51,Texas,1096,detection_within_50km_ever_available,0.0
+H2,2026-W49,1,2026-W51,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,1,2026-W51,border corridor,1689,any_prior_positive_available,0.0
+H2,2026-W49,1,2026-W51,border corridor,1689,prev4_positive_available,0.0
+H2,2026-W49,1,2026-W51,border corridor,1689,detection_within_50km_ever_available,0.0
+H2,2026-W49,1,2026-W51,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,1,2026-W51,previously occupied,2166,any_prior_positive_available,0.0
+H2,2026-W49,1,2026-W51,previously occupied,2166,prev4_positive_available,0.0
+H2,2026-W49,1,2026-W51,previously occupied,2166,detection_within_50km_ever_available,0.0
+H2,2026-W49,1,2026-W51,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,1,2026-W51,previously unoccupied,7871,any_prior_positive_available,0.0
+H2,2026-W49,1,2026-W51,previously unoccupied,7871,prev4_positive_available,0.0
+H2,2026-W49,1,2026-W51,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H2,2026-W49,1,2026-W51,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,1,2026-W51,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,1,2026-W51,frontier,1510,any_prior_positive_available,0.0
+H2,2026-W49,1,2026-W51,frontier,1510,prev4_positive_available,0.0
+H2,2026-W49,1,2026-W51,frontier,1510,detection_within_50km_ever_available,0.0
+H2,2026-W49,2,2026-W52,domain,10037,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,domain,10037,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,domain,10037,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,2,2026-W52,domain,10037,any_prior_positive_available,0.0
+H2,2026-W49,2,2026-W52,domain,10037,prev4_positive_available,0.0
+H2,2026-W49,2,2026-W52,domain,10037,detection_within_50km_ever_available,0.0
+H2,2026-W49,2,2026-W52,Mexico,3124,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,Mexico,3124,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,Mexico,3124,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,2,2026-W52,Mexico,3124,any_prior_positive_available,0.0
+H2,2026-W49,2,2026-W52,Mexico,3124,prev4_positive_available,0.0
+H2,2026-W49,2,2026-W52,Mexico,3124,detection_within_50km_ever_available,0.0
+H2,2026-W49,2,2026-W52,United States,6913,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,United States,6913,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,United States,6913,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,2,2026-W52,United States,6913,any_prior_positive_available,0.0
+H2,2026-W49,2,2026-W52,United States,6913,prev4_positive_available,0.0
+H2,2026-W49,2,2026-W52,United States,6913,detection_within_50km_ever_available,0.0
+H2,2026-W49,2,2026-W52,Texas,1096,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,Texas,1096,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,Texas,1096,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,2,2026-W52,Texas,1096,any_prior_positive_available,0.0
+H2,2026-W49,2,2026-W52,Texas,1096,prev4_positive_available,0.0
+H2,2026-W49,2,2026-W52,Texas,1096,detection_within_50km_ever_available,0.0
+H2,2026-W49,2,2026-W52,border corridor,1689,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,border corridor,1689,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,border corridor,1689,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,2,2026-W52,border corridor,1689,any_prior_positive_available,0.0
+H2,2026-W49,2,2026-W52,border corridor,1689,prev4_positive_available,0.0
+H2,2026-W49,2,2026-W52,border corridor,1689,detection_within_50km_ever_available,0.0
+H2,2026-W49,2,2026-W52,previously occupied,2166,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,previously occupied,2166,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,previously occupied,2166,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,2,2026-W52,previously occupied,2166,any_prior_positive_available,0.0
+H2,2026-W49,2,2026-W52,previously occupied,2166,prev4_positive_available,0.0
+H2,2026-W49,2,2026-W52,previously occupied,2166,detection_within_50km_ever_available,0.0
+H2,2026-W49,2,2026-W52,previously unoccupied,7871,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,previously unoccupied,7871,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,previously unoccupied,7871,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,2,2026-W52,previously unoccupied,7871,any_prior_positive_available,0.0
+H2,2026-W49,2,2026-W52,previously unoccupied,7871,prev4_positive_available,0.0
+H2,2026-W49,2,2026-W52,previously unoccupied,7871,detection_within_50km_ever_available,0.0
+H2,2026-W49,2,2026-W52,frontier,1510,distance_to_any_prior_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,frontier,1510,distance_to_prev4_positive_log1p,0.0
+H2,2026-W49,2,2026-W52,frontier,1510,weeks_since_detection_within_50km_log1p,0.0
+H2,2026-W49,2,2026-W52,frontier,1510,any_prior_positive_available,0.0
+H2,2026-W49,2,2026-W52,frontier,1510,prev4_positive_available,0.0
+H2,2026-W49,2,2026-W52,frontier,1510,detection_within_50km_ever_available,0.0
