@@ -1,0 +1,32 @@
+{
+  "schedule_selected_for_assessment": "H3-C",
+  "ranking": [
+    {
+      "schedule": "H3-C",
+      "passing_development_cells": 4,
+      "mean_nll_difference": -0.04814929083406612,
+      "half_life": 6
+    },
+    {
+      "schedule": "H3-B",
+      "passing_development_cells": 1,
+      "mean_nll_difference": -0.03926285802112063,
+      "half_life": 4
+    },
+    {
+      "schedule": "H3-A",
+      "passing_development_cells": 0,
+      "mean_nll_difference": -0.01954330343501651,
+      "half_life": 2
+    }
+  ],
+  "development_screen": {
+    "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/archive-v1/development-screen.csv",
+    "sha256": "f444dd0ccd7a3a8d9cdadb63ff1c36066ff8cfac18233a99b7a6f761402e2819"
+  },
+  "interpretation": {
+    "path": "/project/disease_ecology/STGNN-output/structured_a3_history_availability_hybrid/source/analysis/structured_a3_history_availability_hybrid/preoutcome_interpretation.md",
+    "sha256": "aa8efdbc1564a6e21ed61936f8987272cbec6b6c5b0cf196ecce14b3dff793ae"
+  },
+  "assessment_opened_at_lock": false
+}
