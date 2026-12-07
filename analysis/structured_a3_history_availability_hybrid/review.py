@@ -1,6 +1,7 @@
 """Evaluate the locked screens and write disclosure-safe aggregate evidence."""
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -169,9 +170,13 @@ def summarize(root, paths, origins, cohort, estimand):
 def run(root):
     inputs = read(root/"inputs.json")
     maps, manifests = {}, []
+    worker = record(Path(__file__).with_name("archived.py"))
+    strategy_code = record(Path(__file__).with_name("strategies.py"))
+    interpretation = record(Path(__file__).with_name("preoutcome_interpretation.md"))
     for origin in ROSTER:
         completion = read(root/f"origin-{origin}/complete.json")
         require(completion["origin"] == origin and completion["inputs"] == record(root/"inputs.json")
+                and completion["worker"] == worker and completion["strategy_code"] == strategy_code
                 and completion["main_rows"] == 120*N
                 and completion["secondary_rows"] == (24*N if origin in inputs["earlier_fit_cutoffs"] else 0),
                 "Origin completion manifest differs")
@@ -184,17 +189,24 @@ def run(root):
                    key=lambda row:(-row[0],row[1],row[2]))
     locked = ranks[0][3] if ranks[0][0] else None
     lock = root/"development-lock.json"
-    p5a.write_json(lock,{"schedule_selected_for_assessment":locked,
+    lock_record = {"schedule_selected_for_assessment":locked,
         "ranking":[{"schedule":name,"passing_development_cells":passes,"mean_nll_difference":nll,"half_life":life}
                    for passes,nll,life,name in ranks],
-        "development_screen":record(root/"development-screen.csv"),"assessment_opened_at_lock":False})
+        "development_screen":record(root/"development-screen.csv"),
+        "interpretation":interpretation,"assessment_opened_at_lock":False}
+    if lock.exists():
+        require(read(lock) == lock_record, "Existing development lock differs")
+    else:
+        with lock.open("x", encoding="utf-8") as stream:
+            json.dump(lock_record, stream, indent=2, allow_nan=False)
+            stream.write("\n")
     roster = COHORTS["assessment"]
     assess_rows = summarize(root,[maps[o] for o in roster],roster,"assessment","main")
     earlier_rows = summarize(root,[maps[o] for o in roster],roster,"earlier-fit","earlier")
     spatial = pd.concat([pd.read_csv(p[1]) for _,p in manifests],ignore_index=True)
     spatial.to_csv(root/"spatial-by-origin.csv",index=False)
     pd.concat([pd.read_csv(p[2]) for _,p in manifests],ignore_index=True).to_csv(root/"range-violations-by-origin.csv",index=False)
-    p5a.write_json(root/"evaluation-manifest.json",{"inputs":record(root/"inputs.json"),"development_lock":record(lock),
+    p5a.write_json(root/"evaluation-manifest.json",{"inputs":record(root/"inputs.json"),"development_lock":record(lock),"preoutcome_interpretation":interpretation,
         "main_rows":sum(m["main_rows"] for m,_ in manifests),"secondary_rows":sum(m["secondary_rows"] for m,_ in manifests),
         "summed_origin_seconds":sum(m["runtime_seconds"] for m,_ in manifests),
         "assessment_pass_counts":assess_rows.groupby("strategy").passes_predictive_screen.sum().astype(int).to_dict(),
